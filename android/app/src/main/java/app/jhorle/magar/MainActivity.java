@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.parseColor("#1f5c3a"));
+        getWindow().setStatusBarColor(Color.parseColor("#0b6e4f"));
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();

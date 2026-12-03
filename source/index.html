@@ -1,10 +1,10 @@
-<title>Jhorle Magar</title>
+<title>Jhorle: Learn Magar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#1f5c3a">
+<meta name="theme-color" content="#0b6e4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, warm and playful but calm
    IDEA a hillside of rice terraces in the Magar hills: each unit is a stop on the trail climbing it
@@ -19,12 +19,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;margin:0}
-h1,h2,h3,.disp{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Mukta,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Mukta,Mukta,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--line)}
-.brand{font-family:"Baloo 2";font-weight:800;font-size:24px;color:var(--green);margin-right:auto}
+.brand{font-family:"Plus Jakarta Sans",Mukta;font-weight:800;font-size:24px;color:var(--green);margin-right:auto}
 .pill{display:flex;align-items:center;gap:6px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
 .pill svg{width:20px;height:20px}
 .hero{padding:20px 0 6px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
@@ -48,7 +48,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .stone.lock{background:#cfd4cc;background:light-dark(#cfd4cc,#33453b);box-shadow:0 7px 0 #a8b0a5;box-shadow:0 7px 0 light-dark(#a8b0a5,#22302a);cursor:not-allowed}
 .stone:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 .lab{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;max-width:68%}
-.lab b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
+.lab b{font-family:"Plus Jakarta Sans",Mukta;font-size:19px;display:block;line-height:1.1}
 .lab span{font-size:14px;color:var(--soft)}
 .row-btns{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
 .btn{border:none;border-radius:14px;padding:12px 20px;font-weight:700;font-size:17px;background:var(--green);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--green) 60%,#000);min-height:48px}
@@ -57,7 +57,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .btn:disabled{background:#d6dad3;background:light-dark(#d6dad3,#33453b);color:var(--soft);box-shadow:none;cursor:not-allowed}
 .words{display:grid;gap:8px;margin-bottom:30px}
 .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
-.w b{font-family:"Baloo 2";font-size:19px}
+.w b{font-family:"Plus Jakarta Sans",Mukta;font-size:19px}
 .w .np{color:var(--soft)}
 .tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--gold2);color:#7a4f00;color:light-dark(#7a4f00,#ffd27a);white-space:nowrap}
 /* lesson */
@@ -68,7 +68,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .bar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .q{font-size:clamp(24px,6vw,30px);margin:14px 0 18px}
-.big{font-family:"Baloo 2";font-weight:800;font-size:clamp(44px,13vw,64px);color:var(--green);line-height:1}
+.big{font-family:"Plus Jakarta Sans",Mukta;font-weight:800;font-size:clamp(44px,13vw,64px);color:var(--green);line-height:1}
 .newcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:grid;gap:8px;justify-items:center}
 .newcard .en{font-size:22px;font-weight:600}
 .newcard .np{color:var(--soft);font-size:19px}
@@ -90,7 +90,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .langs{display:grid;gap:12px;width:100%;margin-top:8px}
 .lang{display:grid;gap:2px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:18px;padding:16px 20px}
 .lang:hover,.lang:focus-visible{border-color:var(--green)}
-.lang b{font-family:"Baloo 2";font-size:28px;line-height:1.1;color:var(--green)}
+.lang b{font-family:"Plus Jakarta Sans",Mukta;font-size:28px;line-height:1.1;color:var(--green)}
 .lang span{color:var(--soft);font-size:16px}
 .setrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
 .setrow>span{font-size:14px;font-weight:600;color:var(--soft)}
@@ -111,7 +111,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .done{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:40px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .stat{border:2px solid var(--gold);border-radius:16px;padding:12px;background:var(--gold2)}
-.stat b{display:block;font-family:"Baloo 2";font-size:34px;line-height:1}
+.stat b{display:block;font-family:"Plus Jakarta Sans",Mukta;font-size:34px;line-height:1}
 .small{font-size:14px;color:var(--soft)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .35s ease-out}
@@ -122,7 +122,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 .sbar,.cam,.side{display:none}
 @media (min-width:720px),(min-width:430px) and (pointer:fine){
 html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(120% 90% at 30% 20%,#e4f1d8,#b9dba2);background:radial-gradient(120% 90% at 30% 20%,light-dark(#e4f1d8,#16301f),light-dark(#b9dba2,#0b1711))}
+body{background:radial-gradient(120% 90% at 30% 20%,#e8f0ea,#c9dccf);background:radial-gradient(120% 90% at 30% 20%,light-dark(#e8f0ea,#16301f),light-dark(#c9dccf,#0b1711))}
 .stage{display:flex;align-items:center;justify-content:center;gap:56px;height:100%;padding:16px max(5vw,16px)}
 .phone{display:flex;flex-direction:column;position:relative;flex:none;width:384px;height:804px;border:12px solid #0d0f10;border-radius:46px;background:var(--bg);box-shadow:0 0 0 2px #3a3f42,0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;transform:scale(var(--k,1));transform-origin:center}
 .screen{display:block;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
@@ -239,13 +239,13 @@ textarea.inp{resize:vertical;font-family:Mukta,sans-serif}
 .rnew b{font:700 22px Mukta,sans-serif}
 .hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
 .hubc{display:grid;gap:2px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;min-height:76px}
-.hubc b{font-family:"Baloo 2";font-size:19px;line-height:1.1;color:var(--green)}
+.hubc b{font-family:"Plus Jakarta Sans",Mukta;font-size:19px;line-height:1.1;color:var(--green)}
 .hubc span{font-size:14px;color:var(--soft);line-height:1.25}
 .hubc.hot{border-color:var(--gold);background:var(--gold2)}
 .nudge{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--card);border:2px dashed var(--gold)}
 .decks{display:grid;gap:10px;margin:12px 0}
 .deck{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px}
-.deck b{font-family:"Baloo 2";font-size:20px;line-height:1.15}
+.deck b{font-family:"Plus Jakarta Sans",Mukta;font-size:20px;line-height:1.15}
 .deck span{grid-column:1;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .deck i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;font-size:14px;color:var(--green);white-space:nowrap}
 .fc{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:28px 18px;min-height:330px;display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;cursor:pointer}
@@ -264,7 +264,7 @@ textarea.inp{resize:vertical;font-family:Mukta,sans-serif}
 .cult{display:grid;gap:10px;margin:12px 0}
 .cc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .cc summary{cursor:pointer;display:grid;list-style:none}.cc summary::-webkit-details-marker{display:none}
-.cc summary b{font-family:"Baloo 2";font-size:20px;line-height:1.15;color:var(--green)}
+.cc summary b{font-family:"Plus Jakarta Sans",Mukta;font-size:20px;line-height:1.15;color:var(--green)}
 .cc summary span{font-size:14px;color:var(--soft)}
 .cc p{margin:8px 0 0}.cc p.np{color:var(--soft)}
 .cw{display:grid;gap:6px;margin-top:10px}
@@ -293,8 +293,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .wl-art{width:100%;max-width:420px}.wl-svg{width:100%;height:auto;display:block}
 .wl-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:22px;text-align:left}
 .wl-f{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:2px;align-content:start}
-.wl-f i{font:800 15px "Baloo 2";font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);margin-bottom:4px}
-.wl-f b{font:700 18px/1.15 "Baloo 2"}.wl-f .np{font-size:14px;color:var(--green);font-weight:600}.wl-f p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
+.wl-f i{font:800 15px "Plus Jakarta Sans",Mukta;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);margin-bottom:4px}
+.wl-f b{font:700 18px/1.15 "Plus Jakarta Sans",Mukta}.wl-f .np{font-size:14px;color:var(--green);font-weight:600}.wl-f p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
 .wl-get{width:100%;margin-top:22px;padding:18px;border-radius:20px;background:var(--green2);border:2px solid var(--green);text-align:left}
 .wl-get h2{font-size:26px}.wl-get p{margin:4px 0 0}.wl-get .row-btns{margin:12px 0 0}
 .wl-draft{max-width:44em;margin-top:18px}
@@ -377,20 +377,59 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .rulec{width:100%;box-sizing:border-box;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
 .rulec ul{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.45}.rulec b{color:var(--green)}
 .rex{display:grid;gap:8px}.rex>div{background:var(--green2);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
-.rex>div>b{font:700 19px "Baloo 2"}.rex span,.rex small{grid-column:1/-1}.rex span{font-weight:600}.rex small{color:var(--soft);font-size:14px}
+.rex>div>b{font:700 19px "Plus Jakarta Sans",Mukta}.rex span,.rex small{grid-column:1/-1}.rex span{font-weight:600}.rex small{color:var(--soft);font-size:14px}
 .smean{font-size:19px;font-weight:600;margin:-6px 0 14px}
-.gapline{font:700 24px/1.3 "Baloo 2";margin:0 0 18px;overflow-wrap:anywhere}.gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold)}
-.wtiles .tile,.wrow .tile{font:700 19px "Baloo 2";min-height:50px;min-width:0}
+.gapline{font:700 24px/1.3 "Plus Jakarta Sans",Mukta;margin:0 0 18px;overflow-wrap:anywhere}.gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold)}
+.wtiles .tile,.wrow .tile{font:700 19px "Plus Jakarta Sans",Mukta;min-height:50px;min-width:0}
 .advhero{display:grid;gap:12px;background:var(--green2);border:2px solid var(--green);border-radius:20px;padding:18px;margin:16px 0}
 .advhero h1{font-size:clamp(28px,6vw,40px)}.advhero p{margin:4px 0 0}.advhero .btn{justify-self:start}
 .advgrid{display:grid;gap:10px}
 .advc{display:grid;grid-template-columns:auto 1fr;column-gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;cursor:pointer}
-.advc i{grid-row:1/span 3;font:800 16px "Baloo 2";font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green)}
-.advc.dn i{background:var(--green);color:#fff}.advc b{font:700 19px/1.15 "Baloo 2"}.advc .np{color:var(--green);font-weight:600;font-size:14px}.advc small{color:var(--soft)}
+.advc i{grid-row:1/span 3;font:800 16px "Plus Jakarta Sans",Mukta;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green)}
+.advc.dn i{background:var(--green);color:#fff}.advc b{font:700 19px/1.15 "Plus Jakarta Sans",Mukta}.advc .np{color:var(--green);font-weight:600;font-size:14px}.advc small{color:var(--soft)}
 @media (min-width:600px){.site .advgrid{grid-template-columns:1fr 1fr}}
 @media (min-width:820px){.site .advhero{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}.site .advgrid{grid-template-columns:repeat(3,1fr)}}
 /* Top bars scroll away with the page on every screen, so they never cover content. */
 .top,.top.homet{position:relative;top:0}
+
+/* ================= Theme 2: professional look (emerald, marigold, maroon accent; Plus Jakarta Sans + Inter + Mukta) ================= */
+:root{--bg:#f6f4ef;--card:#ffffff;--ink:#16201b;--soft:#5a655f;--line:#e4e0d6;--green:#0b6e4f;--green2:#e3f1ea;--gold:#d99a0b;--gold2:#fbefd2;
+ --red:#b3261e;--red2:#fbe4e1;--t1:#e6efe8;--t2:#d3e4d8;--t3:#b8d4c1;--brand:#8a1c2f;--sh:0 1px 2px rgba(16,24,20,.06),0 6px 20px -8px rgba(16,24,20,.14)}
+@supports (color:light-dark(red,red)){:root{--bg:light-dark(#f6f4ef,#0e1411);--card:light-dark(#ffffff,#161e1a);--ink:light-dark(#16201b,#ecf1ed);--soft:light-dark(#5a655f,#a2afa7);
+ --line:light-dark(#e4e0d6,#27332d);--green:light-dark(#0b6e4f,#41c08c);--green2:light-dark(#e3f1ea,#16332a);--gold2:light-dark(#fbefd2,#3a2f12);--red:light-dark(#b3261e,#ff8a80);
+ --red2:light-dark(#fbe4e1,#3f1d1a);--t1:light-dark(#e6efe8,#13241c);--t2:light-dark(#d3e4d8,#172e24);--t3:light-dark(#b8d4c1,#1c392c);--brand:light-dark(#8a1c2f,#e8798b);
+ --sh:light-dark(0 1px 2px rgba(16,24,20,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 6px 20px -8px rgba(16,24,20,.14),0 6px 20px -8px rgba(0,0,0,.5))}}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Mukta,system-ui,sans-serif;letter-spacing:-.02em;font-weight:800}
+.brand{font-family:"Plus Jakarta Sans",Mukta,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.top .brand{font-size:22px}.top:not(.homet) .brand{color:var(--ink)}
+.btn{border-radius:12px;font-family:Inter,Mukta,sans-serif;font-weight:600;letter-spacing:-.005em;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -6px color-mix(in srgb,var(--green) 55%,transparent);transition:transform .12s,filter .12s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.ghost{box-shadow:none;border:1.5px solid var(--line)}
+.foot.wrong .btn{box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -6px color-mix(in srgb,var(--red) 55%,transparent)}
+.opt,.lang,.hubc,.advc,.tile,.wl-f,.lt,.w,.deck,.pill{border-width:1.5px;border-bottom-width:1.5px;box-shadow:var(--sh)}
+.opt,.lang,.hubc,.advc,.tile{transition:border-color .12s,transform .12s,box-shadow .12s}
+.opt:hover:not(:disabled),.lang:hover,.hubc:hover,.advc:hover,.tile:hover:not(:disabled){border-color:color-mix(in srgb,var(--green) 45%,var(--line));transform:translateY(-1px)}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--green2)}
+.hubc b,.advc b,.lang b{font-family:"Plus Jakarta Sans",Mukta,sans-serif;letter-spacing:-.01em}
+.note{border-radius:14px}.chip,.tag{font-weight:600}
+.stone{box-shadow:0 4px 0 color-mix(in srgb,var(--green) 55%,#000),0 10px 20px -8px rgba(0,0,0,.25)}
+.hill{background:linear-gradient(180deg,var(--t1),color-mix(in srgb,var(--t2) 70%,var(--bg)))}
+/* landing */
+.wl-brand{display:flex;align-items:center;gap:12px;font-size:30px;color:var(--ink)}.wl-brand .logo{display:block;width:40px;height:40px}
+.eyebrow{display:inline-block;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:var(--green2);padding:5px 12px;border-radius:99px}
+.wl-h{letter-spacing:-.035em;line-height:1.02}.wl-h em{font-style:normal;color:var(--green)}
+.wl-np{color:var(--brand)}
+.wl-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;color:var(--soft);font-size:15px}.wl-stats b{color:var(--ink);font:800 18px "Plus Jakarta Sans",sans-serif;margin-right:4px}
+.wl-f i{background:var(--ink);color:var(--bg)}
+.wl-get{background:var(--ink);color:var(--bg);border:none}.wl-get h2{color:var(--bg)}.wl-get .btn.ghost{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);background:transparent}
+.wl-get .btn:not(.ghost){background:var(--gold);color:#1a1200;box-shadow:none}
+.lang b{font-size:20px}
+@media (min-width:820px){
+ .site .top .brand{font-size:24px}
+ .site .wl-art .wl-svg{border-radius:28px;box-shadow:var(--sh)}
+ .site .wl-f{padding:18px}
+ .site .wl-stats{justify-content:flex-start}
+}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -526,7 +565,7 @@ function home(){
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  $("app").innerHTML=`
- <header class="top homet"><span class="brand"><img class="logo" src="icon.svg" alt="" width="30" height="30">jhorle</span>${NAV("home")}
+ <header class="top homet"><span class="brand"><img class="logo" src="icon.svg" alt="" width="30" height="30">Jhorle</span>${NAV("home")}
   <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
   <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
  <div class="hgrid"><section class="hero">
@@ -535,7 +574,7 @@ function home(){
   <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Daily goal ${Math.round(pct*100)} percent">
    <circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/>
    <circle cx="42" cy="42" r="34" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 42 42)"/>
-   <text x="42" y="40" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="18" fill="var(--ink)">${S.dayXp}</text>
+   <text x="42" y="40" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="18" fill="var(--ink)">${S.dayXp}</text>
    <text x="42" y="56" text-anchor="middle" font-size="11" fill="var(--soft)">${T(`of ${DAILY_GOAL} XP`,`${NUM(DAILY_GOAL)} XP मध्ये`)}</text></svg>
  </section>
  <div class="setrow"><span>${T("App language","एपको भाषा")}</span><div class="dia" role="group" aria-label="App language">
@@ -596,10 +635,12 @@ function welcome(){
  $("app").innerHTML=`<div class="welcome pop">
  <section class="wl-hero">
   <div class="wl-copy">
-   <span class="brand wl-brand">jhorle</span>
-   <h1 class="wl-h">Learn Magar<br>from zero</h1>
-   <p class="wl-np" lang="ne">मगर भाषा सुरुदेखि सिकौं</p>
-   <p class="wl-sub">Short daily lessons, the Devanagari alphabet, a translator and practice games. Free, and it works offline.</p>
+   <span class="brand wl-brand"><img class="logo" src="icon.svg" alt="" width="44" height="44">Jhorle</span>
+   <span class="eyebrow">Free Magar course · Dhut and Kham</span>
+   <h1 class="wl-h">Speak Magar.<br><em>Keep it alive.</em></h1>
+   <p class="wl-np" lang="ne">आफ्नो भाषा, आफ्नो पहिचान</p>
+   <p class="wl-sub">Bite-size daily lessons, the Devanagari alphabet, grammar, a live translator and practice games. Free, and it works offline.</p>
+   <div class="wl-stats"><span><b>${DICT.length}</b> words</span><span><b>${DHUT.length+ADV.length}</b> units</span><span><b>${SENTS.length+ADV.reduce((a,u)=>a+u.s.length,0)}</b> example sentences</span></div>
    <h2 class="wl-q">Which language do you know best?<span lang="ne">तपाईंलाई कुन भाषा राम्रो आउँछ?</span></h2>
    <div class="langs">
     <button class="lang" data-l="en"><b>English</b><span>Learn Magar through English, with Nepali meanings beside it</span></button>
