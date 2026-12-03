@@ -279,6 +279,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .nudge.inst{justify-content:space-between;border-style:solid;border-color:var(--green)}
 .nudge.inst .btn{min-height:40px;padding:6px 16px;flex:none}
 .steps{padding-left:20px;display:grid;gap:8px}
+.rdas{margin:0 0 6px}.rdas span{font-weight:600}
 @supports (color:light-dark(red,red)){:root{--bg:light-dark(#fbf7ee,#10201a); --card:light-dark(#ffffff,#183026); --ink:light-dark(#17251d,#eef3ea); --soft:light-dark(#5b6b60,#a9b8ad); --line:light-dark(#e3dccb,#2b463a); --green:light-dark(#1f7a45,#4cc27a); --green2:light-dark(#cfe9d3,#1d4a31); --gold2:light-dark(#fff0cc,#3d3214); --red:light-dark(#c4302b,#ff7a70); --red2:light-dark(#fde0dc,#45201c); --t1:light-dark(#d9ecc9,#173a26); --t2:light-dark(#c3e0ae,#1b4430); --t3:light-dark(#a9d394,#1f4d35);}}
 .top{transition:transform .2s ease}.top.hid{transform:translateY(-115%)}
 .top.homet{position:relative;top:0}
@@ -562,7 +563,24 @@ function buildIdx(){IDX.ne.clear();IDX.en.clear();IDX.mg.clear();
 DICT.forEach(w=>{vars(w[2]).forEach(k=>IDX.ne.has(k)||IDX.ne.set(k,w));vars(w[1]).forEach(k=>IDX.en.has(k)||IDX.en.set(k,w));IDX.mg.has(w[0])||IDX.mg.set(w[0],w);IDX.mg.has(w[3])||IDX.mg.set(w[3],w)});
 {const cop=DICT.find(w=>w[0]==="le"&&w[2]==="छ");if(cop)IDX.ne.set("छ",cop);
  DICT.forEach(w=>{const m=w[1].match(/\((\d+)\)/);if(m){const d=m[1].replace(/\d/g,c=>"०१२३४५६७८९"[c]);IDX.ne.has(d)||IDX.ne.set(d,w);IDX.en.has(m[1])||IDX.en.set(m[1],w);IDX.ne.has(m[1])||IDX.ne.set(m[1],w)}});}
-STEMS=DICT.filter(isVerb).flatMap(w=>vars(w[2]).map(v=>[v.replace(/नु$/,"").replace(/्$/,""),w])).filter(x=>x[0].length>=2).sort((a,b)=>b[0].length-a[0].length);}
+STEMS=DICT.filter(isVerb).flatMap(w=>vars(w[2]).map(v=>[v.replace(/नु$/,"").replace(/्$/,""),w])).filter(x=>x[0].length>=2).sort((a,b)=>b[0].length-a[0].length);buildLoose();}
+/* Romanized Nepali (as typed on phones, e.g. "ma bhat khanchhu"): both the typed word and every Nepali word
+   in the dictionary are reduced to a loose sound key (aa=a, ee=i, chh=ch=c, sh=s, w=v=b, t/ट alike...), and matched on it. */
+const DCONS={"क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"ng","च":"c","छ":"ch","ज":"j","झ":"jh","ञ":"n","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","व":"b","श":"s","ष":"s","स":"s","ह":"h","ड़":"r","ढ़":"rh"};
+const DVOW={"अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ं":"n","ँ":"n","ः":"h"};
+function devRoman(d){let o="";const c=[...d.normalize("NFC")];for(let i=0;i<c.length;i++){const ch=c[i],nx=c[i+1];
+ if(DCONS[ch]!=null){o+=DCONS[ch];if(nx!=="्"&&!(nx&&/[ा-ौृ]/.test(nx)))o+="a"}else if(DVOW[ch]!=null)o+=DVOW[ch];else if(ch!=="्"&&ch!=="़")o+=/[०-९]/.test(ch)?"":ch}return o}
+const loose=r=>r.toLowerCase().replace(/[^a-z]/g,"").replace(/chh|ch|c/g,"c").replace(/sh|z/g,"s").replace(/[wv]/g,"b").replace(/ph|f/g,"p").replace(/ee|ii|y(?=[^aeiou]|$)/g,"i").replace(/oo|uu/g,"u").replace(/aa/g,"a").replace(/([^aeiou])a$/,"$1").replace(/(.)\1+/g,"$1");
+const NE_LOOSE=new Map();let STEM_LOOSE=[];
+function buildLoose(){NE_LOOSE.clear();[...IDX.ne.keys()].filter(k=>/[\u0900-\u097F]/.test(k)).forEach(k=>{[loose(devRoman(k)),loose(devRoman(k.replace(/[ँं]/g,"")))].forEach(l=>{if(l.length>1&&!NE_LOOSE.has(l))NE_LOOSE.set(l,k)})});
+ NE_LOOSE.set("m","म");if(IDX.ne.has("र"))NE_LOOSE.set("r","र");STEM_LOOSE=STEMS.map(([st,w])=>[loose(devRoman(st)).replace(/a$/,""),w]).filter(x=>x[0].length>=2).sort((a,b)=>b[0].length-a[0].length)}
+const RO_SUF=[["harulai","हरूलाई"],["haruko","हरूको"],["harule","हरूले"],["haru","हरू"],["lai","लाई"],["bata","बाट"],["sanga","सँग"],["dekhi","देखि"],["samma","सम्म"],["ko","को"],["ka","का"],["ki","की"],["le","ले"],["ma","मा"]];
+const isLatin=t=>/[a-z]/i.test(t)&&!/[\u0900-\u097F]/.test(t);
+function lookRoman(t){const k=loose(t);
+ if(NE_LOOSE.has(k)){const d=NE_LOOSE.get(k);return{w:IDX.ne.get(d),read:d}}
+ for(const[rs,ds]of RO_SUF){if(t.toLowerCase().endsWith(rs)&&t.length>rs.length+1){const b=loose(t.slice(0,-rs.length));if(NE_LOOSE.has(b)){const d=NE_LOOSE.get(b);return{w:IDX.ne.get(d),read:d+ds,cut:ds}}}}
+ for(const[st,w]of STEM_LOOSE)if(k.startsWith(st)&&k.length>st.length)return{w,verb:1,read:w[2].split(" / ")[0]};
+ return null}
 buildIdx();
 const snorm=t=>t.toLowerCase().replace(/[।.?!,"“”]/g," ").replace(/\s+/g," ").trim();
 const SIDX={ne2mg:new Map(SENTS.map(x=>[snorm(x[2]),x])),en2mg:new Map(SENTS.map(x=>[snorm(x[1]),x])),mg2ne:new Map([...SENTS.map(x=>[snorm(x[0]),x]),...SENTS.map(x=>[snorm(x[3]),x])])};
@@ -583,7 +601,10 @@ function translate(text,dir){
     if(words.length===n&&IDX.en.has(words.join(" "))){hit={w:IDX.en.get(words.join(" "))};used=j-i}}
    if(!hit&&low.endsWith("s")&&IDX.en.has(low.slice(0,-1)))hit={w:IDX.en.get(low.slice(0,-1))};
    if(!hit&&EN_SKIP.has(low)){out.push({src:t,skip:1});continue}}
-  else if(dir==="ne2mg")hit=lookNe(t);
+  else if(dir==="ne2mg"){
+   // "ghar ma" typed apart: a lone ma / मा after a word is the ending "in", not "I"
+   if((low==="ma"||t==="मा")&&out.some(x=>!x.sep)){out.push({src:t,skip:1,read:"मा"});continue}
+   hit=isLatin(t)?lookRoman(t):lookNe(t)}
   else hit=IDX.mg.has(low)?{w:IDX.mg.get(low)}:IDX.mg.has(t)?{w:IDX.mg.get(t)}:null;
   out.push(hit?{src:toks.slice(i,i+used).join(""),...hit}:{src:t,miss:1});i+=used-1;
  }
@@ -594,7 +615,7 @@ const EN_SKIP=new Set(["the","a","an","is","am","are","was","were","in","on","at
 function translator(){
  top0();$("foot").innerHTML="";
  const dirs=[["ne2mg","नेपाली → मगर"],["en2mg","English → Magar"],["mg2ne","मगर → नेपाली"]];
- const ph={ne2mg:"नेपालीमा लेख्नुहोस्, जस्तै: म घरमा भात खान्छु",en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
+ const ph={ne2mg:"नेपाली लेख्नुहोस् (देवनागरी वा रोमन), जस्तै: ma ghar ma bhat khanchhu",en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
  const sample={ne2mg:"म घरमा भात खान्छु",en2mg:"my mother drinks water",mg2ne:"nga ima jyat jyaki"}[TRDIR];
  $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Translate","अनुवाद")}</span></header>
  <div class="dia trd" role="group" aria-label="Direction">${dirs.map(([k,l])=>`<button aria-pressed="${TRDIR===k}" data-dir="${k}">${l}</button>`).join("")}</div>
@@ -612,7 +633,9 @@ function translator(){
   const sub=r.map(x=>x.sep?esc(x.sep):x.skip?`<span class="skip">${esc(x.src)}</span>`:x.miss?`<span class="miss">${esc(x.src)}</span>`:esc(toMg?x.w[0]:x.w[1])).join("");
   const sayTxt=r.filter(x=>x.w).map(x=>toMg?x.w[3]:x.w[2].split(" / ")[0]).join(" ");
   const miss=r.filter(x=>x.miss).length;
-  $("tout").innerHTML=tin.value.trim()?`<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")}${spk(sayTxt,toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${main}</div><div class="trsub">${sub}</div>
+  const roman=TRDIR==="ne2mg"&&isLatin(tin.value);
+  const readAs=roman?r.map(x=>x.sep?esc(x.sep):x.read?esc(x.read):x.skip?"":`<span class="miss">${esc(x.src)}</span>`).join(""):"";
+  $("tout").innerHTML=tin.value.trim()?`${roman?`<div class="small rdas">${T("Read as Nepali","नेपालीमा पढियो")}: <span lang="ne">${readAs}</span></div>`:""}<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")}${spk(sayTxt,toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${main}</div><div class="trsub">${sub}</div>
    ${miss?`<div class="small">${T(`${miss} word${miss>1?"s are":" is"} not in the dictionary yet (underlined).`,`${NUM(miss)} शब्द शब्दकोशमा अझै छैन (रेखाङ्कित)।`)} <button class="fixb" data-add="${esc(r.find(x=>x.miss).src)}" data-adddir="${TRDIR}">${T("Add it","थप्नुहोस्")}</button></div>`:""}`
    :`<div class="small">${T("Start typing to see the translation.","अनुवाद हेर्न लेख्न सुरु गर्नुहोस्।")}</div>`;
   $("tchips").innerHTML=r.filter(x=>x.w).map(x=>`<div class="tchip"><span class="small">${esc(x.src)}</span><b lang="ne">${esc(x.w[3])}</b><span>${esc(x.w[0])} · ${meanTxt(x.w)}</span>${x.cut?`<span class="small">${T(`ending ${x.cut} left out`,`${x.cut} हटाइयो`)}</span>`:""}${x.verb?`<span class="small">${T("base form","मूल रूप")}</span>`:""}${fixBtn(x.w)}${spk(x.w[3],"mg","sm")}</div>`).join("");
