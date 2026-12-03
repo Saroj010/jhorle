@@ -432,6 +432,17 @@ h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Mukta,system-ui,sans-serif;letter
  .site .wl-logo{max-width:min(520px,64vh / var(--z,1))}
  .site .wl-stats{justify-content:flex-start}
 }
+
+/* Magar Akkha */
+.akg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible;display:block;margin:0 auto}
+.akg.big{width:120px;height:120px;stroke-width:2.6;color:var(--green)}
+.stabs{margin:14px 0 0}
+.lt.ak{display:grid;gap:4px;justify-items:center;padding:12px 4px 8px}.lt.ak small{font-size:13px;line-height:1.2}
+.akgrid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.ldet.akdet{display:flex;align-items:center;justify-content:flex-start;gap:24px;text-align:left}.lt.ak{background:var(--card)}.lt.ak[aria-pressed=true]{background:var(--green2);border-color:var(--green)}.akname{font:800 30px "Plus Jakarta Sans",Mukta,sans-serif;display:flex;align-items:center;gap:10px}
+.akq{display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:var(--sh)}
+.akopts{grid-template-columns:1fr 1fr}.akopts .opt{display:grid;place-items:center;min-height:90px}.akopts .akg{width:56px;height:56px}
+.akfb .akg{display:inline-block;width:30px;height:30px;vertical-align:middle}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -669,10 +680,90 @@ function drawTrail(){
 }
 const ro=new ResizeObserver(()=>drawTrail());ro.observe(document.body);
 
+
+/* ---------- Magar Akkha script (मगर अक्खा लिपि) ----------
+   Akkha is not in Unicode yet, so each letter is drawn here as a small SVG (40x40, strokes), redrawn by Claude from
+   published charts (Omniglot "Magar Akkha"; Unicode proposal L2/11-144). Shapes, sounds and Devanagari equivalents are
+   a draft: a Magar Akkha teacher should check them. Entry: [roman, devanagari or "", ipa, svg path, group]
+   group: v vowel, c consonant, m extra Magar letter, n numeral */
+const ac=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,dot=(x,y)=>ac(x,y,1.4);
+const AKA="M25 7V33M25 20L11 7M25 20L11 33";
+const AKKHA=[
+ ["a","अ","ə","M25 7V33M25 20L11 7M25 20L11 33","v"],["ā","आ","ʌ",AKA+"M25 20H33M29 15V25","v"],
+ ["i","इ","i",dot(13,13)+dot(13,28)+dot(26,20.5),"v"],["ī","ई","iː",dot(13,13)+dot(13,28)+dot(27,13)+dot(27,28),"v"],
+ ["u","उ","u","M11 7V32L30 26","v"],["ū","ऊ","uː","M11 7V32L30 26M17 22L31 17","v"],
+ ["e","ए","e","M8 10H32L20 33Z","v"],["ai","ऐ","ɛ","M6 6H34M9 12H31L20 33Z","v"],
+ ["o","ओ","o",AKA+"M10 3H26","v"],["au","औ","əu",AKA+"M27 4H35M31 0V8","v"],["aṅ","अं","ã",AKA+dot(32,8),"v"],
+ ["ka","क","kə","M8 16H32M20 5V34","c"],["kha","ख","kʰə","M10 12V8H28V34","c"],["ga","ग","gə","M10 34V12Q10 8 14 8H26Q30 8 30 12V34","c"],
+ ["gha","घ","gʱə","M9 8V27Q9 34 15 34Q20 34 20 27V17M20 27Q20 34 25 34Q31 34 31 27V8","c"],
+ ["nga","ङ","ŋə","M8 8V14H12V27Q12 34 17 34Q22 34 22 27V19M22 27Q22 34 27 34Q32 34 32 27V8","c"],
+ ["ca","च","tsə","M15 8L9 34H20Q32 34 32 20Q32 8 21 8Z","c"],["cha","छ","tsʰə",ac(20,21,9)+"M20 6V35","c"],["ja","ज","dzə","M31 8H11V34H31M11 20H26","c"],
+ ["jha","झ","dzʱə","M10 7V34M10 22H30V9","c"],["ta","त","tə","M30 12Q26 7 20 7Q9 7 9 21Q9 35 20 35Q26 35 30 30","c"],
+ ["tha","थ","tʰə",ac(20,21,12),"c"],["da","द","də","M11 6L14 17L32 31","c"],["dha","ध","dʱə","M9 8V34H31V8M16 8V27H24V8","c"],
+ ["na","न","nə","M20 6V19M20 19L9 28M20 19L31 32","c"],["pa","प","pə","M10 7V34H30V27","c"],
+ ["pha","फ","pʰə","M9 7V34H30V25Q30 21 26 21Q22 21 22 25V34","c"],["ba","ब","bə","M9 8H31V34H9Z","c"],
+ ["bha","भ","bʱə","M30 6V34M30 18L12 23V34","c"],["wa","व","wə","M20 7L33 33H7Z","c"],["ma","म","mə","M9 6L31 34H9L31 6","c"],
+ ["sa","स","sə","M18 8V29Q18 34 14 34Q10 34 10 28V22M18 29Q18 34 23 34H30","c"],["ha","ह","ɦə","M12 8V27Q12 33 18 31L22 29Q27 28 30 34","c"],
+ ["ra","र","ɹə","M20 6V34","c"],["la","ल","lə","M28 8V30Q28 34 24 34H14Q10 34 10 30V23","c"],
+ ["ya","य","jə","M20 6V34M14 12H26M9 23Q9 34 20 34Q31 34 31 23","c"],["nya","ञ","ɲə","M8 10H18L28 18V34","c"],
+ ["jā","","jʌ","M12 34V8H30V18H20V27H32","m"],["tā","","tʌ","M30 8H18Q9 8 9 21Q9 34 18 34H30M9 21H27","m"],
+ ["tu","","tu","M30 11Q26 6 20 6Q9 6 9 19Q9 32 20 32Q26 32 30 27M20 32V39","m"],["tū","","tuː","M30 11Q26 6 20 6Q9 6 9 19Q9 32 20 32Q26 32 30 27M17 32V39M23 32V39","m"],
+ ["ah","","ə̰","M25 4V27M25 15L12 4M25 15L12 27"+ac(18,34,4),"m"],["āh","","ʌ̰","M21 7V34M21 20L9 7M21 20L9 34M21 20L29 12"+ac(32,9,3.2),"m"],
+ ["īh","","ḭ",dot(8,12)+dot(8,30)+"M30 27Q30 20 24 20Q17 20 17 26Q17 32 24 32H32","m"],["ūh","","ṵ","M12 8V32L20 28"+ac(25,26,4),"m"],
+ ["eh","","ḛ","M7 10H29L18 34Z"+ac(32,7,3.2),"m"],["o","","o","M26 8V34H14V26","m"],["oh","","o̰","M23 8V31H12V23"+ac(29,32,3.6),"m"],
+ ["ngha","ङ्ह","ŋʱə","M6 8V14H10V27Q10 34 15 34Q20 34 20 27V19M20 27Q20 34 25 34Q30 34 30 27V11"+ac(30,7,3.2),"m"],
+ ["nha","न्ह","nʱə","M9 9L17 18L11 30M17 18L24 27"+ac(28,30,3.8),"m"],["wha","व्ह","wʱə","M17 7L29 33H5Z"+ac(33,30,3.6),"m"],
+ ["mha","म्ह","mʱə","M7 9L27 34H7L27 9M27 9L30 7"+ac(32,6,3.2),"m"],["rha","र्ह","ɹʱə","M15 4V28"+ac(18,32,3.8),"m"],
+ ["lha","ल्ह","lʱə","M28 8V30Q28 34 24 34H14Q10 34 10 30V25"+ac(10,20,3.6),"m"],["yha","य्ह","jʱə","M18 6V34M12 12H24M8 23Q8 34 18 34Q27 34 28 25"+ac(31,24,3.6),"m"],
+ ["0","०","0","M20 8Q28 8 28 20Q28 32 20 32Q12 32 12 20Q12 8 20 8","n"],["1","१","1","M7 27Q20 11 33 27","n"],
+ ["2","२","2","M7 24Q20 10 33 24M11 31Q20 21 29 31","n"],["3","३","3","M7 18Q20 5 33 18M7 22Q20 35 33 22M14 20Q20 15 26 20","n"],
+ ["4","४","4","M9 8H31M9 8L31 34M31 8L9 34M13 21H27","n"],["5","५","5","M10 8H30L10 34H30M13 21H27","n"],
+ ["6","६","6","M12 8H30L12 30Q11 34 16 34H30","n"],["7","७","7","M12 8V36M12 8H22Q30 8 30 15Q30 21 22 21H14M22 21Q30 21 30 28Q30 34 22 34H12","n"],
+ ["8","८","8","M14 6V17H24Q30 17 30 25Q30 33 24 33H12","n"],["9","९","9","M12 8H24Q30 8 30 14Q30 20 24 20H20V34","n"]];
+const akG=(p,cls="")=>`<svg class="akg ${cls}" viewBox="0 0 40 40" aria-hidden="true"><path d="${p}"/></svg>`;
+let ALPHA="akkha";
+const scriptTabs=()=>`<div class="dia stabs" role="group" aria-label="${T("Script","लिपि")}"><button data-scr="akkha" aria-pressed="${ALPHA==="akkha"}">${T("Magar Akkha","मगर अक्खा")}</button><button data-scr="deva" aria-pressed="${ALPHA==="deva"}">${T("Devanagari","देवनागरी")}</button></div>`;
+const bindTabs=()=>document.querySelectorAll("[data-scr]").forEach(b=>b.onclick=()=>{ALPHA=b.dataset.scr;alpha()});
+function akkha(sel){
+ top0();$("foot").innerHTML="";
+ const tile=(r,i)=>`<button class="lt ak" data-ak="${i}" aria-pressed="${i===sel}" aria-label="${esc(r[0])}">${akG(r[3])}<small>${esc(r[0])}${r[1]?` · <span lang="ne">${esc(r[1])}</span>`:""}</small></button>`;
+ const grp=g=>`<div class="agrid akgrid">${AKKHA.map((r,i)=>r[4]===g?tile(r,i):"").join("")}</div>`;
+ $("app").innerHTML=`${subTop(T("Alphabet","वर्णमाला"))}${scriptTabs()}
+ <p style="margin:14px 0 4px">${T("Magar has its own script, <b>Magar Akkha</b> (also called Akkha Rika or Magar lipi). It comes from the ancient Brahmi script, like Devanagari, and is taught in some Magar schools. Tap a letter to see it large and hear its sound.","मगर भाषाको आफ्नै लिपि छ: <b>मगर अक्खा</b> (अक्खा रिका वा मगर लिपि पनि भनिन्छ)। यो देवनागरी जस्तै पुरानो ब्राह्मी लिपिबाट आएको हो र केही मगर विद्यालयमा पढाइन्छ। अक्षर थिचेर ठूलो हेर्नुहोस् र आवाज सुन्नुहोस्।")}</p>
+ <div id="ld"></div>
+ <div class="row-btns"><button class="btn" id="akq">${T("Akkha letter quiz","अक्खा अक्षर प्रश्नोत्तर")}</button><button class="btn ghost" id="akr">${T("Find the letter","अक्षर खोज्नुहोस्")}</button></div>
+ <h2 class="ah">${T(`Vowels <span lang="ne">स्वर</span>`,"स्वर वर्ण")}</h2>${grp("v")}
+ <h2 class="ah">${T(`Consonants <span lang="ne">व्यञ्जन</span>`,"व्यञ्जन वर्ण")}</h2>${grp("c")}
+ <h2 class="ah">${T(`Extra Magar letters <span lang="ne">मगरका थप अक्षर</span>`,"मगरका थप अक्षर")}</h2>
+ <p class="small" style="margin-top:-6px">${T("Akkha has letters for sounds Devanagari can't write well: creaky vowels (ah, eh, oh...) and breathy consonants (mha, nha, lha...).","अक्खामा देवनागरीले राम्ररी लेख्न नसक्ने ध्वनिका अक्षर छन्: कर्कश स्वर (ah, eh, oh...) र ह मिसिएका व्यञ्जन (म्ह, न्ह, ल्ह...)।")}</p>${grp("m")}
+ <h2 class="ah">${T(`Numbers <span lang="ne">अङ्क</span>`,"अङ्क")}</h2>${grp("n")}
+ <p class="small" style="margin:10px 0 40px"><span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T("Magar Akkha is not in Unicode yet, so these letters are drawn by the app from published charts (Omniglot; Unicode proposal L2/11-144). Letter shapes and sounds are a draft that a Magar Akkha teacher should check. Vowel signs (matras) will be added after that check.","मगर अक्खा अझै युनिकोडमा छैन, त्यसैले यी अक्षर प्रकाशित तालिका (Omniglot; युनिकोड प्रस्ताव L2/11-144) हेरेर एपले कोरेका हुन्। आकार र ध्वनि मस्यौदा हुन्, मगर अक्खा शिक्षकले जाँच्नुपर्छ। मात्रा चिह्न जाँचपछि थपिनेछन्।")}</p>`;
+ const show=i=>{const r=AKKHA[i];document.querySelectorAll("[data-ak]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ak===i));
+  $("ld").innerHTML=`<div class="ldet akdet pop">${akG(r[3],"big")}<div><div class="akname">${esc(r[0])}${r[1]?` <span lang="ne">${esc(r[1])}</span>`:""}${spk(r[1]||r[0],r[1]?"ne":"en")}</div>
+   <div class="small">${T("Sound","ध्वनि")}: [${esc(r[2])}]${r[4]==="m"?T(" · a letter special to Magar"," · मगरको विशेष अक्षर"):""}${r[4]==="n"?T(" · number"," · अङ्क"):""}</div></div></div>`};
+ show(sel??0);
+ document.querySelectorAll("[data-ak]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ak,r=AKKHA[i];show(i);if(r[1])say(r[1],"ne");$("ld").scrollIntoView({block:"start",behavior:"smooth"})});
+ $("back").onclick=home;bindTabs();$("akq").onclick=()=>startAkkha(0);$("akr").onclick=()=>startAkkha(1);
+}
+function startAkkha(rev){
+ const pool=AKKHA.filter(r=>r[4]!=="n"),steps=shuffle(pool).slice(0,10).map(r=>{const others=shuffle(pool.filter(x=>x[0]!==r[0]&&x[3]!==r[3])).slice(0,3);return{t:"akq",r,rev,opts:shuffle([r,...others])}});
+ L={i:-2,adv:"build",steps,k:0,right:0,wrong:0,ans:null,checked:false,title:T("Akkha practice","अक्खा अभ्यास"),akk:1};step();
+}
+const akLabel=r=>`${esc(r[0])}${r[1]?` <span lang="ne">${esc(r[1])}</span>`:""}`;
+function akStep(s){const r=s.r;
+ shell(`<h2 class="q">${s.rev?T(`Which Akkha letter is <b>${akLabel(r)}</b>?`,`<b>${akLabel(r)}</b> कुन अक्खा अक्षर हो?`):T("Which sound is this letter?","यो अक्षरको ध्वनि कुन हो?")}</h2>
+  ${s.rev?"":`<div class="akq">${akG(r[3],"big")}</div>`}
+  <div class="opts ${s.rev?"akopts":""}" id="opts">${s.opts.map((o,j)=>`<button class="opt" data-j="${j}">${s.rev?akG(o[3]):akLabel(o)}</button>`).join("")}</div>`);
+ $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||L.checked)return;document.querySelectorAll(".opt").forEach(y=>y.setAttribute("aria-pressed",y===b));L.ans=+b.dataset.j;foot("","","",T("Check","जाँच्नुहोस्"),checkAk)};
+ foot("","","",T("Check","जाँच्नुहोस्"),checkAk,true)}
+function checkAk(){const s=L.steps[L.k];if(L.ans==null)return;L.checked=true;const right=s.opts.indexOf(s.r);
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add("ok");else if(j===L.ans)b.classList.add("bad")});
+ if(s.r[1])say(s.r[1],"ne");result(L.ans===right,null,`<span class="akfb">${akG(s.r[3])}</span> = ${akLabel(s.r)}`)}
 function alpha(sel){
+ if(ALPHA==="akkha"&&sel==null)return akkha();
  top0();$("foot").innerHTML="";
  const grid=list=>`<div class="agrid">${list.map(r=>`<button class="lt ${magarFor(r[0])?"has":""}" data-lt="${esc(r[0])}" aria-pressed="${r[0]===sel}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></button>`).join("")}</div>`;
- $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Alphabet","वर्णमाला")}</span>${NAV("abc")}</header>
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Alphabet","वर्णमाला")}</span>${NAV("abc")}</header>${scriptTabs()}
  <p style="margin:14px 0 4px">${T("Magar can be written with the same Devanagari letters as Nepali. Tap a letter to hear its sound, see a Magar word that starts with it, and how that word is spelled.","मगर भाषा पनि नेपाली जस्तै देवनागरी अक्षरमा लेखिन्छ। अक्षर थिच्नुहोस्: उच्चारण, त्यसबाट सुरु हुने मगर शब्द र त्यसको हिज्जे हेर्नुहोस्।")}</p>
  <div id="ld"></div>
  <div class="row-btns"><button class="btn" id="pl">${T("Practice letters","अक्षर अभ्यास")}</button><button class="btn ghost" id="ps">${T("Spell Magar words","मगर शब्दको हिज्जे")}</button></div>
@@ -695,7 +786,7 @@ function alpha(sel){
   </div></div>`};
  show(sel||"अ");
  document.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{show(b.dataset.lt);say(b.dataset.lt,"ne");$("ld").scrollIntoView({block:"start",behavior:"smooth"})});
- $("back").onclick=home;$("pl").onclick=()=>startAlpha("letters");$("ps").onclick=()=>startAlpha("spell");
+ $("back").onclick=home;bindTabs();$("pl").onclick=()=>startAlpha("letters");$("ps").onclick=()=>startAlpha("spell");
 }
 function startAlpha(kind){
  const L2=[...VOWELS,...CONS],steps=[];
@@ -966,6 +1057,7 @@ function foot(state,title,msg,label,fn,disabled){
 function step(){
  if(L.k>=L.steps.length)return finish();
  const s=L.steps[L.k];L.ans=null;L.checked=false;
+ if(s.t==="akq")return akStep(s);
  if(["rule","gap","build","smc"].includes(s.t))return advStep(s);
  if(s.t==="new"){
   shell(`<h2 class="q">${T("New word","नयाँ शब्द")}</h2><div class="newcard pop"><span class="chip">${T("needs native review","मातृभाषीको जाँच बाँकी")}</span>
@@ -1042,7 +1134,7 @@ function finish(){
  const gained=XP_PER+L.right*2;S.xp+=gained;S.dayXp+=gained;
  const t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
  if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
- if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv;
+ if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv,fromAk=!!L.akk;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
  $("app").innerHTML=`<div class="done pop">
   <svg viewBox="0 0 160 110" width="200" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
@@ -1050,7 +1142,7 @@ function finish(){
   <div class="stats"><div class="stat"><b>+${gained}</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
   <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
- $("foot").innerHTML="";$("home").onclick=fromAdv?advanced:home;if(fromAdv)$("home").textContent=T("Back to Advanced","उच्च तहमा फर्कनुहोस्");L=null;
+ $("foot").innerHTML="";$("home").onclick=fromAk?()=>alpha():fromAdv?advanced:home;if(fromAk)$("home").textContent=T("Back to the alphabet","वर्णमालामा फर्कनुहोस्");else if(fromAdv)$("home").textContent=T("Back to Advanced","उच्च तहमा फर्कनुहोस्");L=null;
 }
 
 
