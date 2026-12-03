@@ -279,6 +279,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .nudge.inst .btn{min-height:40px;padding:6px 16px;flex:none}
 .steps{padding-left:20px;display:grid;gap:8px}
 @supports (color:light-dark(red,red)){:root{--bg:light-dark(#fbf7ee,#10201a); --card:light-dark(#ffffff,#183026); --ink:light-dark(#17251d,#eef3ea); --soft:light-dark(#5b6b60,#a9b8ad); --line:light-dark(#e3dccb,#2b463a); --green:light-dark(#1f7a45,#4cc27a); --green2:light-dark(#cfe9d3,#1d4a31); --gold2:light-dark(#fff0cc,#3d3214); --red:light-dark(#c4302b,#ff7a70); --red2:light-dark(#fde0dc,#45201c); --t1:light-dark(#d9ecc9,#173a26); --t2:light-dark(#c3e0ae,#1b4430); --t3:light-dark(#a9d394,#1f4d35);}}
+.top{transition:transform .2s ease}.top.hid{transform:translateY(-115%)}
+.top.homet{position:relative;top:0}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -349,7 +351,9 @@ const mean=w=>G()==="en"?esc(w[1]):G()==="np"?`<span lang="ne">${esc(w[2])}</spa
 const meanTxt=w=>esc(G()==="en"?w[1]:G()==="np"?w[2]:`${w[1]} / ${w[2]}`);
 const top0=()=>{const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
 const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
-addEventListener("resize",fit);setInterval(fit,30000);
+addEventListener("resize",fit);
+/* Headers: the home bar scrolls away with the page; on other screens the bar slides away while scrolling down and comes back on scroll up. */
+let lastY=0;document.addEventListener("scroll",()=>{const sc=$("screen"),y=Math.max(sc?sc.scrollTop:0,scrollY||0),t=document.querySelector(".top");if(t)t.classList.toggle("hid",y>lastY&&y>90);lastY=y},{passive:true,capture:true});setInterval(fit,30000);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
 const allWords=()=>COURSE.flatMap(u=>u.words);
@@ -407,7 +411,7 @@ function home(){
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  $("app").innerHTML=`
- <header class="top"><span class="brand">jhorle</span>
+ <header class="top homet"><span class="brand">jhorle</span>
   <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
   <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
  <section class="hero">
