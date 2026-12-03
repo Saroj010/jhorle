@@ -372,6 +372,23 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
  .site .top:not(.homet) .snav{margin-right:0}
 }
 @media (min-width:820px) and (max-width:959px){.site .snav button[data-nav=cards]{display:none}}
+
+/* advanced course */
+.rulec{width:100%;box-sizing:border-box;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.rulec ul{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.45}.rulec b{color:var(--green)}
+.rex{display:grid;gap:8px}.rex>div{background:var(--green2);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+.rex>div>b{font:700 19px "Baloo 2"}.rex span,.rex small{grid-column:1/-1}.rex span{font-weight:600}.rex small{color:var(--soft);font-size:14px}
+.smean{font-size:19px;font-weight:600;margin:-6px 0 14px}
+.gapline{font:700 24px/1.3 "Baloo 2";margin:0 0 18px;overflow-wrap:anywhere}.gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold)}
+.wtiles .tile,.wrow .tile{font:700 19px "Baloo 2";min-height:50px;min-width:0}
+.advhero{display:grid;gap:12px;background:var(--green2);border:2px solid var(--green);border-radius:20px;padding:18px;margin:16px 0}
+.advhero h1{font-size:clamp(28px,6vw,40px)}.advhero p{margin:4px 0 0}.advhero .btn{justify-self:start}
+.advgrid{display:grid;gap:10px}
+.advc{display:grid;grid-template-columns:auto 1fr;column-gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;cursor:pointer}
+.advc i{grid-row:1/span 3;font:800 16px "Baloo 2";font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green)}
+.advc.dn i{background:var(--green);color:#fff}.advc b{font:700 19px/1.15 "Baloo 2"}.advc .np{color:var(--green);font-weight:600;font-size:14px}.advc small{color:var(--soft)}
+@media (min-width:600px){.site .advgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:820px){.site .advhero{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}.site .advgrid{grid-template-columns:repeat(3,1fr)}}
 /* Top bars scroll away with the page on every screen, so they never cover content. */
 .top,.top.homet{position:relative;top:0}
 </style>
@@ -439,6 +456,7 @@ const load=()=>{let v=null,n=null;try{v=JSON.parse(localStorage.getItem("jhorle"
  const best=v&&n?((n.t||0)>(v.t||0)?n:v):(v||n);if(best)Object.assign(S,best)};
 const save=()=>{S.t=Date.now();const j=JSON.stringify(S);try{localStorage.setItem("jhorle",j)}catch(e){}try{if(window.JhorleNative&&JhorleNative.save)JhorleNative.save(j)}catch(e){}};
 let L=null; // lesson in progress
+window.__jt=()=>({L,S}); // read-only peek used by the automated tests
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const G=()=>S.gloss||"both";
@@ -537,7 +555,7 @@ function home(){
   <button class="btn ghost" id="list">${T("Word list","शब्दसूची")}</button>
   <button class="btn ghost" id="addw">${T("Add a word","शब्द थप्नुहोस्")}</button>${ADMIN?`<button class="btn" id="rev">${revLabel()}</button>`:""}</div>
  <h2 class="ah">${T("Practice & more","अभ्यास र अरू")}</h2>
- <div class="hub">${(()=>{const due=dueList().length;return [["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
+ <div class="hub">${(()=>{const due=dueList().length;return [["adv",T("Advanced grammar","उच्च तह व्याकरण"),T("Sentences, tenses, endings","वाक्य, काल, प्रत्यय")],["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
   ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
   ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
@@ -550,7 +568,7 @@ function home(){
  $("trn").onclick=translator;
  $("addw").onclick=()=>openForm({kind:"new"});
  if($("inst"))$("inst").onclick=()=>{if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;home()})}else reminder()};
- document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>({daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder})[b.dataset.hub]());
+ document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>({adv:advanced,daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder})[b.dataset.hub]());
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.dialect=b.dataset.d;setCourse();save();home()});
  if($("rev"))$("rev").onclick=review;
  document.querySelectorAll("[data-ui]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.ui;save();home()});
@@ -903,6 +921,7 @@ function foot(state,title,msg,label,fn,disabled){
 function step(){
  if(L.k>=L.steps.length)return finish();
  const s=L.steps[L.k];L.ans=null;L.checked=false;
+ if(["rule","gap","build","smc"].includes(s.t))return advStep(s);
  if(s.t==="new"){
   shell(`<h2 class="q">${T("New word","नयाँ शब्द")}</h2><div class="newcard pop"><span class="chip">${T("needs native review","मातृभाषीको जाँच बाँकी")}</span>
    <div class="bigrow"><div class="big">${esc(s.w[0])}</div>${spk(s.w[3],"mg","lg")}</div><div class="devw" lang="ne">${esc(s.w[3])}</div>${spellHTML(s.w[3])}<div class="en">${esc(s.w[1])}${spk(s.w[1],"en","sm")}</div><div class="np">${esc(s.w[2])}${spk(s.w[2],"ne","sm")}</div><div class="nbtns">${fixBtn(s.w)}${audBtn(s.w)}</div></div>`);
@@ -978,7 +997,7 @@ function finish(){
  const gained=XP_PER+L.right*2;S.xp+=gained;S.dayXp+=gained;
  const t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
  if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
- if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}save();
+ if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
  $("app").innerHTML=`<div class="done pop">
   <svg viewBox="0 0 160 110" width="200" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
@@ -986,7 +1005,7 @@ function finish(){
   <div class="stats"><div class="stat"><b>+${gained}</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
   <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
- $("foot").innerHTML="";$("home").onclick=home;L=null;
+ $("foot").innerHTML="";$("home").onclick=fromAdv?advanced:home;if(fromAdv)$("home").textContent=T("Back to Advanced","उच्च तहमा फर्कनुहोस्");L=null;
 }
 
 
@@ -1034,8 +1053,126 @@ function startDaily(){
  L={i:-3,steps:buildSteps(words,[...allWords(),...words],true),k:0,right:0,wrong:0,ans:null,checked:false,title:T("Daily practice","दैनिक अभ्यास")};step();
 }
 
+
+/* ---------- advanced grammar course (website and app) ----------
+   Sentences come from Grunow-Hårsta 2011 "Adjectives and adjectivals in Magar" (Himalayan Linguistics 10.1, Tanahu and
+   Syangja Magar) and Regmi 2013, "Tense, Aspect and Modality in Magar Dhut" (TU thesis), re-spelled in the app's
+   romanization. Devanagari spellings, Nepali translations and the rule notes are Claude's drafts: all need a native speaker.
+   Sentence: [magar, english, nepali, devanagari, gap word index, [wrong options]] */
+const ADV=[
+ {id:"a1",title:"Is, was, is not",np:"हो/छ, थियो, होइन",desc:"le, ale, lea, mahale",
+  rule:["Magar puts “is” at the very end of the sentence. Tanahu Magar says <b>le</b>, Syangja Magar says <b>ale</b>.","Add <b>-a</b> for the past: <b>lea</b> / <b>alea</b> = was.","<b>mahale</b> = is not."],
+  rnp:["मगर भाषामा “छ/हो” वाक्यको अन्तिममा आउँछ। तनहुँ मगरमा <b>ले</b>, स्याङ्जा मगरमा <b>आले</b> भनिन्छ।","भूतकालका लागि <b>-आ</b> थप्नुहोस्: <b>लेआ</b> / <b>आलेआ</b> = थियो।","<b>माहाले</b> = होइन/छैन।"],
+  s:[["isai im minam ale","This house is new.","यो घर नयाँ हो।","इसै इम् मिनाम् आले",3,["lea","mahale"]],
+   ["hosai mandir purano le","That temple is old.","त्यो मन्दिर पुरानो छ।","होसै मान्दिर् पुरानो ले",3,["lea","mahale"]],
+   ["ngao myarmin ram ale","My name is Ram.","मेरो नाम राम हो।","ङाओ म्यार्मिन् राम आले",3,["mahale","alea"]],
+   ["ise bhormi lama lea","This man was a Buddhist priest.","यो मान्छे लामा थिए।","इसे भोर्मि लामा लेआ",3,["le","mahale"]],
+   ["nam nilo mahale","The sky is not blue.","आकाश निलो होइन।","नाम् निलो माहाले",2,["le","lea"]],
+   ["mahajaja batho lea","The young girl was clever.","केटी बाठी थिई।","महाजाजा बाठो लेआ",2,["le","mahale"]],
+   ["mihyu jhaang le","There is blood on the ground.","भुइँमा रगत छ।","मिह्यु झाआङ् ले",2,["lea","mahale"]],
+   ["sita ra ram rupcyoko ale","Sita and Ram are tailors.","सीता र राम दर्जी हुन्।","सीता र राम रुप्च्योको आले",4,["mahale","alea"]]]},
+ {id:"a2",title:"Now and before",np:"अहिले र पहिले",desc:"-le does, -a did, -male is doing",
+  rule:["The verb comes last. <b>-le</b> = does or will do (present and future share one form).","<b>-a</b> = did (past): <b>khasa</b> built, <b>raha</b> came.","<b>-male</b> = is doing right now: <b>rapmale</b> is crying."],
+  rnp:["क्रियापद अन्तिममा आउँछ। <b>-ले</b> = गर्छ वा गर्नेछ (वर्तमान र भविष्यको एउटै रूप)।","<b>-आ</b> = गर्‍यो (भूत): <b>खासा</b> बनायो, <b>राहा</b> आयो।","<b>-मले</b> = अहिले गर्दै छ: <b>राप्मले</b> रोइरहेको छ।"],
+  s:[["hose dherai cho jyale","They eat a lot of rice.","उनीहरू धेरै भात खान्छन्।","होसे धेरै छो ज्याले",3,["khasa","rapmale"]],
+   ["gyachyo gwae bir myertungang mim khasa","The red bird has built a nest in the pomelo tree.","रातो चराले भोगटेको रूखमा गुँड बनायो।","ग्याच्यो ग्वाए बिर् म्येर्टुङाङ् मिम् खासा",5,["jyale","rapmale"]],
+   ["rokotyak mijako dhari thuprai raha","Many frog children also came.","धेरै भ्यागुताका बच्चा पनि आए।","रोकोट्याक् मिजाको धरि थुप्रै राहा",4,["jyale","lohnis"]],
+   ["khercyo mijaja rapmale","The running child is crying.","दौडिरहेको बच्चा रोइरहेको छ।","खेर्च्यो मिजाजा राप्मले",2,["raha","khasa"]],
+   ["jajako marhangmale","The children are happy (now).","बच्चाहरू (अहिले) खुसी छन्।","जाजाको मर्हाङ्मले",1,["marhangnis","raha"]],
+   ["cho phincyo chanha","The meal is cooked.","भात पाक्यो।","छो फिन्च्यो छन्हा",2,["jyale","rapmale"]],
+   ["hosei pihin dhilo le","He is late today.","ऊ आज ढिलो छ।","होसेइ पिहिन् ढिलो ले",3,["raha","mahale"]]]},
+ {id:"a3",title:"In, from, of, to",np:"मा, बाट, को, लाई",desc:"-ang, -ing, -o, -ke, -e",
+  rule:["Magar adds small endings to nouns, like Nepali मा, बाट, को, लाई:","<b>-ang</b> in, at: <b>imang</b> in the house · <b>-ing</b> from: <b>iming</b> from the house · <b>-lak</b> toward","<b>-o</b> of: <b>ngao</b> my · <b>-ke</b> to: <b>nanike</b> to little sister · <b>-e</b> marks who did it (like ले): <b>gwae</b> the bird (did)"],
+  rnp:["मगर भाषामा नामपछि नेपालीको मा, बाट, को, लाई जस्तै सानो प्रत्यय जोडिन्छ:","<b>-आङ्</b> मा: <b>इमाङ्</b> घरमा · <b>-इङ्</b> बाट: <b>इमिङ्</b> घरबाट · <b>-लाक्</b> तिर","<b>-ओ</b> को: <b>ङाओ</b> मेरो · <b>-के</b> लाई: <b>नानीके</b> बहिनीलाई · <b>-ए</b> ले: <b>ग्वाए</b> चराले"],
+  s:[["hose imang kat mharchyo jaja lea","In that house there was a small boy.","त्यो घरमा एउटा सानो केटा थियो।","होसे इमाङ् काट् म्हार्च्यो जाजा लेआ",1,["iming","imo"]],
+   ["iming bhogdiscyo rokotyak lea","It was the frog who had run away from home.","घरबाट भागेको भ्यागुता थियो।","इमिङ् भोग्दिस्च्यो रोकोट्याक् लेआ",0,["imang","imke"]],
+   ["mahajaja ngao nani ale","The young girl is my little sister.","केटी मेरी बहिनी हो।","महाजाजा ङाओ नानी आले",1,["ngake","ngaang"]],
+   ["chacyokoke usha yaho","Give the medicine to the sick ones!","बिरामीहरूलाई औषधि देऊ।","छाच्योकोके उशा याहो",0,["chacyokoang","chacyokoing"]],
+   ["gyachyo gwae bir myertungang mim khasa","The red bird has built a nest in the pomelo tree.","रातो चराले भोगटेको रूखमा गुँड बनायो।","ग्याच्यो ग्वाए बिर् म्येर्टुङाङ् मिम् खासा",3,["myertungke","myertungo"]],
+   ["mihyu jhaang le","There is blood on the ground.","भुइँमा रगत छ।","मिह्यु झाआङ् ले",1,["jhaing","jhake"]]]},
+ {id:"a4",title:"Not and don't",np:"होइन र नगर",desc:"ma-, mahale, ma-...-nis",
+  rule:["Put <b>ma-</b> in front of a verb to say “not”: <b>marhangmale</b> is happy → <b>mamarhangmale</b> is not happy.","<b>mahale</b> = is not.","“Don't!” = <b>ma-</b> + verb + <b>-nis</b> (polite) or <b>-o</b> (plain): <b>majyanis</b> don't eat!"],
+  rnp:["क्रियाको अगाडि <b>म-</b> राखेर “न/नगर्ने” भनिन्छ: <b>मर्हाङ्मले</b> खुसी छ → <b>ममर्हाङ्मले</b> खुसी छैन।","<b>माहाले</b> = होइन।","“नगर!” = <b>म-</b> + क्रिया + <b>-निस्</b> (आदरार्थी) वा <b>-ओ</b> (सामान्य): <b>मज्यानिस्</b> नखानुहोस्!"],
+  s:[["nam nilo mahale","The sky is not blue.","आकाश निलो होइन।","नाम् निलो माहाले",2,["le","ale"]],
+   ["babuja mamarhangmale","The little boy is not happy (just now).","सानो केटा (अहिले) खुसी छैन।","बाबुजा ममर्हाङ्मले",1,["marhangmale","marhangnis"]],
+   ["hosai gyachyoko majyanis","Don't eat those red ones!","ती राता नखानुहोस्!","होसै ग्याच्योको मज्यानिस्",2,["jyale","jyanis"]],
+   ["phichako magohnis","Don't harvest the green ones!","काँचा नटिप्नुहोस्!","फिचाको मगोह्निस्",1,["gohnis","gohle"]],
+   ["duncyo di magapo","Don't scoop muddy water!","धमिलो पानी नझिक!","दुन्च्यो दि मगापो",2,["gapo","gaple"]]]},
+ {id:"a5",title:"Asking someone to do",np:"अह्राउने र अनुरोध",desc:"-o, -nis, -ing",
+  rule:["Plain command: verb + <b>-o</b>: <b>yaho</b> give!","Polite command: verb + <b>-nis</b> or <b>-ni</b>: <b>lohnis</b> please throw away, <b>hurhni</b> please wash.","“Let's”: verb + <b>-ing</b>: <b>marhanging</b> let's be happy!"],
+  rnp:["सामान्य आदेश: क्रिया + <b>-ओ</b>: <b>याहो</b> देऊ!","आदरार्थी: क्रिया + <b>-निस्</b> वा <b>-नि</b>: <b>लोह्निस्</b> फाल्नुहोस्, <b>हुर्ह्नि</b> धुनुहोस्।","“गरौँ”: क्रिया + <b>-इङ्</b>: <b>मर्हाङिङ्</b> खुसी होऔँ!"],
+  s:[["chacyokoke usha yaho","Give the medicine to the sick ones!","बिरामीहरूलाई औषधि देऊ।","छाच्योकोके उशा याहो",2,["yahle","yahing"]],
+   ["hosai myarkhis lohnis","Throw away those rotten things!","ती कुहिएका कुरा फाल्नुहोस्!","होसै म्यार्खिस् लोह्निस्",2,["lohle","lohmale"]],
+   ["mekhe dherai hurhni","Wash the intestines very well!","आन्द्रा राम्ररी धुनुहोस्!","मेखे धेरै हुर्ह्नि",2,["hurhle","hurha"]],
+   ["hosiyar jatnis","Be careful!","होसियार हुनुहोस्!","होसियार जात्निस्",1,["jatle","jata"]],
+   ["marhangnis","Be happy!","खुसी हुनुहोस्!","मर्हाङ्निस्",-1,[]],
+   ["marhanging","Let's be happy!","खुसी होऔँ!","मर्हाङिङ्",-1,[]]]},
+ {id:"a6",title:"Describing things",np:"वर्णन गर्ने",desc:"-cyo, plurals -ko, comparing",
+  rule:["<b>-cyo</b> (Tanahu) or <b>-cha</b> (Syangja) makes a describing word: <b>seh</b> → <b>sehcyo</b> beautiful.","Describing words come before the noun (<b>sehcyo kanthmala</b> a beautiful necklace) or before <b>le</b>.","<b>-ko</b> makes plurals: <b>jaja</b> child → <b>jajako</b> children. Comparing: X <b>tenang</b> = than X."],
+  rnp:["<b>-च्यो</b> (तनहुँ) वा <b>-चा</b> (स्याङ्जा) ले विशेषण बनाउँछ: <b>सेह्</b> → <b>सेह्च्यो</b> राम्रो।","विशेषण नामको अगाडि (<b>सेह्च्यो कण्ठमाला</b> राम्रो कण्ठमाला) वा <b>ले</b> को अगाडि आउँछ।","<b>-को</b> ले बहुवचन बनाउँछ: <b>जाजा</b> बच्चा → <b>जाजाको</b> बच्चाहरू। तुलना: X <b>तेनाङ्</b> = X भन्दा।"],
+  s:[["srijana sehchyo le","Srijana is beautiful.","सृजना राम्री छिन्।","स्रिजाना सेह्च्यो ले",1,["seh","sehko"]],
+   ["hose sehcyo kanthmala le","He has a beautiful necklace.","उनीसँग राम्रो कण्ठमाला छ।","होसे सेह्च्यो कण्ठमाला ले",1,["seh","sehle"]],
+   ["rha mija bocyo le","The baby goat is white.","पाठो सेतो छ।","र्हा मिजा बोच्यो ले",2,["bo","boko"]],
+   ["lenja mhorhcyo le","The young man is foolish.","केटो मूर्ख छ।","लेन्जा म्होर्ह्च्यो ले",1,["mhorh","mhorhko"]],
+   ["jajako marhangmale","The children are happy (now).","बच्चाहरू (अहिले) खुसी छन्।","जाजाको मर्हाङ्मले",0,["jaja","jajake"]],
+   ["karhangcha bhai marhcha bhai tenang dhaling balio ale","Elder brother is stronger than younger brother.","दाइ भाइभन्दा बलियो छ।","कर्हाङ्चा भाइ मर्ह्चा भाइ तेनाङ् ढलिङ् बलियो आले",4,["teke","tenis"]]]}
+];
+const advDone=()=>S.adv||(S.adv={});
+function advSteps(u){
+ const steps=[{t:"rule",u}],pool=u.s;
+ u.s.forEach((x,i)=>{if(x[4]>=0&&i%2===0)steps.push({t:"gap",x});else steps.push({t:"build",x})});
+ shuffle(u.s).slice(0,3).forEach(x=>{const others=shuffle(ADV.flatMap(v=>v.s).filter(o=>o[1]!==x[1])).filter((o,i,a)=>a.findIndex(y=>y[1]===o[1])===i).slice(0,3);steps.push({t:"smc",x,opts:shuffle([x,...others])})});
+ return steps}
+function startAdv(i){L={i:-1,adv:ADV[i].id,steps:advSteps(ADV[i]),k:0,right:0,wrong:0,ans:null,checked:false,title:T(ADV[i].title,ADV[i].np)};step()}
+function startBuilder(){const all=shuffle([...SENTS.map(x=>[x[0],x[1],x[2],x[3],-1,[]]),...ADV.flatMap(u=>u.s)]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i&&x[0].split(" ").length>1).slice(0,8);
+ L={i:-1,adv:"build",steps:all.map(x=>({t:"build",x})),k:0,right:0,wrong:0,ans:null,checked:false,title:T("Sentence builder","वाक्य बनाउने")};step()}
+const sentMean=x=>S.ui==="np"?x[2]:x[1];
+function advStep(s){
+ if(s.t==="rule"){const u=s.u;
+  shell(`<h2 class="q">${T(u.title,u.np)}</h2><div class="rulec pop"><span class="chip">${T("draft · needs native review","मस्यौदा · मातृभाषीको जाँच बाकी")}</span>
+   <ul>${(S.ui==="np"?u.rnp:u.rule).map(r=>`<li>${r}</li>`).join("")}</ul>
+   <div class="rex">${u.s.slice(0,3).map(x=>`<div><b>${esc(x[0])}</b>${spk(x[3],"mg","sm")}<span lang="ne">${esc(x[3])}</span><small>${esc(x[1])} · ${esc(x[2])}</small></div>`).join("")}</div></div>`);
+  foot("","","",T("Start practice","अभ्यास सुरु"),next);return}
+ if(s.t==="gap"){const x=s.x,w=x[0].split(" "),opts=shuffle([w[x[4]],...x[5]]);s.opts=opts;s.ansI=opts.indexOf(w[x[4]]);
+  shell(`<h2 class="q">${T("Fill in the gap","खाली ठाउँ भर्नुहोस्")}</h2><p class="smean">${esc(sentMean(x))}</p>
+   <p class="gapline">${w.map((v,j)=>j===x[4]?'<span class="gap">?</span>':esc(v)).join(" ")}</p>
+   <div class="opts" id="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>`);
+  $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||L.checked)return;document.querySelectorAll(".opt").forEach(y=>y.setAttribute("aria-pressed",y===b));L.ans=+b.dataset.j;foot("","","",T("Check","जाँच्नुहोस्"),checkAdv)};
+  foot("","","",T("Check","जाँच्नुहोस्"),checkAdv,true);return}
+ if(s.t==="build"){const x=s.x,w=x[0].split(" "),extra=shuffle(ADV.flatMap(u=>u.s).flatMap(y=>y[0].split(" ")).filter(v=>!w.includes(v))).slice(0,w.length>3?2:1);
+  const tiles=shuffle([...w,...extra]),picked=[];
+  shell(`<h2 class="q">${T("Build the sentence in Magar","मगर भाषामा वाक्य बनाउनुहोस्")}</h2><p class="smean">${esc(sentMean(x))}</p>
+   <div class="ansrow wrow" id="ar" aria-live="polite"></div><div class="tiles wtiles" id="tl">${tiles.map((a,j)=>`<button class="tile" data-j="${j}">${esc(a)}</button>`).join("")}</div>`);
+  const draw=()=>{$("ar").innerHTML=picked.map((j,k)=>`<button class="tile" data-k="${k}">${esc(tiles[j])}</button>`).join("");
+   document.querySelectorAll("#tl .tile").forEach(b=>b.disabled=picked.includes(+b.dataset.j));foot("","","",T("Check","जाँच्नुहोस्"),checkAdv,!picked.length)};
+  $("tl").onclick=e=>{const b=e.target.closest(".tile");if(!b||L.checked||b.disabled)return;picked.push(+b.dataset.j);draw()};
+  $("ar").onclick=e=>{const b=e.target.closest(".tile");if(!b||L.checked)return;picked.splice(+b.dataset.k,1);draw()};
+  L.built=()=>picked.map(j=>tiles[j]).join(" ");draw();return}
+ if(s.t==="smc"){const x=s.x;
+  shell(`<h2 class="q">${T("What does this mean?","यसको अर्थ के हो?")}</h2><p class="gapline">${esc(x[0])}${spk(x[3],"mg","sm")}</p><p class="small" lang="ne" style="margin-top:-10px">${esc(x[3])}</p>
+   <div class="opts" id="opts">${s.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(sentMean(o))}</button>`).join("")}</div>`);
+  $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||L.checked)return;document.querySelectorAll(".opt").forEach(y=>y.setAttribute("aria-pressed",y===b));L.ans=+b.dataset.j;foot("","","",T("Check","जाँच्नुहोस्"),checkAdv)};
+  foot("","","",T("Check","जाँच्नुहोस्"),checkAdv,true)}
+}
+function checkAdv(){const s=L.steps[L.k],x=s.x;let ok;
+ if(s.t==="build"){ok=L.built()===x[0];document.querySelectorAll(".tile").forEach(b=>b.disabled=true)}
+ else{if(L.ans==null)return;const right=s.t==="gap"?s.ansI:s.opts.indexOf(x);ok=L.ans===right;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add("ok");else if(j===L.ans)b.classList.add("bad")})}
+ L.checked=true;result(ok,null,`<b>${esc(x[0])}</b> = ${esc(sentMean(x))}${spk(x[3],"mg","sm")}`);
+}
+function advanced(){
+ top0();$("foot").innerHTML="";const d=advDone(),n=ADV.filter(u=>d[u.id]).length;
+ $("app").innerHTML=`${subTop(T("Advanced","उच्च तह"))}
+ <section class="advhero"><div><h1>${T("Go beyond words","शब्दभन्दा अगाडि")}</h1><p>${T("Learn how Magar sentences work: “is” and “was”, past and present, endings like in, from and to, saying no, giving commands, and describing things.","मगर वाक्य कसरी बन्छ सिक्नुहोस्: छ र थियो, भूत र वर्तमान, मा, बाट, लाई जस्ता प्रत्यय, होइन भन्ने, आदेश दिने र वर्णन गर्ने।")}</p>
+  <p class="small">${T(`${n} of ${ADV.length} units done`,`${NUM(ADV.length)} मध्ये ${NUM(n)} एकाइ सकियो`)}</p></div>
+  <button class="btn" id="bld">${T("Sentence builder","वाक्य बनाउने")}</button></section>
+ <div class="advgrid">${ADV.map((u,i)=>`<button class="advc ${d[u.id]?"dn":""}" data-adv="${i}"><i>${d[u.id]?"✓":NUM(i+1)}</i><b>${esc(T(u.title,u.np))}</b><span class="np" lang="ne">${esc(T(u.np,u.title))}</span><small>${esc(u.desc)} · ${NUM(u.s.length)} ${T("sentences","वाक्य")}</small></button>`).join("")}</div>
+ <p class="small wl-draft"><span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T("Example sentences come from published studies of Tanahu and Syangja Magar (Grunow-Hårsta 2011; Regmi 2013). The spelling, Nepali translations and rule notes are drafts that a native speaker still needs to check. Where the two areas differ, both forms are mentioned.","उदाहरण वाक्यहरू तनहुँ र स्याङ्जा मगरका प्रकाशित अध्ययन (ग्रुनो-होर्स्टा २०११; रेग्मी २०१३) बाट लिइएका हुन्। हिज्जे, नेपाली अनुवाद र नियमहरू मस्यौदा हुन्, मातृभाषीले जाँच्न बाँकी छ।")}</p>`;
+ $("back").onclick=home;$("bld").onclick=startBuilder;
+ document.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>startAdv(+b.dataset.adv));
+}
 /* ---------- shared screen bits ---------- */
-const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()]];
+const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["adv",T("Advanced","उच्च तह"),()=>advanced()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()]];
 const NAV=on=>`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
