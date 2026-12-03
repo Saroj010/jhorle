@@ -11,13 +11,13 @@ grep -q '^const PUBLIC=true;' site/index.html
 cp icon.svg site/icon.svg
 cat > site/manifest.webmanifest <<'EOF'
 {"id":"./","name":"Jhorle: Learn Magar","short_name":"Jhorle","description":"Speak Magar. Keep it alive. Free Magar lessons.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f6f4ef","theme_color":"#0b6e4f",
- "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
 EOF
 V=$(date +%Y%m%d%H%M)
 cat > site/sw.js <<EOF
 // Offline cache for the Jhorle website. The version changes on every build.
 const CACHE = "jhorle-site-$V";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-180.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches["delete"](k)))).then(() => self.clients.claim())
