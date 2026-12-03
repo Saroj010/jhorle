@@ -405,6 +405,7 @@ const I={
 };
 
 /* ---------- home ---------- */
+const APPV="2026.12.03-1106";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -450,7 +451,7 @@ function home(){
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
   ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
   ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
- <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>`;
+ <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>`;
  drawTrail();
  $("hill").onclick=e=>{const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
  $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
@@ -613,9 +614,9 @@ let TRDIR="ne2mg";
 const EN_SKIP=new Set(["the","a","an","is","am","are","was","were","in","on","at","to","of","does","do"]);
 function translator(){
  top0();$("foot").innerHTML="";
- const dirs=[["ne2mg","नेपाली → मगर"],["en2mg","English → Magar"],["mg2ne","मगर → नेपाली"]];
- const ph={ne2mg:"नेपाली लेख्नुहोस् (देवनागरी वा रोमन), जस्तै: ma ghar ma bhat khanchhu",en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
- const sample={ne2mg:"म घरमा भात खान्छु",en2mg:"my mother drinks water",mg2ne:"nga ima jyat jyaki"}[TRDIR];
+ const dirs=[["ne2mg","नेपाली → मगर"],["rn2mg",T("Roman Nepali → Magar","रोमन नेपाली → मगर")],["en2mg","English → Magar"],["mg2ne","मगर → नेपाली"]];
+ const ph={ne2mg:"नेपाली लेख्नुहोस् (देवनागरी वा रोमन), जस्तै: ma ghar ma bhat khanchhu",rn2mg:T("Type Nepali in Roman letters, e.g. ma ghar ma bhat khanchhu","नेपाली रोमन अक्षरमा लेख्नुहोस्, जस्तै: ma ghar ma bhat khanchhu"),en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
+ const sample={ne2mg:"म घरमा भात खान्छु",rn2mg:"ma ghar ma bhat khanchhu",en2mg:"my mother drinks water",mg2ne:"nga ima jyat jyaki"}[TRDIR];
  $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Translate","अनुवाद")}</span></header>
  <div class="dia trd" role="group" aria-label="Direction">${dirs.map(([k,l])=>`<button aria-pressed="${TRDIR===k}" data-dir="${k}">${l}</button>`).join("")}</div>
  <div class="trbox"><textarea id="tin" rows="3" lang="${TRDIR==="en2mg"?"en":"ne"}" placeholder="${esc(ph)}" aria-label="${T("Text to translate","अनुवाद गर्ने पाठ")}" spellcheck="false">${esc(sample)}</textarea>
@@ -625,17 +626,18 @@ function translator(){
  <h2 class="ah">${T("Example sentences","उदाहरण वाक्य")}</h2><div class="sents">${SENTS.map((x,i)=>`<button class="sent" data-si="${i}"><b lang="ne">${esc(x[3])}</b><span>${esc(x[0])}</span><span class="np">${esc(S.ui==="np"?x[2]:x[1]+" · "+x[2])}</span></button>`).join("")}</div>
  <p class="small trnote"><span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T(`Word-for-word only, using a dictionary of ${DICT.length} words. Magar puts words in the same order as Nepali, so the result is roughly readable, but verbs stay in their base form and grammar endings are dropped.`,`शब्द-शब्द अनुवाद मात्र, ${NUM(DICT.length)} शब्दको शब्दकोशबाट। मगर र नेपालीको वाक्य क्रम उस्तै भएकाले नतिजा अलि अलि बुझिन्छ, तर क्रियाहरू मूल रूपमै रहन्छन् र व्याकरणका अन्त्य हटाइन्छन्।`)}</p>`;
  const tin=$("tin");
- const run=()=>{const ex=SIDX[TRDIR].get(snorm(tin.value)),toMg=TRDIR!=="mg2ne";
+ const D=TRDIR==="rn2mg"?"ne2mg":TRDIR;
+ const run=()=>{const ex=SIDX[D].get(snorm(tin.value)),toMg=TRDIR!=="mg2ne";
   if(ex){$("tout").innerHTML=`<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")} · ${T("example sentence","उदाहरण वाक्य")}${spk(toMg?ex[3]:ex[2],toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${esc(toMg?ex[3]:ex[2])}</div><div class="trsub">${esc(toMg?ex[0]:ex[1])}</div>`;$("tchips").innerHTML="";$("sin").dataset.say=tin.value;return}
-  const r=translate(tin.value,TRDIR);
+  const r=translate(tin.value,D);
   const main=r.map(x=>x.sep?esc(x.sep):x.skip?"":x.miss?`<span class="miss">${esc(x.src)}</span>`:esc(toMg?x.w[3]:x.w[2].split(" / ")[0])).join("");
   const sub=r.map(x=>x.sep?esc(x.sep):x.skip?`<span class="skip">${esc(x.src)}</span>`:x.miss?`<span class="miss">${esc(x.src)}</span>`:esc(toMg?x.w[0]:x.w[1])).join("");
   const sayTxt=r.filter(x=>x.w).map(x=>toMg?x.w[3]:x.w[2].split(" / ")[0]).join(" ");
   const miss=r.filter(x=>x.miss).length;
-  const roman=TRDIR==="ne2mg"&&isLatin(tin.value);
+  const roman=D==="ne2mg"&&isLatin(tin.value);
   const readAs=roman?r.map(x=>x.sep?esc(x.sep):x.read?esc(x.read):x.skip?"":`<span class="miss">${esc(x.src)}</span>`).join(""):"";
   $("tout").innerHTML=tin.value.trim()?`${roman?`<div class="small rdas">${T("Read as Nepali","नेपालीमा पढियो")}: <span lang="ne">${readAs}</span></div>`:""}<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")}${spk(sayTxt,toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${main}</div><div class="trsub">${sub}</div>
-   ${miss?`<div class="small">${T(`${miss} word${miss>1?"s are":" is"} not in the dictionary yet (underlined).`,`${NUM(miss)} शब्द शब्दकोशमा अझै छैन (रेखाङ्कित)।`)} <button class="fixb" data-add="${esc(r.find(x=>x.miss).src)}" data-adddir="${TRDIR}">${T("Add it","थप्नुहोस्")}</button></div>`:""}`
+   ${miss?`<div class="small">${T(`${miss} word${miss>1?"s are":" is"} not in the dictionary yet (underlined).`,`${NUM(miss)} शब्द शब्दकोशमा अझै छैन (रेखाङ्कित)।`)} <button class="fixb" data-add="${esc(r.find(x=>x.miss).src)}" data-adddir="${D}">${T("Add it","थप्नुहोस्")}</button></div>`:""}`
    :`<div class="small">${T("Start typing to see the translation.","अनुवाद हेर्न लेख्न सुरु गर्नुहोस्।")}</div>`;
   $("tchips").innerHTML=r.filter(x=>x.w).map(x=>`<div class="tchip"><span class="small">${esc(x.src)}</span><b lang="ne">${esc(x.w[3])}</b><span>${esc(x.w[0])} · ${meanTxt(x.w)}</span>${x.cut?`<span class="small">${T(`ending ${x.cut} left out`,`${x.cut} हटाइयो`)}</span>`:""}${x.verb?`<span class="small">${T("base form","मूल रूप")}</span>`:""}${fixBtn(x.w)}${spk(x.w[3],"mg","sm")}</div>`).join("");
   $("sin").dataset.say=tin.value;$("sin").dataset.sl=TRDIR==="en2mg"?"en":TRDIR==="mg2ne"?"mg":"ne";

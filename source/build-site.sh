@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 mkdir -p site
 HEAD='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Learn the Magar language from zero: Magar Dhut and Kham lessons, alphabet, translator and practice."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle">'
 { echo "$HEAD"; sed -n '1,/<\/style>/p' index.html; echo '</head><body>'; sed -n '/<\/style>/,$p' index.html | tail -n +2; echo '</body></html>'; } \
-  | sed 's/^const PUBLIC=false;/const PUBLIC=true;/' > site/index.html
+  | sed 's/^const PUBLIC=false;/const PUBLIC=true;/' | sed "s/^const APPV=\"dev\";/const APPV=\"$(date +%Y.%m.%d-%H%M)\";/" > site/index.html
 grep -q '^const PUBLIC=true;' site/index.html
 cp icon.svg site/icon.svg
 cat > site/manifest.webmanifest <<'EOF'
