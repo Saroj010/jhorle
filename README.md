@@ -4,7 +4,7 @@ A free, gamified course for learning the Magar language from zero, in English or
 Magar Dhut first, with a starter Magar Kham course.
 
 **Open the app:** https://saroj010.github.io/jhorle/
-**Android app (no Play Store):** download the APK from [Releases](../../releases/latest), then follow [INSTALL-ANDROID.md](INSTALL-ANDROID.md).
+**Android app (no Play Store):** download [Jhorle.apk](https://saroj010.github.io/jhorle/download/Jhorle.apk), then follow [INSTALL-ANDROID.md](INSTALL-ANDROID.md).
 
 > **Draft content.** Every Magar word, sentence and culture note here still needs checking by native speakers.
 > Corrections are very welcome.

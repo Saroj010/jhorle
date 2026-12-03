@@ -1044,6 +1044,7 @@ function reminder(){
  <label class="fl"><span>${T("Reminder time","सम्झनाको समय")}</span><input type="time" id="rt" class="inp" value="${esc(tm)}"></label>
  <div class="row-btns"><a class="btn" id="gcal" target="_blank" rel="noopener">${T("Add to Google Calendar","Google Calendar मा थप्नुहोस्")}</a>${inClaude()?"":`<a class="btn ghost" id="ics" download="jhorle-reminder.ics">${T("Calendar file (iPhone, Outlook)","क्यालेन्डर फाइल (iPhone, Outlook)")}</a>`}</div>
  <h2 class="ah">${T("Install the app","एप इन्स्टल गर्नुहोस्")}</h2>
+ ${PUBLIC&&!window.JhorleNative?`<div class="row-btns"><a class="btn ghost" href="download/Jhorle.apk" download>${T("Download the Android app (APK)","एन्ड्रोइड एप डाउनलोड (APK)")}</a></div>`:""}
  ${INSTALL?`<div class="row-btns"><button class="btn" id="inst2">${T("Install Jhorle","Jhorle इन्स्टल गर्नुहोस्")}</button></div>`:""}
  <ol class="steps"><li><b>Android:</b> ${T("open the link in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.","लिङ्क Chrome मा खोल्नुहोस्, ⋮ मेनु थिच्नुहोस्, अनि “Install app” वा “Add to Home screen” छान्नुहोस्।")}</li>
  <li><b>iPhone:</b> ${T("open the link in Safari, tap Share (the square with an arrow), then “Add to Home Screen”.","लिङ्क Safari मा खोल्नुहोस्, Share (तीर भएको बाकस) थिच्नुहोस्, अनि “Add to Home Screen” छान्नुहोस्।")}</li></ol>
