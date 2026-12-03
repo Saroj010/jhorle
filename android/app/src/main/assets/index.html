@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Learn the Magar language from zero: Magar Dhut and Kham lessons, alphabet, translator and practice."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle">
+<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Learn the Magar language from zero: Magar Dhut and Kham lessons, alphabet, translator and practice."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle">
 <title>Jhorle Magar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1f5c3a">
@@ -121,7 +121,7 @@ background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px
 /* phone preview: S24-sized screen (360 x 780 CSS px) on wide displays; real phones get the bare app */
 .stage,.phone,.screen{display:contents}
 .sbar,.cam,.side{display:none}
-@media (min-width:720px),(min-width:430px) and (pointer:fine){
+@media (min-width:100000px){
 html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(120% 90% at 30% 20%,#e4f1d8,#b9dba2);background:radial-gradient(120% 90% at 30% 20%,light-dark(#e4f1d8,#16301f),light-dark(#b9dba2,#0b1711))}
 .stage{display:flex;align-items:center;justify-content:center;gap:56px;height:100%;padding:16px max(5vw,16px)}
@@ -281,6 +281,58 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .steps{padding-left:20px;display:grid;gap:8px}
 .rdas{margin:0 0 6px}.rdas span{font-weight:600}
 @supports (color:light-dark(red,red)){:root{--bg:light-dark(#fbf7ee,#10201a); --card:light-dark(#ffffff,#183026); --ink:light-dark(#17251d,#eef3ea); --soft:light-dark(#5b6b60,#a9b8ad); --line:light-dark(#e3dccb,#2b463a); --green:light-dark(#1f7a45,#4cc27a); --green2:light-dark(#cfe9d3,#1d4a31); --gold2:light-dark(#fff0cc,#3d3214); --red:light-dark(#c4302b,#ff7a70); --red2:light-dark(#fde0dc,#45201c); --t1:light-dark(#d9ecc9,#173a26); --t2:light-dark(#c3e0ae,#1b4430); --t3:light-dark(#a9d394,#1f4d35);}}
+
+/* ---------- public website on wide screens (html.site, set by build-site.sh) ---------- */
+.hgrid{display:contents}
+.wl-hero{display:grid;gap:12px;justify-items:center;width:100%}
+.wl-copy{display:grid;gap:10px;justify-items:center}
+.wl-brand{font-size:44px;margin:0}
+.wl-h{font-size:clamp(34px,9vw,64px);line-height:.98}
+.wl-np{font:700 22px Mukta,sans-serif;color:var(--green);margin:0}
+.wl-sub{margin:0;color:var(--soft);max-width:34em}
+.wl-q{font-size:24px;margin-top:10px}.wl-q span{display:block;font:600 18px Mukta,sans-serif;color:var(--green);margin-top:4px}
+.wl-art{width:100%;max-width:420px}.wl-svg{width:100%;height:auto;display:block}
+.wl-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:22px;text-align:left}
+.wl-f{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.wl-f i{font:800 15px "Baloo 2";font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);margin-bottom:4px}
+.wl-f b{font:700 18px/1.15 "Baloo 2"}.wl-f .np{font-size:14px;color:var(--green);font-weight:600}.wl-f p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
+.wl-get{width:100%;margin-top:22px;padding:18px;border-radius:20px;background:var(--green2);border:2px solid var(--green);text-align:left}
+.wl-get h2{font-size:26px}.wl-get p{margin:4px 0 0}.wl-get .row-btns{margin:12px 0 0}
+.wl-draft{max-width:44em;margin-top:18px}
+@media (min-width:700px){
+ .site .app{max-width:760px}
+ .site .wl-feats{grid-template-columns:repeat(3,1fr)}
+ .site .decks,.site .cult,.site .sents,.site .words{grid-template-columns:1fr 1fr}
+ .site .hub{grid-template-columns:repeat(3,1fr)}
+ .site .foot>div{max-width:720px}
+}
+@media (min-width:1000px){
+ .site body{background:linear-gradient(180deg,color-mix(in srgb,var(--t1) 70%,var(--bg)) 0,var(--bg) 520px) var(--bg)}
+ .site .app{max-width:1160px;padding-left:40px;padding-right:40px}
+ .site .top{padding:18px 0}.site .brand{font-size:30px}
+ .site .welcome{padding:40px 0 48px;text-align:left;justify-items:stretch}
+ .site .wl-hero{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;justify-items:stretch}
+ .site .wl-copy{justify-items:start}
+ .site .wl-art{max-width:none}
+ .site .langs{grid-template-columns:1fr 1fr}
+ .site .wl-get{display:flex;align-items:center;justify-content:space-between;gap:24px}
+ .site .wl-get .row-btns{margin:0;flex:none}
+ .site .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:start}
+ .site .hgrid>*{grid-column:1}
+ .site .hgrid>.hill{grid-column:2;grid-row:1/span 40;margin:24px 0 30px;border-radius:28px;padding:30px 28px 50px}
+ .site .hero h1{font-size:52px}
+ .site .hub{grid-template-columns:repeat(2,1fr)}
+ .site .decks,.site .cult,.site .sents{grid-template-columns:repeat(3,1fr)}
+ .site .words{grid-template-columns:1fr 1fr}
+ .site .lesson,.site .done{max-width:720px;width:100%;margin-left:auto;margin-right:auto}
+ .site .agrid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+ .site body{height:auto;min-height:100%;background-attachment:fixed}
+ .site .hero h1{font-size:46px}
+ .site #app:has(.trbox){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start}
+ .site #app:has(.trbox)>*{grid-column:1}
+ .site #app:has(.trbox)>.top,.site #app:has(.trbox)>.ah,.site #app:has(.trbox)>.sents,.site #app:has(.trbox)>.trnote{grid-column:1/-1}
+ .site #app:has(.trbox)>.tchips{grid-column:2;grid-row:2/span 3;margin-top:0;align-content:start}
+}
 /* Top bars scroll away with the page on every screen, so they never cover content. */
 .top,.top.homet{position:relative;top:0}
 </style>
@@ -405,7 +457,7 @@ const I={
 };
 
 /* ---------- home ---------- */
-const APPV="2026.12.03-1106";
+const APPV="2026.12.03-1116";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -421,7 +473,7 @@ function home(){
  <header class="top homet"><span class="brand">jhorle</span>
   <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
   <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
- <section class="hero">
+ <div class="hgrid"><section class="hero">
   <div><h1>${T("Learn Magar,<br>one trail stop a day","मगर भाषा सिकौं,<br>दिनको एक पाइला")}</h1>
   <p>${T(`<span class="nw">${learned} words learned</span> · <span class="nw">daily goal ${DAILY_GOAL} XP</span>`,`<span class="nw">${NUM(learned)} शब्द सिकियो</span> · <span class="nw">दैनिक लक्ष्य ${NUM(DAILY_GOAL)} XP</span>`)}</p></div>
   <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Daily goal ${Math.round(pct*100)} percent">
@@ -451,7 +503,7 @@ function home(){
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
   ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
   ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
- <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>`;
+ <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p></div>`;
  drawTrail();
  $("hill").onclick=e=>{const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
  $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
@@ -467,19 +519,45 @@ function home(){
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.gloss=b.dataset.g;save();home()});
  $("reset").onclick=e=>{const b=e.target;if(b.dataset.c){S=Object.assign({},blank);save();home()}else{b.dataset.c=1;b.textContent=T("Tap again to confirm","पक्का गर्न फेरि थिच्नुहोस्")}};
 }
+const HILLS=`<svg class="wl-svg" viewBox="0 0 480 360" aria-hidden="true">
+ <circle cx="370" cy="78" r="40" fill="var(--gold)" opacity=".9"/>
+ <path d="M0 250 L95 120 150 175 245 60 330 160 390 115 480 200 V360 H0z" fill="var(--t3)"/>
+ <path d="M245 60v-44" stroke="var(--ink)" stroke-width="4"/><path d="M245 16h46l-12 11 12 11h-46z" fill="var(--gold)"/>
+ <path d="M0 268 C80 236 150 250 230 232 C320 212 400 236 480 222 V360 H0z" fill="var(--t2)"/>
+ <path d="M0 292 C90 266 170 282 250 266 C340 248 410 268 480 258 V360 H0z" fill="var(--t1)"/>
+ <path d="M0 318 C100 296 180 312 260 300 C350 286 420 302 480 294 V360 H0z" fill="var(--green)"/>
+ <g fill="var(--card)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"><path d="M96 258h40v28H96z"/><path d="M90 260l26-20 26 20z" fill="#c4302b"/><path d="M332 238h34v24h-34z"/><path d="M327 240l22-17 22 17z" fill="#c4302b"/></g>
+ <g stroke="var(--card)" stroke-width="2" opacity=".55" fill="none"><path d="M20 300 C110 280 190 292 270 282"/><path d="M200 330 C290 312 380 322 470 312"/></g></svg>`;
+const FEATS=[["Bite-size lessons","छोटा पाठ","Six words at a time, with games, XP and a daily streak.","एक पटकमा छवटा शब्द, खेल, XP र दैनिक लय।"],
+ ["वर्णमाला","वर्णमाला","See how every Magar word is spelled, letter by letter.","हरेक मगर शब्द अक्षर-अक्षर कसरी लेखिन्छ हेर्नुहोस्।"],
+ ["Translator","अनुवादक","Nepali (Devanagari or Roman) or English to Magar, live.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजीबाट मगरमा, तुरुन्तै।"],
+ ["Listen to every word","हरेक शब्द सुन्नुहोस्","A speaker button on every word, and speaking practice.","हरेक शब्दमा स्पिकर बटन, र बोल्ने अभ्यास।"],
+ ["Daily practice","दैनिक अभ्यास","Flashcards and reviews bring back words before you forget.","फ्ल्यासकार्ड र दोहोर्याइले शब्द बिर्सनु अघि फर्काउँछ।"],
+ ["Dhut and Kham","ढुट र खाम","Start with Magar Dhut, or switch to the Kham course.","मगर ढुटबाट सुरु गर्नुहोस्, वा खाम कोर्समा जानुहोस्।"]];
 function welcome(){
  top0();
  $("foot").innerHTML="";
  $("app").innerHTML=`<div class="welcome pop">
-  <svg viewBox="0 0 160 110" width="180" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
-  <span class="brand" style="font-size:44px;margin:0">jhorle</span>
-  <h1 style="font-size:28px">Which language do you know best?</h1>
-  <p class="npt" style="font-size:20px;margin:0">तपाईंलाई कुन भाषा राम्रो आउँछ?</p>
-  <div class="langs">
-   <button class="lang" data-l="en"><b>English</b><span>Learn Magar through English, with Nepali meanings beside it</span></button>
-   <button class="lang" data-l="np"><b>नेपाली</b><span>नेपाली भाषाबाट मगर भाषा सिक्नुहोस्</span></button></div>
-  <p class="small">You can change this later on the home screen. / यो पछि गृहपृष्ठमा बदल्न सकिन्छ।</p></div>`;
+ <section class="wl-hero">
+  <div class="wl-copy">
+   <span class="brand wl-brand">jhorle</span>
+   <h1 class="wl-h">Learn Magar<br>from zero</h1>
+   <p class="wl-np" lang="ne">मगर भाषा सुरुदेखि सिकौं</p>
+   <p class="wl-sub">Short daily lessons, the Devanagari alphabet, a translator and practice games. Free, and it works offline.</p>
+   <h2 class="wl-q">Which language do you know best?<span lang="ne">तपाईंलाई कुन भाषा राम्रो आउँछ?</span></h2>
+   <div class="langs">
+    <button class="lang" data-l="en"><b>English</b><span>Learn Magar through English, with Nepali meanings beside it</span></button>
+    <button class="lang" data-l="np"><b>नेपाली</b><span>नेपाली भाषाबाट मगर भाषा सिक्नुहोस्</span></button></div>
+   <p class="small">You can change this later on the home screen. / यो पछि गृहपृष्ठमा बदल्न सकिन्छ।</p>
+  </div>
+  <div class="wl-art">${HILLS}</div>
+ </section>
+ <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f"><i>${i+1}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
+ ${PUBLIC&&!window.JhorleNative?`<section class="wl-get"><div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
+  <div class="row-btns"><a class="btn" href="download/Jhorle.apk" download>Android app (APK)</a><button class="btn ghost" id="wlinst">iPhone / other phones</button></div></section>`:""}
+ <p class="small wl-draft"><span class="tag">needs review</span> All Magar words are drafts from community word lists and still need checking by native speakers. / सबै मगर शब्द मस्यौदा हुन्, मातृभाषीले जाँच्न बाँकी छ।</p></div>`;
  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.l;S.gloss=S.ui==="np"?"np":"both";save();home()});
+ if($("wlinst"))$("wlinst").onclick=()=>{S.ui=S.ui||"en";save();reminder()};
 }
 function drawTrail(){
  const h=$("hill"),t=$("trail");if(!h)return;const hb=h.getBoundingClientRect();
