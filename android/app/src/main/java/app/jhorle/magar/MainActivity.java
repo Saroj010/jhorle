@@ -64,6 +64,11 @@ public class MainActivity extends Activity {
                 if (r.isForMainFrame() && !fellBack) { fellBack = true; v.loadUrl(LOCAL); }
             }
             @Override
+            public void onReceivedSslError(WebView v, android.webkit.SslErrorHandler h, android.net.http.SslError e) {
+                h.cancel();
+                if (!fellBack && e.getUrl() != null && e.getUrl().startsWith(LIVE)) { fellBack = true; v.loadUrl(LOCAL); }
+            }
+            @Override
             public void onReceivedHttpError(WebView v, WebResourceRequest r, android.webkit.WebResourceResponse res) {
                 if (r.isForMainFrame() && res.getStatusCode() >= 400 && !fellBack) { fellBack = true; v.loadUrl(LOCAL); }
             }
