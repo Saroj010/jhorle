@@ -348,6 +348,21 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 @media (min-width:820px) and (max-height:760px){
  .site .wl-sub{font-size:15px}.site .lang{padding-block:10px}.site .wl-copy>.small{display:none}
 }
+
+/* website header (wide screens only): logo, page links, stats */
+.snav{display:none}.logo{display:none}
+.site .homet .brand{display:flex;align-items:center;gap:8px}.site .homet .brand .logo{display:block;width:28px;height:auto}
+@media (min-width:820px){
+ .site .top{gap:14px;min-height:64px;flex-wrap:nowrap;background:transparent}
+ .site .top .brand{display:flex;align-items:center;gap:10px;margin-right:0;white-space:nowrap}
+ .site .homet .brand .logo{display:block;width:clamp(28px,2.4vw,36px);height:auto}
+ .site .snav{display:flex;gap:4px;margin-left:auto;margin-right:auto;flex-wrap:nowrap;overflow:hidden}
+ .site .snav button{border:none;background:none;font:700 clamp(15px,1.2vw,17px) Mukta,system-ui,sans-serif;color:var(--soft);padding:9px clamp(8px,1vw,16px);border-radius:99px;white-space:nowrap;cursor:pointer}
+ .site .snav button:hover{background:var(--card);color:var(--ink)}
+ .site .snav button[aria-current=page]{background:var(--green2);color:var(--green)}
+ .site .top:not(.homet) .snav{margin-right:0}
+}
+@media (min-width:820px) and (max-width:959px){.site .snav button[data-nav=cards]{display:none}}
 /* Top bars scroll away with the page on every screen, so they never cover content. */
 .top,.top.homet{position:relative;top:0}
 </style>
@@ -484,7 +499,7 @@ function home(){
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  $("app").innerHTML=`
- <header class="top homet"><span class="brand">jhorle</span>
+ <header class="top homet"><span class="brand"><img class="logo" src="icon.svg" alt="" width="30" height="30">jhorle</span>${NAV("home")}
   <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
   <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
  <div class="hgrid"><section class="hero">
@@ -585,7 +600,7 @@ const ro=new ResizeObserver(()=>drawTrail());ro.observe(document.body);
 function alpha(sel){
  top0();$("foot").innerHTML="";
  const grid=list=>`<div class="agrid">${list.map(r=>`<button class="lt ${magarFor(r[0])?"has":""}" data-lt="${esc(r[0])}" aria-pressed="${r[0]===sel}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></button>`).join("")}</div>`;
- $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Alphabet","वर्णमाला")}</span></header>
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Alphabet","वर्णमाला")}</span>${NAV("abc")}</header>
  <p style="margin:14px 0 4px">${T("Magar can be written with the same Devanagari letters as Nepali. Tap a letter to hear its sound, see a Magar word that starts with it, and how that word is spelled.","मगर भाषा पनि नेपाली जस्तै देवनागरी अक्षरमा लेखिन्छ। अक्षर थिच्नुहोस्: उच्चारण, त्यसबाट सुरु हुने मगर शब्द र त्यसको हिज्जे हेर्नुहोस्।")}</p>
  <div id="ld"></div>
  <div class="row-btns"><button class="btn" id="pl">${T("Practice letters","अक्षर अभ्यास")}</button><button class="btn ghost" id="ps">${T("Spell Magar words","मगर शब्दको हिज्जे")}</button></div>
@@ -709,7 +724,7 @@ function translator(){
  const dirs=[["ne2mg","नेपाली → मगर"],["rn2mg",T("Roman Nepali → Magar","रोमन नेपाली → मगर")],["en2mg","English → Magar"],["mg2ne","मगर → नेपाली"]];
  const ph={ne2mg:"नेपाली लेख्नुहोस् (देवनागरी वा रोमन), जस्तै: ma ghar ma bhat khanchhu",rn2mg:T("Type Nepali in Roman letters, e.g. ma ghar ma bhat khanchhu","नेपाली रोमन अक्षरमा लेख्नुहोस्, जस्तै: ma ghar ma bhat khanchhu"),en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
  const sample={ne2mg:"म घरमा भात खान्छु",rn2mg:"ma ghar ma bhat khanchhu",en2mg:"my mother drinks water",mg2ne:"nga ima jyat jyaki"}[TRDIR];
- $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Translate","अनुवाद")}</span></header>
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Translate","अनुवाद")}</span>${NAV("tr")}</header>
  <div class="dia trd" role="group" aria-label="Direction">${dirs.map(([k,l])=>`<button aria-pressed="${TRDIR===k}" data-dir="${k}">${l}</button>`).join("")}</div>
  <div class="trbox"><textarea id="tin" rows="3" lang="${TRDIR==="en2mg"?"en":"ne"}" placeholder="${esc(ph)}" aria-label="${T("Text to translate","अनुवाद गर्ने पाठ")}" spellcheck="false">${esc(sample)}</textarea>
   <div class="trbar"><button class="spk sm" id="sin" aria-label="${T("Listen","सुन्नुहोस्")}">${I.spk}</button><button class="clr" id="clr">${T("Clear","मेटाउनुहोस्")}</button></div></div>
@@ -820,7 +835,7 @@ function review(){
    ${x.note?`<div class="small">“${esc(x.note)}”</div>`:""}
    ${x.status==="pending"?`<div class="row-btns" style="margin:8px 0 0"><button class="btn" data-ok="${esc(x.id)}">${T("Approve","स्वीकृत")}</button><button class="btn ghost" data-no="${esc(x.id)}">${T("Reject","अस्वीकृत")}</button></div>`:""}</div>`};
  const pend=pending(),done=QUEUE.filter(x=>x.status!=="pending").slice(-20).reverse();
- $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Suggestions","सुझावहरू")}</span></header>
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Suggestions","सुझावहरू")}</span>${NAV("")}</header>
  <p class="small" style="margin-top:12px">${T("Approved words are added to the dictionary for everyone. Fixes replace the word everywhere, lessons included.","स्वीकृत शब्द सबैका लागि शब्दकोशमा थपिन्छ। सुधारले पाठसहित सबै ठाउँमा शब्द बदल्छ।")} ${T("Approved recordings replace the computer voice for that word.","स्वीकृत रेकर्डिङले त्यो शब्दको कम्प्युटर आवाज बदल्छ।")}</p>
  <div id="revlist" class="rlist">${pend.length?pend.map(card).join(""):`<p>${T("No suggestions waiting. New ones appear here as people send them.","कुनै सुझाव बाँकी छैन। मानिसहरूले पठाएपछि यहाँ देखिन्छ।")}</p>`}</div>
  ${done.length?`<h2 class="ah">${T("Recently decided","हालै निर्णय गरिएका")}</h2><div class="rlist">${done.map(card).join("")}</div>`:""}<div style="height:40px"></div>`;
@@ -835,7 +850,7 @@ function review(){
 }
 function wordList(){
  top0();
- $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Word list","शब्दसूची")}</span></header>
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Word list","शब्दसूची")}</span>${NAV("list")}</header>
  <p class="small">${S.dialect==="kham"?"Magar Kham":"Magar Dhut"} · romanized · Nepali gloss. All marked <span class="tag">needs review</span> until a native speaker confirms them.</p>
  ${COURSE.map((u,i)=>`<h2 style="font-size:24px;margin:18px 0 8px">${NUM(i+1)}. ${esc(T(u.title,u.np))}</h2><div class="words">${u.words.map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>`).join("")}
  <h2 style="font-size:24px;margin:18px 0 8px">${T("More words (Dhut dictionary)","थप शब्द (ढुट शब्दकोश)")}</h2><div class="words">${[...EXTRA,...EXTRA2].map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>
@@ -1011,7 +1026,10 @@ function startDaily(){
 }
 
 /* ---------- shared screen bits ---------- */
-const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span></header>`;
+const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()]];
+const NAV=on=>`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
+const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
 const draftNote=()=>`<div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${T("Needs checking by a native speaker.","मातृभाषीले जाँच्न बाँकी छ।")}</span></div>`;
 const wordCard=w=>`<span class="hw"><b>${esc(w[0])}</b> <span lang="ne">${esc(w[3])}</span>${spk(w[3],"mg","sm")} = ${meanTxt(w)}</span>`;
 
