@@ -1,0 +1,1116 @@
+<title>Jhorle Magar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1f5c3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and playful but calm
+   IDEA a hillside of rice terraces in the Magar hills: each unit is a stop on the trail climbing it
+   PICTURE the course map itself, a winding trail of round unit stones over terrace bands
+   COLOUR terrace green ground band, cream paper, marigold accent for progress, crimson for errors
+   TYPE Baloo 2 display + Mukta text (both carry Devanagari)
+   LAYOUT one app column up to 560px; top stats bar, map below; lessons take over the column */
+:root{color-scheme:light dark;
+--bg:#fbf7ee;--card:#ffffff;--ink:#17251d;--soft:#5b6b60;
+--line:#e3dccb;--green:#1f7a45;--green2:#cfe9d3;--gold:#f2a516;--gold2:#fff0cc;
+--red:#c4302b;--red2:#fde0dc;--t1:#d9ecc9;--t2:#c3e0ae;--t3:#a9d394}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.disp{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--line)}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:24px;color:var(--green);margin-right:auto}
+.pill{display:flex;align-items:center;gap:6px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.hero{padding:20px 0 6px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.hero h1{font-size:clamp(32px,8vw,42px)}
+.hero p{margin:6px 0 0;color:var(--soft)}
+.ring{width:84px;height:84px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold2);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:15px;margin:10px 0}
+.note b{white-space:nowrap;flex:none}
+.dia{display:flex;gap:8px;margin:4px 0 0;flex-wrap:wrap}
+.dia button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px}
+.dia button[aria-pressed=true]{border-color:var(--green);background:var(--green2)}
+.dia button:disabled{opacity:.55;cursor:not-allowed}
+.hill{position:relative;margin:14px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:24px 16px 40px;overflow:hidden;
+background:repeating-linear-gradient(172deg,var(--t1) 0 70px,var(--t2) 70px 74px,var(--t1) 74px 140px,var(--t3) 140px 144px)}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:relative;display:flex;align-items:center;gap:12px;min-height:118px;padding-block:8px}
+.stone{flex:none;width:78px;height:72px;border-radius:50%;border:none;background:var(--green);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--green) 60%,#000);display:grid;place-items:center;transition:transform .1s}
+.stone:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--green) 60%,#000)}
+.stone svg{width:36px;height:36px}
+.stone.done{background:var(--gold);box-shadow:0 7px 0 #b37600}
+.stone.lock{background:#cfd4cc;background:light-dark(#cfd4cc,#33453b);box-shadow:0 7px 0 #a8b0a5;box-shadow:0 7px 0 light-dark(#a8b0a5,#22302a);cursor:not-allowed}
+.stone:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.lab{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;max-width:68%}
+.lab b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
+.lab span{font-size:14px;color:var(--soft)}
+.row-btns{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.btn{border:none;border-radius:14px;padding:12px 20px;font-weight:700;font-size:17px;background:var(--green);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--green) 60%,#000);min-height:48px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--green) 60%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{background:#d6dad3;background:light-dark(#d6dad3,#33453b);color:var(--soft);box-shadow:none;cursor:not-allowed}
+.words{display:grid;gap:8px;margin-bottom:30px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.w b{font-family:"Baloo 2";font-size:19px}
+.w .np{color:var(--soft)}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--gold2);color:#7a4f00;color:light-dark(#7a4f00,#ffd27a);white-space:nowrap}
+/* lesson */
+.lesson{display:flex;flex-direction:column;flex:1;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.lhead{display:flex;align-items:center;gap:12px;padding:14px 0}
+.x{border:none;background:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.x svg{width:26px;height:26px}
+.bar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.q{font-size:clamp(24px,6vw,30px);margin:14px 0 18px}
+.big{font-family:"Baloo 2";font-weight:800;font-size:clamp(44px,13vw,64px);color:var(--green);line-height:1}
+.newcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:grid;gap:8px;justify-items:center}
+.newcard .en{font-size:22px;font-weight:600}
+.newcard .np{color:var(--soft);font-size:19px}
+.chip{display:inline-block;font-size:13px;font-weight:700;background:var(--gold2);color:#7a4f00;color:light-dark(#7a4f00,#ffd27a);padding:2px 10px;border-radius:99px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px 16px;font-size:19px;font-weight:600;min-height:56px}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--green2)}
+.opt.ok{border-color:var(--green);background:var(--green2)}
+.opt.bad{border-color:var(--red);background:var(--red2)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match .opt{text-align:center;font-size:18px}
+.match .opt.gone{opacity:.35}
+.opt .np{display:block;font-size:16px;font-weight:400;color:var(--soft)}
+.qn{display:block;font-family:Mukta,sans-serif;font-size:17px;font-weight:400;color:var(--soft);margin-top:4px}
+.lab .npt{display:block;font-size:15px;color:var(--green);font-weight:600}
+.npt{color:var(--green);font-weight:600}
+.welcome{display:grid;justify-items:center;text-align:center;gap:12px;padding:48px 0 32px}
+.langs{display:grid;gap:12px;width:100%;margin-top:8px}
+.lang{display:grid;gap:2px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:18px;padding:16px 20px}
+.lang:hover,.lang:focus-visible{border-color:var(--green)}
+.lang b{font-family:"Baloo 2";font-size:28px;line-height:1.1;color:var(--green)}
+.lang span{color:var(--soft);font-size:16px}
+.setrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
+.setrow>span{font-size:14px;font-weight:600;color:var(--soft)}
+.setrow .dia{margin:0;gap:6px}
+.setrow .dia button{padding:3px 11px;font-size:14px}
+.inp{width:100%;font:600 20px Mukta,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--green)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px))}
+.foot.good{background:var(--green2);border-color:var(--green)}
+.foot.wrong{background:var(--red2);border-color:var(--red)}
+.foot>div{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fb{flex:1 1 150px}
+.fb h3{font-size:22px}
+.foot.good h3{color:var(--green)}.foot.wrong h3{color:var(--red)}
+.fb p{margin:2px 0 0}
+.foot .btn{flex:0 0 auto;min-width:150px}
+.foot.wrong .btn{background:var(--red);box-shadow:0 5px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.done{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:40px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.stat{border:2px solid var(--gold);border-radius:16px;padding:12px;background:var(--gold2)}
+.stat b{display:block;font-family:"Baloo 2";font-size:34px;line-height:1}
+.small{font-size:14px;color:var(--soft)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+
+/* phone preview: S24-sized screen (360 x 780 CSS px) on wide displays; real phones get the bare app */
+.stage,.phone,.screen{display:contents}
+.sbar,.cam,.side{display:none}
+@media (min-width:720px),(min-width:430px) and (pointer:fine){
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 30% 20%,#e4f1d8,#b9dba2);background:radial-gradient(120% 90% at 30% 20%,light-dark(#e4f1d8,#16301f),light-dark(#b9dba2,#0b1711))}
+.stage{display:flex;align-items:center;justify-content:center;gap:56px;height:100%;padding:16px max(5vw,16px)}
+.phone{display:flex;flex-direction:column;position:relative;flex:none;width:384px;height:804px;border:12px solid #0d0f10;border-radius:46px;background:var(--bg);box-shadow:0 0 0 2px #3a3f42,0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;transform:scale(var(--k,1));transform-origin:center}
+.screen{display:block;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.screen::-webkit-scrollbar{display:none}
+.sbar{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 22px;font:600 13px Mukta,sans-serif;color:var(--ink);background:var(--bg);flex:none}
+.sbar span:last-child{display:flex;gap:6px;align-items:center}
+.cam{display:block;position:absolute;top:9px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#0d0f10;box-shadow:inset 0 0 0 3px #1d2326;z-index:9}
+.phone .app{max-width:none;min-height:100%}
+.phone .top{top:0}
+.phone .foot>div{max-width:none}
+.phone .foot .btn{min-width:120px}
+.phone .hero h1{font-size:31px}
+.phone .fb{flex-basis:150px}
+.side{display:block;max-width:300px}
+.side h2{font-size:34px;color:#173a26;color:light-dark(#173a26,#d9ecc9)}
+.side p{color:#2f4a38;color:light-dark(#2f4a38,#b9d3bf);margin:10px 0 0}
+.side .dim{display:inline-block;margin-top:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:#ffffffaa;background:light-dark(#ffffffaa,#ffffff1a)}
+}
+@media (max-width:900px){.side{display:none!important}}
+.nw{white-space:nowrap}
+.note{align-items:baseline}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.lt{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:6px 0 4px;display:grid;justify-items:center;line-height:1.15}
+.lt b{font:700 27px Mukta,sans-serif}
+.lt small{font-size:13px;color:var(--soft)}
+.lt.has{border-color:color-mix(in srgb,var(--green) 70%,var(--line))}
+.lt[aria-pressed=true]{background:var(--green2);border-color:var(--green)}
+.key{display:inline-block;width:14px;height:14px;border:2px solid var(--green);border-radius:4px;vertical-align:-2px}
+.ah{font-size:22px;margin:22px 0 10px}
+.ah span{font-family:Mukta;font-weight:600;font-size:17px;color:var(--soft)}
+.ldet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px;scroll-margin-top:90px}
+.ldet .L{font:700 64px/1 Mukta,sans-serif;color:var(--green);display:grid;justify-items:center;min-width:72px}
+.ldet .L small{font-size:17px;color:var(--soft);font-weight:600;margin-top:4px}
+.dev{font:700 30px/1.2 Mukta,sans-serif}
+.dev .rom{font-size:17px;color:var(--soft);font-weight:600}
+#ld{scroll-margin-top:76px}
+.ldet .np{display:block;color:var(--soft)}
+.nex{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.spell{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.newcard .spell{justify-content:center}
+.ak{display:grid;justify-items:center;background:var(--gold2);border-radius:10px;padding:3px 9px;line-height:1.2}
+.ak b{font:700 22px Mukta,sans-serif}
+.ak small{font-size:13px;color:var(--soft);white-space:nowrap}
+.ak.whole{background:var(--green2)}
+.plus{color:var(--soft);font-weight:700}
+.devw{font:700 28px Mukta,sans-serif;color:var(--ink)}
+.ansrow{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;border-bottom:2px solid var(--line);padding:8px 0;margin-bottom:18px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{font:700 28px Mukta,sans-serif;min-width:60px;min-height:58px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:12px;padding:2px 12px}
+#tl .tile:disabled{opacity:.25}
+.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bigopt{text-align:center;font:700 36px Mukta,sans-serif}
+.bigl{font-size:1.5em;color:var(--green)}
+.mnotes{display:grid;gap:8px}
+.mnote{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.mnote b{font:700 30px Mukta,sans-serif;color:var(--green);text-align:center}
+.wd{font-family:Mukta;font-weight:600;color:var(--soft);font-size:16px}
+.spk{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--green);vertical-align:middle;padding:0;margin-left:6px;flex:none;cursor:pointer}
+.spk svg{width:20px;height:20px}
+.spk.lg{width:52px;height:52px;border-width:3px}
+.spk.lg svg{width:28px;height:28px}
+.spk.sm{width:34px;height:34px;margin-left:4px}
+.spk.sm svg{width:17px;height:17px}
+.spk.playing{background:var(--green);color:#fff;border-color:var(--green)}
+.spk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.foot .spk{background:transparent}
+.bigrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.bigrow .spk{margin:0}
+.w{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+.wl1{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.wl2{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 2px}
+.wl2 .np{margin-left:10px;color:var(--soft)}
+.toast{position:fixed;left:16px;right:16px;bottom:120px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.trd{margin:14px 0 10px}
+.trbox{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px 6px}
+.trbox:focus-within{border-color:var(--green)}
+.trbox textarea{width:100%;border:none;background:transparent;color:var(--ink);font:500 20px/1.4 Mukta,sans-serif;resize:vertical;min-height:84px;outline:none}
+.trbar{display:flex;align-items:center;justify-content:space-between}
+.trbar .spk{margin:0}
+.clr{border:none;background:none;color:var(--soft);font-weight:600;font-size:15px;padding:8px}
+.trout{background:var(--green2);border:2px solid var(--green);border-radius:16px;padding:12px 14px;margin-top:12px;min-height:110px}
+.trlab{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--green);font-size:15px}
+.trmain{font:700 26px/1.35 Mukta,sans-serif;margin:4px 0;overflow-wrap:anywhere}
+.trsub{color:var(--soft);font-size:17px;margin-bottom:4px;overflow-wrap:anywhere}
+.miss{text-decoration:underline dotted var(--red) 2px;text-underline-offset:4px;color:var(--soft);font-weight:500}
+.skip{opacity:.45;text-decoration:line-through}
+.tchips{display:grid;gap:8px;margin-top:12px}
+.tchip{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.tchip>*{grid-column:1}
+.tchip b{font:700 22px Mukta,sans-serif}
+.tchip .spk{grid-column:2;grid-row:1/span 4;align-self:center}
+.sents{display:grid;gap:8px}
+.sent{display:grid;text-align:left;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.sent b{font:700 19px Mukta,sans-serif}
+.sent span{font-size:15px;color:var(--soft)}
+.trnote{margin:14px 0 40px}
+.fixb{border:none;background:none;color:var(--soft);font:600 14px Mukta,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;cursor:pointer}
+.wl2 .fixb{margin-left:auto}
+.tchip .fixb{justify-self:start}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheetp{background:var(--bg);width:100%;max-width:560px;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.fl{display:grid;gap:4px}
+.fl span{font-size:14px;font-weight:600;color:var(--soft)}
+.fl .inp{font-size:17px;padding:10px 12px}
+textarea.inp{resize:vertical;font-family:Mukta,sans-serif}
+.ferr{color:var(--red);font-weight:600;margin:0;min-height:1px}
+.rlist{display:grid;gap:10px;margin-top:10px}
+.rcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:4px}
+.rcard.approved{border-color:var(--green)}
+.rcard.rejected{opacity:.6}
+.rk{font-size:13px;color:var(--soft)}
+.rnew{font-size:17px}
+.rnew b{font:700 22px Mukta,sans-serif}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.hubc{display:grid;gap:2px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;min-height:76px}
+.hubc b{font-family:"Baloo 2";font-size:19px;line-height:1.1;color:var(--green)}
+.hubc span{font-size:14px;color:var(--soft);line-height:1.25}
+.hubc.hot{border-color:var(--gold);background:var(--gold2)}
+.nudge{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--card);border:2px dashed var(--gold)}
+.decks{display:grid;gap:10px;margin:12px 0}
+.deck{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px}
+.deck b{font-family:"Baloo 2";font-size:20px;line-height:1.15}
+.deck span{grid-column:1;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;font-size:14px;color:var(--green);white-space:nowrap}
+.fc{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:28px 18px;min-height:330px;display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;cursor:pointer}
+.fc.flip{border-color:var(--green)}
+.fc .en{font-size:22px;font-weight:600}.fc .np{color:var(--soft);font-size:19px}
+.foot .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot .two .btn{min-width:0}
+.chat{display:grid;gap:10px;margin:14px 0}
+.bub{max-width:86%;justify-self:start;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:8px 12px;transition:border-color .2s}
+.bub.me{justify-self:end;border-radius:18px 18px 4px 18px;background:var(--green2)}
+.bub.on{border-color:var(--gold)}
+.bub small{display:block;font-weight:700;color:var(--soft);font-size:13px}
+.bl1{display:flex;align-items:center;gap:6px}.bl1 b{font-size:19px}
+.bub .np{display:block;color:var(--soft)}
+.nomean .bm{visibility:hidden}
+.cult{display:grid;gap:10px;margin:12px 0}
+.cc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.cc summary{cursor:pointer;display:grid;list-style:none}.cc summary::-webkit-details-marker{display:none}
+.cc summary b{font-family:"Baloo 2";font-size:20px;line-height:1.15;color:var(--green)}
+.cc summary span{font-size:14px;color:var(--soft)}
+.cc p{margin:8px 0 0}.cc p.np{color:var(--soft)}
+.cw{display:grid;gap:6px;margin-top:10px}
+.hw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:var(--bg);border-radius:10px;padding:4px 10px}
+.sprow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sprow .btn{display:inline-flex;align-items:center;gap:6px}
+#mine{width:100%;display:grid;justify-items:center}
+#mine audio,#aprev audio,.rcard audio{width:100%;max-width:320px;margin-top:4px}
+.nbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.nudge.inst{justify-content:space-between;border-style:solid;border-color:var(--green)}
+.nudge.inst .btn{min-height:40px;padding:6px 16px;flex:none}
+.steps{padding-left:20px;display:grid;gap:8px}
+@supports (color:light-dark(red,red)){:root{--bg:light-dark(#fbf7ee,#10201a); --card:light-dark(#ffffff,#183026); --ink:light-dark(#17251d,#eef3ea); --soft:light-dark(#5b6b60,#a9b8ad); --line:light-dark(#e3dccb,#2b463a); --green:light-dark(#1f7a45,#4cc27a); --green2:light-dark(#cfe9d3,#1d4a31); --gold2:light-dark(#fff0cc,#3d3214); --red:light-dark(#c4302b,#ff7a70); --red2:light-dark(#fde0dc,#45201c); --t1:light-dark(#d9ecc9,#173a26); --t2:light-dark(#c3e0ae,#1b4430); --t3:light-dark(#a9d394,#1f4d35);}}
+</style>
+
+<div class="stage"><div class="phone" id="phone">
+ <div class="sbar" aria-hidden="true"><span id="clock">9:41</span><span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V0h-2z" fill="currentColor"/></svg><svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></span></div>
+ <i class="cam" aria-hidden="true"></i>
+ <div class="screen" id="screen"><div class="app" id="app"><p style="padding:40px 0">Loading Jhorle…</p></div></div>
+ <div id="foot"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div>
+ <div class="side"><h2>Jhorle on a phone</h2><p>This is how the app looks on a Galaxy S24-sized screen. Tap through a lesson right here. On a real phone it opens full screen.</p><span class="dim">360 × 780 screen</span></div>
+</div>
+
+<script>
+{
+/* ---------- Course content: Magar Dhut (all items need native speaker review) ---------- */
+const DHUT=[
+ {id:"u1",title:"Hello & me",np:"नमस्ते र म",desc:"Greet people, say I and you",npd:"अभिवादन गर्नुहोस्, म र तिमी भन्नुहोस्",words:[
+  ["jhorle","hello / greetings","नमस्ते"],["nga","I","म"],["nang","you","तिमी / तपाईं"],["ngau","my, mine","मेरो"],["secha","good","राम्रो"],["aley","yes, it is","हो"]]},
+ {id:"u2",title:"Family",np:"परिवार",desc:"Mother, father and the household",npd:"आमा, बुबा र घरपरिवार",words:[
+  ["mai","mother","आमा"],["boi","father","बुबा"],["dajeko","older brother","दाजु"],["mija","child (son or daughter)","छोराछोरी"],["lenja","boy","केटा"],["mahaja","girl","केटी"]]},
+ {id:"u3",title:"Numbers 1 to 5",np:"अङ्क १ देखि ५",desc:"Count with Magar numerals",npd:"मगर अङ्कमा गन्नुहोस्",words:[
+  ["kat","one (1)","एक"],["nis","two (2)","दुई"],["som","three (3)","तीन"],["buli","four (4)","चार"],["banga","five (5)","पाँच"]]},
+ {id:"u4",title:"Home & food",np:"घर र खाना",desc:"Water, rice, house and village",npd:"पानी, भात, घर र गाउँ",words:[
+  ["di","water","पानी"],["jyat","cooked rice","भात"],["chho","paddy, rice grain","धान"],["ima","house","घर"],["langhang","village","गाउँ"]]},
+ {id:"u5",title:"Animals",np:"जनावर",desc:"Animals around the village",npd:"गाउँ वरिपरिका जनावर",words:[
+  ["chiu","dog","कुकुर"],["suthu","cat","बिरालो"],["wak","pig","सुँगुर"],["disya","fish","माछा"],["bul","snake","सर्प"],["kirik","parrot","सुगा"]]},
+ {id:"u6",title:"Everyday actions",np:"दैनिक काम",desc:"Eat, drink, come, sit, sleep, see",npd:"खानु, पिउनु, आउनु, बस्नु, सुत्नु, हेर्नु",words:[
+  ["jyaki","to eat","खानु"],["gaki","to drink","पिउनु"],["rani","to come","आउनु"],["nguni","to sit","बस्नु"],["misni","to sleep","सुत्नु"],["ngoski","to see, look","हेर्नु"]]},
+ {id:"u7",title:"Numbers 6 to 10",np:"अङ्क ६ देखि १०",desc:"Count on to ten",npd:"दससम्म गन्नुहोस्",words:[
+  ["chang","six (6)","छ"],["sang","seven (7)","सात"],["ang","eight (8)","आठ"],["nang","nine (9)","नौ"],["dang","ten (10)","दस"]]}
+];
+const XP_PER=10, DAILY_GOAL=30;
+/* Devanagari spelling of each Magar word (Claude's transliteration, needs native review) */
+const DEV={jhorle:"झोर्ले",nga:"ङा",nang:"नाङ्",naku:"नकु",chang:"चाङ्",sang:"साङ्",ang:"आङ्",dang:"डाङ्",ngau:"ङाउ",secha:"सेचा",aley:"आले",mai:"माई",boi:"बोई",dajeko:"दाजेको",mija:"मिजा",lenja:"लेन्जा",mahaja:"महजा",
+ kat:"कट्",nis:"निस्",som:"सोम्",buli:"बुली",banga:"बाङा",di:"दी",jyat:"ज्यात्",chho:"छो",ima:"इमा",langhang:"लाङहाङ",chiu:"चिउ",suthu:"सुथु",wak:"वाक्",
+ disya:"दिस्या",bul:"बुल्",kirik:"किरिक्",jyaki:"ज्याकी",gaki:"गाकी",rani:"रानी",nguni:"ङुनी",misni:"मिस्नी",ngoski:"ङोस्की"};
+DHUT.forEach(u=>u.words.forEach(w=>{w[3]=DEV[w[0]]||""}));
+let COURSE=DHUT;
+/* वर्णमाला: [letter, sound, Nepali example, its meaning] */
+const VOWELS=[["अ","a","अनार","pomegranate"],["आ","aa","आमा","mother"],["इ","i","इनार","well"],["ई","ii","ईश्वर","god"],["उ","u","उखु","sugarcane"],["ऊ","uu","ऊन","wool"],
+ ["ऋ","ri","ऋषि","sage"],["ए","e","एक","one"],["ऐ","ai","ऐना","mirror"],["ओ","o","ओखर","walnut"],["औ","au","औंला","finger"],["अं","am","अंगुर","grapes"],["अः","ah","",""]];
+const CONS=[["क","ka","कलम","pen"],["ख","kha","खरायो","rabbit"],["ग","ga","गमला","flowerpot"],["घ","gha","घर","house"],["ङ","nga","",""],
+ ["च","cha","चरा","bird"],["छ","chha","छाता","umbrella"],["ज","ja","जहाज","ship"],["झ","jha","झोला","bag"],["ञ","nya","",""],
+ ["ट","ṭa","टोपी","cap"],["ठ","ṭha","ठेला","cart"],["ड","ḍa","डमरु","hand drum"],["ढ","ḍha","ढकनी","lid"],["ण","ṇa","",""],
+ ["त","ta","तराजु","scales"],["थ","tha","थैली","pouch"],["द","da","दही","yogurt"],["ध","dha","धनु","bow"],["न","na","नरिवल","coconut"],
+ ["प","pa","परेवा","pigeon"],["फ","pha","फूल","flower"],["ब","ba","बाख्रा","goat"],["भ","bha","भालु","bear"],["म","ma","माछा","fish"],
+ ["य","ya","याक","yak"],["र","ra","रथ","chariot"],["ल","la","लसुन","garlic"],["व","wa","वन","forest"],
+ ["श","sha","शङ्ख","conch"],["ष","ṣa","षट्कोण","hexagon"],["स","sa","सगरमाथा","Everest"],["ह","ha","हात्ती","elephant"],
+ ["क्ष","kṣa","क्षमा","forgiveness"],["त्र","tra","त्रिशूल","trident"],["ज्ञ","gya","ज्ञान","knowledge"]];
+const AKS=/[क-हक़-य़]़?(?:्[क-हक़-य़]़?)*[ा-ौॢॣ]?[ँ-ः]?्?|[ऄ-औ][ँ-ः]?|./gu;
+const aks=d=>d.match(AKS)||[];
+const SIGN=/[ा-्ँ-ःॢॣ]/;
+const parts=a=>[...a].map(c=>SIGN.test(c)?"◌"+c:c).join(" + ");
+const spellHTML=d=>`<div class="spell">${aks(d).map(a=>`<span class="ak"><b>${esc(a)}</b><small>${esc(parts(a))}</small></span>`).join('<span class="plus">+</span>')}<span class="plus">=</span><span class="ak whole"><b>${esc(d)}</b></span></div>`;
+const magarFor=l=>allWords().find(w=>w[3]&&w[3].startsWith(l)&&!(l.length===1&&w[3][1]==="्"&&l!==w[3].slice(0,3)));
+
+/* ---------- state ---------- */
+const today=()=>new Date().toISOString().slice(0,10);
+const blank={xp:0,done:{},streak:0,last:null,dayXp:0,day:null,dialect:"dhut",gloss:"both",ui:null};
+let S=Object.assign({},blank);
+const load=()=>{try{const v=JSON.parse(localStorage.getItem("jhorle")||"null");if(v)Object.assign(S,v)}catch(e){}};
+const save=()=>{try{localStorage.setItem("jhorle",JSON.stringify(S))}catch(e){}};
+let L=null; // lesson in progress
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=()=>S.gloss||"both";
+const T=(en,np)=>S.ui==="np"?np:en;
+const NUM=n=>S.ui==="np"?String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]):String(n);
+const mean=w=>G()==="en"?esc(w[1]):G()==="np"?`<span lang="ne">${esc(w[2])}</span>`:`${esc(w[1])}<span class="np" lang="ne">${esc(w[2])}</span>`;
+const meanTxt=w=>esc(G()==="en"?w[1]:G()==="np"?w[2]:`${w[1]} / ${w[2]}`);
+const top0=()=>{const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
+const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
+addEventListener("resize",fit);setInterval(fit,30000);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+const allWords=()=>COURSE.flatMap(u=>u.words);
+const unlocked=i=>i===0||!!S.done[COURSE[i-1].id];
+const rollDay=()=>{if(S.day!==today()){S.day=today();S.dayXp=0}};
+
+/* ---------- pronunciation ----------
+   AUDIO maps a word (Devanagari or English) to a recorded file, e.g. AUDIO["झोर्ले"]="audio/jhorle.mp3".
+   A recording always wins; without one, the device's text-to-speech reads the word:
+   Magar and Nepali in Devanagari with a Nepali voice (Hindi or Marathi if there is none), English with an English voice. */
+const AUDIO={};
+let VOICES=[],warned=false;
+const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
+try{loadV();speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
+const pickV=l=>{const by=p=>VOICES.find(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(p));return l==="en"?by("en"):by("ne")||by("hi")||by("mr")};
+function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),4200)}
+function say(t,l,btn){
+ if(!t)return;
+ const on=()=>btn&&btn.classList.add("playing"),off=()=>btn&&btn.classList.remove("playing");
+ if(AUDIO[t]){try{const a=new Audio(AUDIO[t]);on();a.onended=off;a.play().catch(off)}catch(e){off()}return}
+ if(window.JhorleNative){try{const x=t.replace(/\s*\/\s*/g,", ");on();JhorleNative.speak(x,l==="en"?"en":"ne");clearTimeout(say.h);say.h=setTimeout(off,Math.min(6000,700+x.length*110))}catch(e){off()}return}
+ if(!("speechSynthesis" in window)){toast(T("Sound isn't available in this browser.","यो ब्राउजरमा आवाज उपलब्ध छैन।"));return}
+ try{
+  loadV();speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/\s*\/\s*/g,", ")),v=pickV(l);
+  u.lang=v?v.lang:(l==="en"?"en-US":"ne-NP");if(v)u.voice=v;
+  u.rate=l==="en"?0.95:0.8;
+  if(!v&&l!=="en"&&!warned){warned=true;toast(T("This device has no Nepali or Hindi voice, so the sound may be wrong. You can add one in your phone's text-to-speech settings.","यो डिभाइसमा नेपाली वा हिन्दी आवाज छैन, त्यसैले उच्चारण नमिल्न सक्छ। फोनको text-to-speech सेटिङमा थप्न सकिन्छ।"))}
+  u.onstart=on;u.onend=off;u.onerror=off;
+  speechSynthesis.speak(u);
+ }catch(e){off()}
+}
+const spk=(t,l,cls="")=>t?`<button class="spk ${cls}" data-say="${esc(t)}" data-sl="${l}" aria-label="${T("Listen","सुन्नुहोस्")}" title="${T("Listen","सुन्नुहोस्")}">${I.spk}</button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".spk");if(!b)return;e.stopPropagation();e.preventDefault();say(b.dataset.say,b.dataset.sl,b)},true);
+const I={
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ fire:'<svg viewBox="0 0 24 24"><path fill="#f2a516" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/><path fill="#e2581c" d="M12 13c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg>',
+ gem:'<svg viewBox="0 0 24 24"><path fill="#1f9c58" d="M6 3h12l4 6-10 12L2 9z"/><path fill="#7ad39c" d="M6 3h12l-6 6z"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M4 12l5 5L20 6"/></svg>',
+ x:'<svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M5 5l14 14M19 5L5 19"/></svg>'
+};
+
+/* ---------- home ---------- */
+function home(){
+ top0();
+ if(!S.ui)return welcome();
+ L=null;rollDay();$("foot").innerHTML="";
+ const pct=Math.min(1,S.dayXp/DAILY_GOAL),C=2*Math.PI*34;
+ const learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
+ const stops=COURSE.map((u,i)=>{
+  const done=!!S.done[u.id],open=unlocked(i),off=[0,13,22,13,0,13][i%6];
+  return `<div class="stop" style="padding-left:${off}%">
+   <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
+   <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
+ $("app").innerHTML=`
+ <header class="top"><span class="brand">jhorle</span>
+  <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
+  <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
+ <section class="hero">
+  <div><h1>${T("Learn Magar,<br>one trail stop a day","मगर भाषा सिकौं,<br>दिनको एक पाइला")}</h1>
+  <p>${T(`<span class="nw">${learned} words learned</span> · <span class="nw">daily goal ${DAILY_GOAL} XP</span>`,`<span class="nw">${NUM(learned)} शब्द सिकियो</span> · <span class="nw">दैनिक लक्ष्य ${NUM(DAILY_GOAL)} XP</span>`)}</p></div>
+  <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Daily goal ${Math.round(pct*100)} percent">
+   <circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/>
+   <circle cx="42" cy="42" r="34" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 42 42)"/>
+   <text x="42" y="40" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="18" fill="var(--ink)">${S.dayXp}</text>
+   <text x="42" y="56" text-anchor="middle" font-size="11" fill="var(--soft)">${T(`of ${DAILY_GOAL} XP`,`${NUM(DAILY_GOAL)} XP मध्ये`)}</text></svg>
+ </section>
+ <div class="setrow"><span>${T("App language","एपको भाषा")}</span><div class="dia" role="group" aria-label="App language">
+   <button aria-pressed="${S.ui==="en"}" data-ui="en">English</button><button aria-pressed="${S.ui==="np"}" data-ui="np">नेपाली</button></div></div>
+ <div class="setrow"><span>${T("Meanings","अर्थ")}</span><div class="dia" role="group" aria-label="Show meanings in">
+   ${[["both",T("Both","दुवै")],["en","English"],["np","नेपाली"]].map(([k,l])=>`<button aria-pressed="${G()===k}" data-g="${k}">${l}</button>`).join("")}</div></div>
+ <div class="setrow"><span>${T("Course","कोर्स")}</span><div class="dia" role="group" aria-label="Variety">
+   <button aria-pressed="${S.dialect!=="kham"}" data-d="dhut">${T("Magar Dhut","मगर ढुट")}</button>
+   <button aria-pressed="${S.dialect==="kham"}" data-d="kham">${T("Magar Kham","मगर खाम")}</button></div></div>
+ <div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${S.dialect==="kham"?T("Kham words come from language databases (ASJP and numeral lists) and still need checking by a native Kham speaker. The translator and dictionary are Dhut only for now.","खाम शब्दहरू भाषा डाटाबेस (ASJP र अङ्क सूची) बाट लिइएका हुन्, खाम मातृभाषीले जाँच्न बाँकी छ। अनुवाद र शब्दकोश अहिले ढुटमा मात्र छन्।"):T("Magar words come from community lists and still need checking by a native Dhut speaker. Sound is a computer voice for now.","मगर शब्दहरू सामुदायिक सूचीबाट लिइएका हुन्, ढुट मातृभाषीले जाँच्न बाँकी छ। आवाज अहिलेलाई कम्प्युटरको हो।")}</span></div>
+ ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
+ ${PUBLIC&&!installed()?`<div class="nudge inst"><span>${T("Get Jhorle on your phone: it works offline too.","Jhorle फोनमा राख्नुहोस्: इन्टरनेटबिना पनि चल्छ।")}</span><button class="btn" id="inst">${T("Install","इन्स्टल")}</button></div>`:""}
+ <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
+ <div class="row-btns"><button class="btn" id="cont">${COURSE.every(u=>S.done[u.id])?T("Daily practice","दैनिक अभ्यास"):T("Continue learning","सिक्न जारी राख्नुहोस्")}</button>
+  <button class="btn ghost" id="trn">${T("Translate","अनुवाद")}</button>
+  <button class="btn ghost" id="abc">${T("Alphabet","वर्णमाला")}</button>
+  <button class="btn ghost" id="list">${T("Word list","शब्दसूची")}</button>
+  <button class="btn ghost" id="addw">${T("Add a word","शब्द थप्नुहोस्")}</button>${ADMIN?`<button class="btn" id="rev">${revLabel()}</button>`:""}</div>
+ <h2 class="ah">${T("Practice & more","अभ्यास र अरू")}</h2>
+ <div class="hub">${(()=>{const due=dueList().length;return [["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
+  ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
+  ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
+  ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
+ <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>`;
+ drawTrail();
+ $("hill").onclick=e=>{const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
+ $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
+ $("list").onclick=wordList;
+ $("abc").onclick=()=>alpha();
+ $("trn").onclick=translator;
+ $("addw").onclick=()=>openForm({kind:"new"});
+ if($("inst"))$("inst").onclick=()=>{if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;home()})}else reminder()};
+ document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>({daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder})[b.dataset.hub]());
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.dialect=b.dataset.d;setCourse();save();home()});
+ if($("rev"))$("rev").onclick=review;
+ document.querySelectorAll("[data-ui]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.ui;save();home()});
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.gloss=b.dataset.g;save();home()});
+ $("reset").onclick=e=>{const b=e.target;if(b.dataset.c){S=Object.assign({},blank);save();home()}else{b.dataset.c=1;b.textContent=T("Tap again to confirm","पक्का गर्न फेरि थिच्नुहोस्")}};
+}
+function welcome(){
+ top0();
+ $("foot").innerHTML="";
+ $("app").innerHTML=`<div class="welcome pop">
+  <svg viewBox="0 0 160 110" width="180" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
+  <span class="brand" style="font-size:44px;margin:0">jhorle</span>
+  <h1 style="font-size:28px">Which language do you know best?</h1>
+  <p class="npt" style="font-size:20px;margin:0">तपाईंलाई कुन भाषा राम्रो आउँछ?</p>
+  <div class="langs">
+   <button class="lang" data-l="en"><b>English</b><span>Learn Magar through English, with Nepali meanings beside it</span></button>
+   <button class="lang" data-l="np"><b>नेपाली</b><span>नेपाली भाषाबाट मगर भाषा सिक्नुहोस्</span></button></div>
+  <p class="small">You can change this later on the home screen. / यो पछि गृहपृष्ठमा बदल्न सकिन्छ।</p></div>`;
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.l;S.gloss=S.ui==="np"?"np":"both";save();home()});
+}
+function drawTrail(){
+ const h=$("hill"),t=$("trail");if(!h)return;const hb=h.getBoundingClientRect();
+ const pts=[...h.querySelectorAll(".stone")].map(s=>{const r=s.getBoundingClientRect();return[r.left-hb.left+r.width/2,r.top-hb.top+r.height/2]});
+ let d=pts.length?`M${pts[0][0]} ${pts[0][1]}`:"";
+ for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`}
+ t.innerHTML=`<path d="${d}" fill="none" stroke="color-mix(in srgb,var(--green) 35%,transparent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>`;
+}
+const ro=new ResizeObserver(()=>drawTrail());ro.observe(document.body);
+
+function alpha(sel){
+ top0();$("foot").innerHTML="";
+ const grid=list=>`<div class="agrid">${list.map(r=>`<button class="lt ${magarFor(r[0])?"has":""}" data-lt="${esc(r[0])}" aria-pressed="${r[0]===sel}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></button>`).join("")}</div>`;
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Alphabet","वर्णमाला")}</span></header>
+ <p style="margin:14px 0 4px">${T("Magar can be written with the same Devanagari letters as Nepali. Tap a letter to hear its sound, see a Magar word that starts with it, and how that word is spelled.","मगर भाषा पनि नेपाली जस्तै देवनागरी अक्षरमा लेखिन्छ। अक्षर थिच्नुहोस्: उच्चारण, त्यसबाट सुरु हुने मगर शब्द र त्यसको हिज्जे हेर्नुहोस्।")}</p>
+ <div id="ld"></div>
+ <div class="row-btns"><button class="btn" id="pl">${T("Practice letters","अक्षर अभ्यास")}</button><button class="btn ghost" id="ps">${T("Spell Magar words","मगर शब्दको हिज्जे")}</button></div>
+ <h2 class="ah">${T(`Vowels <span lang="ne">स्वर</span>`,"स्वर वर्ण")}</h2>${grid(VOWELS)}
+ <h2 class="ah">${T(`Consonants <span lang="ne">व्यञ्जन</span>`,"व्यञ्जन वर्ण")}</h2>${grid(CONS)}
+ <p class="small"><span class="key"></span> ${T("Green-edged letters have a Magar example word.","हरियो किनारा भएका अक्षरमा मगर शब्दको उदाहरण छ।")}</p>
+ <h2 class="ah">${T("Sounds special to Magar","मगरका विशेष ध्वनि")}</h2>
+ <div class="mnotes">
+  <div class="mnote"><b>ङ</b><span>${T("Many Magar words start with ङ (ng), for example ङा nga “I”. Nepali never starts a word with ङ.","धेरै मगर शब्द ङ बाट सुरु हुन्छन्, जस्तै ङा (म)। नेपालीमा कुनै शब्द ङ बाट सुरु हुँदैन।")}</span></div>
+  <div class="mnote"><b>ह्म</b><span>${T("Magar has breathy sounds such as mh, nh, rh and lh. They are written with ह joined to the letter: ह्म, ह्न, ह्र, ह्ल.","मगरमा ह्म, ह्न, ह्र, ह्ल जस्ता महाप्राण ध्वनि छन्।")}</span></div>
+  <div class="mnote"><b>◌्</b><span>${T("Many Magar words end in a consonant. Write it with halanta (्), as in कट् kat “one”.","धेरै मगर शब्द व्यञ्जनमा टुङ्गिन्छन्; हलन्त (्) लगाएर लेख्नुहोस्, जस्तै कट् (एक)।")}</span></div>
+ </div>
+ <p class="small" style="margin:10px 0 40px"><span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T("The Devanagari spellings of Magar words and these sound notes are a first draft. A native Magar Dhut speaker should check them.","मगर शब्दका देवनागरी हिज्जे र यी टिप्पणी पहिलो मस्यौदा हुन्; मगर ढुट मातृभाषीले जाँच्नुपर्छ।")}</p>`;
+ const show=l=>{const r=[...VOWELS,...CONS].find(x=>x[0]===l);const w=magarFor(l);
+  document.querySelectorAll("[data-lt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lt===l));
+  $("ld").innerHTML=`<div class="ldet pop"><div class="L" lang="ne">${esc(r[0])}<small>${esc(r[1])}</small>${spk(r[0],"ne")}</div><div>
+   ${w?`<div class="small">${T("Magar word","मगर शब्द")} <span class="tag">${T("needs review","जाँच बाँकी")}</span></div><div class="dev">${esc(w[3])} <span class="rom">${esc(w[0])}</span>${spk(w[3],"mg","sm")}</div><div>${mean(w)}</div>${spellHTML(w[3])}`
+     :`<div class="small">${T("No Magar example yet","मगर उदाहरण अझै छैन")}</div>`}
+   ${r[2]?`<div class="nex"><span class="small">${T("Nepali example","नेपाली उदाहरण")}</span> <b lang="ne">${esc(r[2])}</b>${spk(r[2],"ne","sm")}${S.ui==="np"?"":` <span class="small">${esc(r[3])}</span>`}</div>`:""}
+  </div></div>`};
+ show(sel||"अ");
+ document.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{show(b.dataset.lt);say(b.dataset.lt,"ne");$("ld").scrollIntoView({block:"start",behavior:"smooth"})});
+ $("back").onclick=home;$("pl").onclick=()=>startAlpha("letters");$("ps").onclick=()=>startAlpha("spell");
+}
+function startAlpha(kind){
+ const L2=[...VOWELS,...CONS],steps=[];
+ if(kind==="letters"){
+  shuffle(L2).slice(0,10).forEach((r,i)=>{const others=shuffle(L2.filter(x=>x!==r)).slice(0,3),opts=shuffle([r,...others]);
+   steps.push(i%2?{t:"gmc",q:T(`Which letter says “${r[1]}”?`,`“${r[1]}” कुन अक्षर हो?`),opts:opts.map(x=>x[0]),ans:opts.indexOf(r),fb:`${r[0]} = ${r[1]}`,big:1}
+    :{t:"gmc",q:T(`How do you say <span class="bigl">${esc(r[0])}</span>?`,`<span class="bigl">${esc(r[0])}</span> को उच्चारण के हो?`),opts:opts.map(x=>x[1]),ans:opts.indexOf(r),fb:`${r[0]} = ${r[1]}`})});
+ }else{
+  const pool=allWords().filter(w=>w[3]&&aks(w[3]).length>1);
+  shuffle(pool).slice(0,6).forEach(w=>steps.push({t:"spell",w}));
+ }
+ L={i:-2,steps,k:0,right:0,wrong:0,ans:null,checked:false,title:kind==="letters"?T("Letter practice","अक्षर अभ्यास"):T("Spelling practice","हिज्जे अभ्यास")};
+ step();
+}
+function checkG(){
+ const s=L.steps[L.k];if(L.ans==null)return;L.checked=true;const ok=L.ans===s.ans;
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===s.ans)b.classList.add("ok");else if(j===L.ans)b.classList.add("bad")});
+ result(ok,null,esc(s.fb)+(s.big||/^[\u0900-\u097F]/.test(s.fb)?spk(s.fb.split(" = ")[0],"ne","sm"):""));
+}
+/* ---------- dictionary + live translator (word for word) ---------- */
+/* Extra words beyond the course, from the same community lists (laphaclub / laanghali). Devanagari is Claude's transliteration. All need native review. */
+const EXTRA=[
+ ["naku","you (older word lists)","तिमी / तपाईं","नकु"],["kanukurik","we","हामी","कनुकुरिक्"],["kanung","our","हाम्रो","कनुङ"],["hokurik","they","उनीहरू / तिनीहरू","होकुरिक्"],
+ ["dai","older sister","दिदी","दाई"],["bhaya","younger brother","भाइ","भाया"],["nini","father's sister","फुपू","निनी"],
+ ["usa","medicine","औषधि / औषधी","उसा"],["nghet","cow","गाई","ङ्हेत्"],["rhako","goat","बाख्रा","र्हाको"],["gwako","chicken","कुखुरा","ग्वाको"],
+ ["rangsila","bear","भालु","राङसिला"],["kisya","deer","मृग","किस्या"],["bankar","monkey","बाँदर","बाँकर"],["rogotyak","frog","भ्यागुतो","रोगोत्याक्"],
+ ["mapilap","butterfly","पुतली","मापिलाप्"],["jimha","housefly","झिँगा","जिम्हा"],["ray","crab","गँगटो","राय्"],
+ ["mitalu","head","टाउको","मितालु"],["mimik","eye","आँखा","मिमिक्"],["michham","hair","कपाल","मिछम्"],["melek","tongue","जिब्रो","मेलेक्"],
+ ["mihut","hand","हात","मिहुत्"],["mihil","leg, foot","खुट्टा","मिहिल्"],["misyak","tooth","दाँत","मिस्याक्"],["mituk","stomach","पेट","मितुक्"],["bika","pain","दुखाइ","बिका"],
+ ["su","who","को","सु"],["hee","what","के","ही"],["kuse","which","कुन","कुसे"],["kujakna","how","कसरी","कुजक्ना"],
+ ["hwani","to walk","हिँड्नु","ह्वानी"],["ngacha","to speak","बोल्नु","ङाचा"],["pakhi","to learn","सिक्नु","पाखी"],["paddiski","to read, study","पढ्नु","पड्डिस्की"],
+ ["rekki","to laugh","हाँस्नु","रेक्की"],["rikki","to write","लेख्नु","रिक्की"],["hurki","to wash","धुनु","हुर्की"],["rapki","to cry","रुनु","राप्की"],
+ ["loki","to buy","किन्नु","लोकी"],["arlaki","to sell","बेच्नु","अर्लाकी"],["buki","to carry","बोक्नु","बुकी"],["geski","to play","खेल्नु","गेस्की"],
+ ["kherni","to run","दगुर्नु","खेर्नी"],["kalni","to climb, ride","चढ्नु","काल्नी"],["jatki","to do","गर्नु","जात्की"],["siki","to die","मर्नु","सिकी"]];
+/* From the project dataset (magar-data/app_merge_candidates.json), non-commercial-only rows left out. */
+const EXTRA2=[["lisara","a flower about to bloom","फक्रन लागेको फूल","लीसरा"],["chesches","a little bit","अलिअलि","चेस्चेस्"],["bikch gin","aching heart","दुखेको मन","बीक्च गीन"],["ra","and","र","र"],["tahrah","arrive","आइपुग्नु","टाह्राह्"],["jeschyo","attractive","आकर्षक","जेस्च्यो"],["hyok","be able","सक्नु","ह्योक्"],["chyak","be noisy","हल्ला गर्नु","च्याक्"],["chha","be sick","बिरामी हुनु","चा"],["sehchyo","beautiful","राम्रो / सुन्दर","सेह्च्यो"],["gwa","bird","चरा","ग्वा"],["chikchyo","black","कालो","चिक्च्यो"],["mihyu","blood","रगत","मिह्यु"],["rus","bone","हड्डी","रुस्"],["khas","build","बनाउनु","खास्"],["lenki","to catch sight of","भेट्नु / देख्नु","लेन्कि"],["jaja wakhat","childhood","बाल्यावस्था","जजा वखत"],["jaja-ahan","children's story","बालकथा","जजा-आहान"],["jumhchyo","cold","चिसो","जुम्ह्च्यो"],["khyoh","come out, emerge","निस्कनु","ख्योह्"],["lis","country","देश","लीस"],["rewas","custom, tradition","चलन","रेवस"],["kumchyo","damp","ओसिलो","कुम्च्यो"],["syah","dance","नाच्नु","स्याह्"],["lupchyo","deep","गहिरो","लुप्च्यो"],["lupch rah","deep pool","गहिरो दह","लुप्च रह"],["rischyo","dirty","फोहोर","रिस्च्यो"],["mamyakni","don't forget","नबिर्स","माम्याक्नी"],["bahat","drama, play","नाटक","बाहट"],["ga","drink; smoke (a cigarette)","पिउनु","गा"],["kap","ear","कान","काप्"],["langghan","effort, attempt","प्रयास","लङ्घन"],["mijhar","eldest (son)","जेठा","मिझार"],["mirik","essay","निबन्ध","मीरीक"],["deschyo","fat","मोटो","डेस्च्यो"],["maha","female","पोथी / स्त्री","माहा"],["parchhas","fifty","पचास","पार्चास्"],["mhe","fire","आगो","म्हे"],["rohasar","flower of love","प्रेमफूल","रोहसार"],["ngerahan","folk tale","लोककथा","ङेराहान"],["mhorhchyo","foolish","मूर्ख","म्होर्ह्च्यो"],["mhyak","to forget","बिर्सनु","म्ह्याक"],["bhori","full","भरिएको","भोरि"],["lotna oski","to gaze","टोलाएर हेर्नु","लोट्ना ओस्कि"],["yah","give","दिनु","याह्"],["chamkaski","to glare, shine brightly (of the sun)","चम्कनु","चाम्कास्कि"],["miris khehwar oski","to glare at","आँखा तरेर हेर्नु","मिरिस् खेह्वार् ओस्कि"],["baje","grandmother","हजुरआमा","बाजे"],["phi","green","हरियो","फि"],["jha","ground","भुइँ / जमिन","झा"],["chheten","gun","बन्दुक","छेटेन"],["goh","harvest","भित्र्याउनु / काट्नु (बाली)","गोह्"],["ashe","he / she (that person)","उनी","आशे"],["se","hear","सुन्नु","से"],["dus","help","सहयोग गर्नु","डुस्"],["rhang","horn","सिङ","र्हाङ्"],["khanchyo","hot","तातो","खान्च्यो"],["ghanta","hour","घण्टा","घान्ट"],["mekhe","intestines","आन्द्रा","मेखे"],["le","is, there is (copula, Tanahu)","छ","ले"],["karuha","Karuha (a Magar dance)","कौरा नाच","कारुहा"],["sat","kill","मार्नु","साट्"],["ghunda","knee","घुँडा","घुन्डा"],["miwharh","knowledge","ज्ञान","मिव्हार्ह्"],["lha","leaf","पात","ल्हा"],["babuja","little boy","सानो केटा","बाबुजा"],["nani","little sister","बहिनी","नानि"],["sin","liver","कलेजो","सिन्"],["jiw-sim","living and dying","बाँच्नु-मर्नु","जीव-सीम"],["lhotchyo","long","लामो","ल्होट्च्यो"],["oski","to look, see, watch, visit","हेर्नु","ओस्कि"],["paki","to look for, search","खोज्नु","पाकि"],["gheras","louse","जुम्रा","घेरास्"],["langaghau roh","love for the village","गाउँको माया","लाङघौ रोह"],["bhormi","man, person","मान्छे","भोर्मि"],["kura","matter, talk","कुरा","कुरा"],["sya","meat","मासु","स्या"],["sahak","month","महिना","साहाक्"],["maiyo mirap","mother's weeping","आमाको रोदन","मैयो मीराप"],["pahar","mountain","पहाड","पाहार्"],["dunchyo","muddy","धमिलो","डुन्च्यो"],["jihch ngau lis","my suffering country","तड्पिएको मेरो देश","जीह्च ङऊ लीस"],["myarmin","name","नाम","म्यार्मिन्"],["kanthmala","necklace","कण्ठमाला","कान्ठ्माला"],["mim","nest","गुँड","मिम्"],["minam","new","नयाँ","मिनाम्"],["nambi","night","रात","नाम्बि"],["naha","nose","नाक","नाहा"],["abo","now","अब","आबो"],["arhinchyo","numb","लाटिएको","आर्हिन्च्यो"],["e daje daiko","O brothers and sisters","ए दाजु दिदीहरू","ए डाजे डईको"],["kat lisar","one bud","एउटा कोपिला","काट लीसार"],["kanung meyong","our pain","हाम्रो बेदना","कानूङ मेयोङ"],["bahire","outside","बाहिर","बाहिरे"],["lukurdham","owl","लाटोकोसेरो","लुकुर्ढाम्"],["lam","path","बाटो","लाम्"],["aarchyuhwar oski","to peep","चियाएर हेर्नु","आआर्च्युह्वार् ओस्कि"],["rikma","pen","कलम","रीक्मा"],["bharmi","person","मान्छे","भार्मि"],["rilhing","poem","कविता","रील्हीङ"],["bir","pomelo","भोगटे","बिर्"],["myertung","pomelo tree","भोगटेको रूख","म्येर्टुङ्"],["myarkhis","putrid (thing)","कुहिएको","म्यार्खिस्"],["yanbhu","rainbow","इन्द्रेणी","याँभु"],["gyachyo","red","रातो","ग्याच्यो"],["langghake arametnang","remembering the village","गाउँलाई सम्झँदा","लाङ्घाके आरमेट्नाङ"],["mhinhchyo","ripe","पाकेको","म्हिन्ह्च्यो"],["bhog","run away, escape","भाग्नु","भोग्"],["te","say","भन्नु","टे"],["gap","scoop (water)","उधिन्नु / झिक्नु","गाप्"],["rup","sew","सिउनु","रुप्"],["retchyo","sharp","धारिलो","रेट्च्यो"],["tunahan","short story","लघुकथा","टुनाहान"],["lhing","sing","गाउनु","ल्हिङ्"],["gunya","skirt","गुन्यू","गुञा"],["nam","sky","आकाश","नाम्"],["rutchyo","slender","पातलो","रुट्च्यो"],["mharchyo","small","सानो","म्हार्च्यो"],["nhamchyo","smooth","चिल्लो","न्हाम्च्यो"],["lhing","song","गीत","ल्हीङ"],["mekher","speed","गति","मेखेर्"],["thukchyo","spicy","पिरो","ठुक्च्यो"],["tuga","star","तारा","टुगा"],["kat takei oski","to stare","एकोहोरो हेर्नु","काट् टाकेइ ओस्कि"],["ganh","startle","तर्साउनु","गान्ह्"],["lhung","stone","ढुङ्गा","ल्हुङ्"],["ahan","story","कथा","आहान"],["nankhan","sun","घाम","नान्खान्"],["jyapchyo","tasty","मीठो","ज्याप्च्यो"],["hose","that","त्यो","होसे"],["bhurmahwach gwaja","the bird that flies away","उडिजाने चरी","भूर्मह्वाच ग्वाजा"],["sahidakung manam","the martyr's dream","सहिदको सपना","सहीडकूङ मानाम"],["ise","this","यो","इसे"],["loh","throw away","फाल्नु","लोह्"],["chhinikung prung","today's bud","आजको कोपिला","छीनीकूङ प्रूङ"],["myertung","tree","रूख","म्येर्टुङ्"],["mirang","value, price","मूल्य","मीराङ"],["dherai","very, a lot","धेरै","ढेरै"],["mingak gomhok","vocabulary collection","शब्द सङ्ग्रह","मीङाक गोम्होक"],["bil","wear","लाउनु","बिल्"],["lhesm rahanang","when coming back","फर्किएर आउँदा","ल्हेस्म राहानाङ"],["phoksing watnang","when the sal tree blooms","साल फुल्दा","फोक्सिङ वाट्नाङ"],["bochyo","white","सेतो","बोच्यो"],["hi","why / what","किन / के","हि"],["mahja","wife","श्रीमती","माह्जा"],["mhan","woven bag","झोला","म्हान्"],["mahajaja","young girl","सानी केटी","माहाजाजा"],["arnam","young woman","युवती","आर्नाम्"]];
+const SENTS=[["hose imang kat mharchyo jaja lea","In that house there was a small boy.","त्यो घरमा एउटा सानो केटा थियो।","होसे इमाङ् काट् म्हार्च्यो जाजा लेआ"],["isai im minam ale","This house is new.","यो घर नयाँ हो।","इसै इम् मिनाम् आले"],["hosai mandir purano le","That temple is old.","त्यो मन्दिर पुरानो छ।","होसै मान्डिर् पुरानो ले"],["srijana sehchyo le","Srijana is beautiful.","सृजना राम्री छिन्।","स्रिजाना सेह्च्यो ले"],["gyachyo gwae bir myertungang mim khasa","The red bird has built a nest in the pomelo tree.","रातो चराले भोगटेको रूखमा गुँड बनायो।","ग्याच्यो ग्वाए बिर् म्येर्टुङाङ् मिम् खासा"],["nam nilo mahale","The sky is not blue.","आकाश निलो होइन।","नाम् निलो माहाले"],["isekoung miwharh le","These respected people are knowledgeable.","यहाँहरूसँग ज्ञान छ।","इसेकोउङ् मिव्हार्ह् ले"],["hosai myarkhis lohnis","Throw away those rotten things!","ती कुहिएका कुरा फाल्नुहोस्!","होसै म्यार्खिस् लोह्निस्"],["mihyu jhaang le","There is blood on the ground.","भुइँमा रगत छ।","मिह्यु झाआङ् ले"],["mekhe dherai hurhni","Wash the intestines very well!","आन्द्रा राम्ररी धोऊ!","मेखे ढेरै हुर्ह्नि"],["ngao myarmin ram ale","My name is Ram.","मेरो नाम राम हो।","ङाओ म्यार्मिन् राम् आले"],["hosai gyachyoko majyanis","Don't eat those red ones!","ती राता खानुहुँदैन! / ती राता नखानुहोस्!","होसै ग्याच्योको माज्यानिस्"],["sita ra ram rupchyoko ale","Sita and Ram are tailors.","सीता र राम दर्जी हुन्।","सिटा र राम् रुप्च्योको आले"],["chhachyokoke usha yaho","Give the medicine to the sick ones!","बिरामीहरूलाई औषधि देऊ!","चाच्योकोके उशा याहो"],["phichako magohnis","Don't harvest the green ones!","काँचा (हरिया) नकाट्नुहोस्!","फिचको मागोह्निस्"],["kherchyo mijaja rapmale","The running child is crying.","दौडिरहेको बच्चा रोइरहेको छ।","खेर्च्यो मिजाजा राप्मले"],["lhingcha lenjako langghalak whamalea","The singing young men were walking toward the village.","गीत गाउँदै युवाहरू गाउँतर्फ हिँडिरहेका थिए।","ल्हिङ्च लेन्जाको लाङ्घालाक् व्हामलेआ"],["dunchyo di magapo","Don't scoop muddy water!","धमिलो पानी नउधिन!","डुन्च्यो डि मागापो"],["mischa jaja machyakmalea","The sleeping child is not noisy.","सुतिरहेको बच्चा हल्ला गरिरहेको छैन।","मिस्च जाजा माच्याक्मलेआ"],["hosai sehchyo mijake ghoa","He grabbed the beautiful child.","उसले राम्रो बच्चालाई समात्यो।","होसै सेह्च्यो मिजाके घोआ"],["ngao nanike duschyo bhormie tahraha","The man who helped my little sister arrived.","मेरी बहिनीलाई सहयोग गर्ने मान्छे आइपुग्यो।","ङाओ नानिके डुस्च्यो भोर्मिए टाह्राहा"],["gyacha gunya bilcha nanija ngao nani ale","The young girl wearing the red skirt is my little sister.","रातो गुन्यू लगाएकी सानी केटी मेरी बहिनी हो।","ग्याच गुञा बिल्च नानिजा ङाओ नानि आले"],["hosei iming bhogdischyo rokotyak lea","It was the frog who had run away from home.","घरबाट भागेको भ्यागुतो त्यही थियो।","होसेइ इमिङ् भोग्डिस्च्यो रोकोट्याक् लेआ"],["hose sehchyo kanthmala le","He has a beautiful necklace.","उसको राम्रो कण्ठमाला छ।","होसे सेह्च्यो कान्ठ्माला ले"],["rokotyak mijako dhari thuprai raha","Many frog children also came.","धेरै भ्यागुताका बच्चाहरू पनि आए।","रोकोट्याक् मिजाको ढारि ठुप्रै राहा"],["marhcha mijako dhari thuprai raha","Many small children also came.","धेरै साना बच्चाहरू पनि आए।","मार्ह्च मिजाको ढारि ठुप्रै राहा"],["hosei dherai chho jyale","They eat a lot of rice.","उनीहरू धेरै भात खान्छन्।","होसेइ ढेरै चो ज्याले"],["hosei dherai jyapchyo chho jyale","They eat very tasty rice.","उनीहरू धेरै मीठो भात खान्छन्।","होसेइ ढेरै ज्याप्च्यो चो ज्याले"],["hosei chesches chho jyale","They eat a little bit of rice.","उनीहरू अलिअलि भात खान्छन्।","होसेइ चेस्चेस् चो ज्याले"],["hosei chesches thukchyo chho jyale","They eat rice that is a little bit spicy.","उनीहरू अलि पिरो भात खान्छन्।","होसेइ चेस्चेस् ठुक्च्यो चो ज्याले"],["rha mija bocha ale","The kid (young goat) is white.","पाठो सेतो हो।","र्हा मिजा बोच आले"],["rha mija bochyo le","The kid (young goat) is white.","पाठो सेतो छ।","र्हा मिजा बोच्यो ले"],["hosei mhan minam ale","That bag is new.","त्यो झोला नयाँ हो।","होसेइ म्हान् मिनाम् आले"],["hosei mhan minam le","That bag is new.","त्यो झोला नयाँ छ।","होसेइ म्हान् मिनाम् ले"],["mahajaja sehcha ale","The young girl is beautiful.","सानी केटी राम्री छ।","माहाजाजा सेह्च आले"],["mahajaja ngao nani ale","The young girl is my sister.","सानी केटी मेरी बहिनी हो।","माहाजाजा ङाओ नानि आले"],["nga magar","I (am) Magar","म मगर","ङा मगर"],["bikolesa","it hurts, it turns out","दुख्दो रहेछ","बीकोलेसा"],["sen tahake?","When (will we) arrive?","कहिले पुग्ने?","सेन टाहाके?"],["nang sen rahale?","When will you come?","तिमी कहिले आउँछौ?","नाङ सेन राहाले?"],["senis hai laphako","Listen, friends!","सुन्नुस् है साथीहरू","सेनिस है लाफाको"],["wata gyach sar","a red flower bloomed","फुल्यो रातो फुल","वाटा ग्याच सार"],["akhiriang bhaguman malelesa","in the end there was no god","आखिरीमा भगवान रहेनछ","आखीरीआङ भगूमान मालेलेसा"]];
+const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2];
+const isVerb=w=>/नु$/.test(w[2].split(" / ")[0]);
+const vars=t=>t.split(/\s*\/\s*|,\s*/).map(x=>x.replace(/\(.*?\)/g,"").replace(/^to /,"").trim().toLowerCase()).filter(Boolean);
+const IDX={ne:new Map(),en:new Map(),mg:new Map()};
+let STEMS=[];
+function buildIdx(){IDX.ne.clear();IDX.en.clear();IDX.mg.clear();
+DICT.forEach(w=>{vars(w[2]).forEach(k=>IDX.ne.has(k)||IDX.ne.set(k,w));vars(w[1]).forEach(k=>IDX.en.has(k)||IDX.en.set(k,w));IDX.mg.has(w[0])||IDX.mg.set(w[0],w);IDX.mg.has(w[3])||IDX.mg.set(w[3],w)});
+{const cop=DICT.find(w=>w[0]==="le"&&w[2]==="छ");if(cop)IDX.ne.set("छ",cop);
+ DICT.forEach(w=>{const m=w[1].match(/\((\d+)\)/);if(m){const d=m[1].replace(/\d/g,c=>"०१२३४५६७८९"[c]);IDX.ne.has(d)||IDX.ne.set(d,w);IDX.en.has(m[1])||IDX.en.set(m[1],w);IDX.ne.has(m[1])||IDX.ne.set(m[1],w)}});}
+STEMS=DICT.filter(isVerb).flatMap(w=>vars(w[2]).map(v=>[v.replace(/नु$/,"").replace(/्$/,""),w])).filter(x=>x[0].length>=2).sort((a,b)=>b[0].length-a[0].length);}
+buildIdx();
+const snorm=t=>t.toLowerCase().replace(/[।.?!,"“”]/g," ").replace(/\s+/g," ").trim();
+const SIDX={ne2mg:new Map(SENTS.map(x=>[snorm(x[2]),x])),en2mg:new Map(SENTS.map(x=>[snorm(x[1]),x])),mg2ne:new Map([...SENTS.map(x=>[snorm(x[0]),x]),...SENTS.map(x=>[snorm(x[3]),x])])};
+
+const NE_SUF=["हरूलाई","हरूको","हरूले","लाई","हरू","बाट","सँग","देखि","सम्म","को","का","की","ले","मा","नै"];
+function lookNe(t){
+ if(IDX.ne.has(t))return{w:IDX.ne.get(t)};
+ for(const s of NE_SUF)if(t.endsWith(s)&&t.length>s.length){const b=t.slice(0,-s.length);if(IDX.ne.has(b))return{w:IDX.ne.get(b),cut:s}}
+ for(const [st,w] of STEMS)if(t.startsWith(st)&&t!==st+"ना")return{w,verb:1};
+ return null;
+}
+function translate(text,dir){
+ const toks=text.split(/([\s,।.!?;:"“”'()]+)/).filter(x=>x!=="");const out=[];
+ for(let i=0;i<toks.length;i++){const t=toks[i];
+  if(/^[\s,।.!?;:"“”'()]+$/.test(t)){out.push({sep:t});continue}
+  const low=t.toLowerCase();let hit=null,used=1;
+  if(dir==="en2mg"){for(let n=3;n>=1&&!hit;n--){const words=[];let j=i,c=0;while(j<toks.length&&c<n){if(/^\s+$/.test(toks[j])){j++;continue}if(/^[,।.!?;:"“”'()]+/.test(toks[j]))break;words.push(toks[j].toLowerCase());c++;j++}
+    if(words.length===n&&IDX.en.has(words.join(" "))){hit={w:IDX.en.get(words.join(" "))};used=j-i}}
+   if(!hit&&low.endsWith("s")&&IDX.en.has(low.slice(0,-1)))hit={w:IDX.en.get(low.slice(0,-1))};
+   if(!hit&&EN_SKIP.has(low)){out.push({src:t,skip:1});continue}}
+  else if(dir==="ne2mg")hit=lookNe(t);
+  else hit=IDX.mg.has(low)?{w:IDX.mg.get(low)}:IDX.mg.has(t)?{w:IDX.mg.get(t)}:null;
+  out.push(hit?{src:toks.slice(i,i+used).join(""),...hit}:{src:t,miss:1});i+=used-1;
+ }
+ return out;
+}
+let TRDIR="ne2mg";
+const EN_SKIP=new Set(["the","a","an","is","am","are","was","were","in","on","at","to","of","does","do"]);
+function translator(){
+ top0();$("foot").innerHTML="";
+ const dirs=[["ne2mg","नेपाली → मगर"],["en2mg","English → Magar"],["mg2ne","मगर → नेपाली"]];
+ const ph={ne2mg:"नेपालीमा लेख्नुहोस्, जस्तै: म घरमा भात खान्छु",en2mg:"Type in English, e.g. my mother drinks water",mg2ne:"Type Magar (roman or देवनागरी), e.g. nga ima jyat jyaki"}[TRDIR];
+ const sample={ne2mg:"म घरमा भात खान्छु",en2mg:"my mother drinks water",mg2ne:"nga ima jyat jyaki"}[TRDIR];
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Translate","अनुवाद")}</span></header>
+ <div class="dia trd" role="group" aria-label="Direction">${dirs.map(([k,l])=>`<button aria-pressed="${TRDIR===k}" data-dir="${k}">${l}</button>`).join("")}</div>
+ <div class="trbox"><textarea id="tin" rows="3" lang="${TRDIR==="en2mg"?"en":"ne"}" placeholder="${esc(ph)}" aria-label="${T("Text to translate","अनुवाद गर्ने पाठ")}" spellcheck="false">${esc(sample)}</textarea>
+  <div class="trbar"><button class="spk sm" id="sin" aria-label="${T("Listen","सुन्नुहोस्")}">${I.spk}</button><button class="clr" id="clr">${T("Clear","मेटाउनुहोस्")}</button></div></div>
+ <div class="trout" id="tout" aria-live="polite"></div>
+ <div id="tchips" class="tchips"></div>
+ <h2 class="ah">${T("Example sentences","उदाहरण वाक्य")}</h2><div class="sents">${SENTS.map((x,i)=>`<button class="sent" data-si="${i}"><b lang="ne">${esc(x[3])}</b><span>${esc(x[0])}</span><span class="np">${esc(S.ui==="np"?x[2]:x[1]+" · "+x[2])}</span></button>`).join("")}</div>
+ <p class="small trnote"><span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T(`Word-for-word only, using a dictionary of ${DICT.length} words. Magar puts words in the same order as Nepali, so the result is roughly readable, but verbs stay in their base form and grammar endings are dropped.`,`शब्द-शब्द अनुवाद मात्र, ${NUM(DICT.length)} शब्दको शब्दकोशबाट। मगर र नेपालीको वाक्य क्रम उस्तै भएकाले नतिजा अलि अलि बुझिन्छ, तर क्रियाहरू मूल रूपमै रहन्छन् र व्याकरणका अन्त्य हटाइन्छन्।`)}</p>`;
+ const tin=$("tin");
+ const run=()=>{const ex=SIDX[TRDIR].get(snorm(tin.value)),toMg=TRDIR!=="mg2ne";
+  if(ex){$("tout").innerHTML=`<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")} · ${T("example sentence","उदाहरण वाक्य")}${spk(toMg?ex[3]:ex[2],toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${esc(toMg?ex[3]:ex[2])}</div><div class="trsub">${esc(toMg?ex[0]:ex[1])}</div>`;$("tchips").innerHTML="";$("sin").dataset.say=tin.value;return}
+  const r=translate(tin.value,TRDIR);
+  const main=r.map(x=>x.sep?esc(x.sep):x.skip?"":x.miss?`<span class="miss">${esc(x.src)}</span>`:esc(toMg?x.w[3]:x.w[2].split(" / ")[0])).join("");
+  const sub=r.map(x=>x.sep?esc(x.sep):x.skip?`<span class="skip">${esc(x.src)}</span>`:x.miss?`<span class="miss">${esc(x.src)}</span>`:esc(toMg?x.w[0]:x.w[1])).join("");
+  const sayTxt=r.filter(x=>x.w).map(x=>toMg?x.w[3]:x.w[2].split(" / ")[0]).join(" ");
+  const miss=r.filter(x=>x.miss).length;
+  $("tout").innerHTML=tin.value.trim()?`<div class="trlab">${toMg?T("Magar","मगर"):T("Nepali","नेपाली")}${spk(sayTxt,toMg?"mg":"ne")}</div><div class="trmain" lang="ne">${main}</div><div class="trsub">${sub}</div>
+   ${miss?`<div class="small">${T(`${miss} word${miss>1?"s are":" is"} not in the dictionary yet (underlined).`,`${NUM(miss)} शब्द शब्दकोशमा अझै छैन (रेखाङ्कित)।`)} <button class="fixb" data-add="${esc(r.find(x=>x.miss).src)}" data-adddir="${TRDIR}">${T("Add it","थप्नुहोस्")}</button></div>`:""}`
+   :`<div class="small">${T("Start typing to see the translation.","अनुवाद हेर्न लेख्न सुरु गर्नुहोस्।")}</div>`;
+  $("tchips").innerHTML=r.filter(x=>x.w).map(x=>`<div class="tchip"><span class="small">${esc(x.src)}</span><b lang="ne">${esc(x.w[3])}</b><span>${esc(x.w[0])} · ${meanTxt(x.w)}</span>${x.cut?`<span class="small">${T(`ending ${x.cut} left out`,`${x.cut} हटाइयो`)}</span>`:""}${x.verb?`<span class="small">${T("base form","मूल रूप")}</span>`:""}${fixBtn(x.w)}${spk(x.w[3],"mg","sm")}</div>`).join("");
+  $("sin").dataset.say=tin.value;$("sin").dataset.sl=TRDIR==="en2mg"?"en":TRDIR==="mg2ne"?"mg":"ne";
+ };
+ tin.oninput=run;run();
+ document.querySelectorAll("[data-si]").forEach(b=>b.onclick=()=>{const x=SENTS[+b.dataset.si];tin.value=TRDIR==="mg2ne"?x[0]:TRDIR==="en2mg"?x[1]:x[2];run();top0()});
+ $("clr").onclick=()=>{tin.value="";run();tin.focus()};
+ document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{TRDIR=b.dataset.dir;translator()});
+ $("back").onclick=home;
+}
+/* ---------- community suggestions (shared db) ----------
+   suggestions/<viewer id>  {items:[...]}   each contributor's own suggestions (only editors read them all)
+   words/<suggestion id>    approved words and fixes, read by everyone and merged into the dictionary */
+let DB=null,USER=null,UID=null,ADMIN=false,QUEUE=[],LIVE_IDS=new Set();
+const findW=r=>{if(!r)return;if(r.startsWith("k:")){r=r.slice(2);return KHAM.flatMap(u=>u.words).find(w=>w[0]===r)}return DICT.find(w=>w[0]===r)};
+function applyLive(list){
+ list.forEach(e=>{if(!e)return;
+  if(e.kind==="audio"){const u=safeUrl(e.audio);if(u&&typeof e.dev==="string"&&e.dev)AUDIO[e.dev]=u;LIVE_IDS.add(e.id);return}
+  if(typeof e.roman!=="string"||!e.roman)return;
+  const vals=[String(e.roman).toLowerCase().trim(),String(e.en||""),String(e.ne||""),String(e.dev||"")];
+  const t=e.kind==="fix"&&e.target?(String(e.target).startsWith("k:")?findW(e.target):DICT.find(w=>w[0]===e.target||w[0]===vals[0])):null;
+  if(t){vals.forEach((v,k)=>{if(v)t[k]=v});t.live=1}
+  else if(!LIVE_IDS.has(e.id)&&!findW(vals[0])){const w=[...vals];w.live=1;EXTRA2.push(w);DICT.push(w)}
+  LIVE_IDS.add(e.id)});
+ buildIdx();
+}
+async function initShared(){
+ try{
+  const c=window.claude;if(!c||!c.use)return;
+  [DB,USER]=await Promise.all([c.use("db"),c.use("user")]);
+  if(USER){UID=await USER.id();ADMIN=!!(await USER.canEdit())}
+  if(DB)DB.collection("words").onSnapshot(sn=>{applyLive(sn.docs.map(d=>Object.assign({id:d.id},d.data())))},()=>{});
+  if(DB&&ADMIN)DB.collection("suggestions").onSnapshot(sn=>{
+   QUEUE=sn.docs.flatMap(d=>{const items=(d.data()||{}).items;return Array.isArray(items)?items.filter(x=>x&&x.id).map(x=>Object.assign({},x,{owner:d.id})):[]});
+   const b=$("rev");if(b)b.textContent=revLabel();if($("revlist"))review()},()=>{});
+  if($("cont"))home();
+ }catch(e){}
+}
+const pending=()=>QUEUE.filter(x=>x.status==="pending");
+const revLabel=()=>T(`Review suggestions (${pending().length})`,`सुझाव जाँच (${NUM(pending().length)})`);
+const fixBtn=w=>`<button class="fixb" data-fix="${esc(wkey(w))}">${T("Suggest a fix","सुधार सुझाउनुहोस्")}</button>`;
+function openForm(o){
+ const w=o.w||["","","",""];const fix=o.kind==="fix";
+ const f=(id,label,val,ph,lang)=>`<label class="fl"><span>${label}</span><input id="${id}" class="inp" value="${esc(val||"")}" placeholder="${esc(ph||"")}" ${lang?`lang="${lang}"`:""} autocomplete="off"></label>`;
+ const box=document.createElement("div");box.className="sheet";box.id="sheet";
+ box.innerHTML=`<div class="sheetp pop" role="dialog" aria-modal="true" aria-labelledby="sht">
+  <h2 id="sht" style="font-size:24px">${fix?T("Suggest a fix","सुधार सुझाउनुहोस्"):T("Add a new word","नयाँ शब्द थप्नुहोस्")}</h2>
+  ${fix?`<p class="small">${T("Now","अहिले")}: <b>${esc(w[0])} ${esc(w[3])}</b> = ${esc(w[1])} / ${esc(w[2])}. ${T("Change what is wrong.","जे गलत छ त्यो बदल्नुहोस्।")}</p>`:`<p class="small">${T("Fill in what you know. A reviewer checks every word before it is added.","थाहा भएजति भर्नुहोस्। थप्नुअघि हरेक शब्द जाँचिन्छ।")}</p>`}
+  ${f("fdev",T("Magar in Devanagari","मगर (देवनागरी)"),w[3],"झोर्ले","ne")}
+  ${f("from",T("Magar in Roman letters","मगर (रोमन)"),w[0],"jhorle")}
+  ${f("fne",T("Nepali meaning","नेपाली अर्थ"),o.ne||w[2],"नमस्ते","ne")}
+  ${f("fen",T("English meaning","अङ्ग्रेजी अर्थ"),o.en||w[1],"hello")}
+  <label class="fl"><span>${T("Variety","भाषिका")}</span><select id="fvar" class="inp"><option value="dhut">${T("Magar Dhut","मगर ढुट")}</option><option value="kham">${T("Magar Kham","मगर खाम")}</option><option value="unsure">${T("Not sure","थाहा छैन")}</option></select></label>
+  <label class="fl"><span>${T("Note (optional): where it is said, who taught you","टिप्पणी (ऐच्छिक): कहाँ बोलिन्छ, कसले सिकायो")}</span><textarea id="fnote" class="inp" rows="2"></textarea></label>
+  <p class="ferr" id="ferr" role="alert"></p>
+  <div class="row-btns" style="margin:8px 0 0"><button class="btn" id="fsend">${T("Send for review","जाँचका लागि पठाउनुहोस्")}</button><button class="btn ghost" id="fcancel">${T("Cancel","रद्द")}</button></div></div>`;
+ ($("phone")&&getComputedStyle($("phone")).display!=="contents"?$("phone"):document.body).appendChild(box);
+ if(KHAMW.has(w)||(!fix&&S.dialect==="kham"))$("fvar").value="kham";
+ const close=()=>box.remove();
+ box.onclick=e=>{if(e.target===box)close()};$("fcancel").onclick=close;
+ $("fsend").onclick=async()=>{
+  const v=id=>$(id).value.trim(),err=$("ferr");
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind:fix?"fix":"new",target:fix?wkey(w):null,was:fix?w.slice(0,4):null,
+   dev:v("fdev"),roman:v("from").toLowerCase(),ne:v("fne"),en:v("fen"),variety:$("fvar").value,note:v("fnote"),at:new Date().toISOString(),status:"pending"};
+  if(!item.roman&&!item.dev){err.textContent=T("Write the Magar word first.","पहिले मगर शब्द लेख्नुहोस्।");return}
+  if(!item.ne&&!item.en){err.textContent=T("Add a Nepali or English meaning.","नेपाली वा अङ्ग्रेजी अर्थ थप्नुहोस्।");return}
+  if(fix&&item.roman===w[0]&&item.dev===w[3]&&item.ne===w[2]&&item.en===w[1]&&!item.note){err.textContent=T("Nothing was changed.","केही बदलिएन।");return}
+  if(!DB||!UID){err.textContent=T("Suggestions can be sent only from the shared app while signed in.","सुझाव साझा एपबाट साइन इन गरेर मात्र पठाउन सकिन्छ।");return}
+  $("fsend").disabled=true;
+  try{const ref=DB.doc("suggestions/"+UID);const cur=await ref.get();const items=(cur.exists&&Array.isArray((cur.data()||{}).items))?cur.data().items.slice():[];
+   items.push(item);await ref.set({items});
+   box.querySelector(".sheetp").innerHTML=`<h2 style="font-size:26px">${T("Thank you!","धन्यवाद!")}</h2><p>${T("Your suggestion was sent for review. Once it is approved, everyone using the app will see it.","तपाईंको सुझाव जाँचका लागि पठाइयो। स्वीकृत भएपछि सबैले देख्नेछन्।")}</p><button class="btn" id="fok">${T("Done","ठीक छ")}</button>`;$("fok").onclick=close;
+  }catch(e){$("fsend").disabled=false;
+   err.textContent=e&&e.code==="invalid_argument"?T("Your access to this app doesn't allow sending suggestions. Ask the owner for Contributor access.","यो एपमा सुझाव पठाउने अनुमति छैन। मालिकसँग Contributor पहुँच माग्नुहोस्।"):e&&e.code==="quota_exceeded"?T("The suggestion box is full right now.","सुझाव पेटी अहिले भरिएको छ।"):T("Couldn't send. Check your connection and try again.","पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।")}
+ };
+ $("from").focus();
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".fixb:not([data-aud])");if(!b)return;e.stopPropagation();e.preventDefault();
+ if(b.dataset.fix!=null)openForm({kind:"fix",w:findW(b.dataset.fix)});
+ else{const d=b.dataset.adddir,t=b.dataset.add||"";openForm({kind:"new",w:d==="mg2ne"?[t.toLowerCase(),"","",""]:null,ne:d==="ne2mg"?t:"",en:d==="en2mg"?t:""})}},true);
+function review(){
+ top0();$("foot").innerHTML="";
+ const card=x=>{const old=x.kind==="fix"?(Array.isArray(x.was)?x.was.map(String):findW(x.target)):null;
+  return `<div class="rcard ${x.status}"><div class="rk">${x.kind==="fix"?T("Fix","सुधार"):x.kind==="audio"?T("Recording","रेकर्डिङ"):T("New word","नयाँ शब्द")} · ${esc(x.variety||"")} · ${esc(String(x.at||"").slice(0,10))}${x.status!=="pending"?` · <b>${x.status==="approved"?T("approved","स्वीकृत"):T("rejected","अस्वीकृत")}</b>`:""}</div>
+   ${old?`<div class="small">${T("Was","पहिले")}: ${esc(old[0])} ${esc(old[3])} = ${esc(old[1])} / ${esc(old[2])}</div>`:""}
+   <div class="rnew"><b lang="ne">${esc(x.dev||"")}</b> ${esc(x.roman||"")} = ${esc(x.en||"")} / <span lang="ne">${esc(x.ne||"")}</span>${x.kind==="audio"?"":spk(x.dev,"mg","sm")}</div>
+   ${x.kind==="audio"&&safeUrl(x.url)?`<audio controls preload="none" src="${esc(safeUrl(x.url))}"></audio>`:""}
+   ${x.note?`<div class="small">“${esc(x.note)}”</div>`:""}
+   ${x.status==="pending"?`<div class="row-btns" style="margin:8px 0 0"><button class="btn" data-ok="${esc(x.id)}">${T("Approve","स्वीकृत")}</button><button class="btn ghost" data-no="${esc(x.id)}">${T("Reject","अस्वीकृत")}</button></div>`:""}</div>`};
+ const pend=pending(),done=QUEUE.filter(x=>x.status!=="pending").slice(-20).reverse();
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Suggestions","सुझावहरू")}</span></header>
+ <p class="small" style="margin-top:12px">${T("Approved words are added to the dictionary for everyone. Fixes replace the word everywhere, lessons included.","स्वीकृत शब्द सबैका लागि शब्दकोशमा थपिन्छ। सुधारले पाठसहित सबै ठाउँमा शब्द बदल्छ।")} ${T("Approved recordings replace the computer voice for that word.","स्वीकृत रेकर्डिङले त्यो शब्दको कम्प्युटर आवाज बदल्छ।")}</p>
+ <div id="revlist" class="rlist">${pend.length?pend.map(card).join(""):`<p>${T("No suggestions waiting. New ones appear here as people send them.","कुनै सुझाव बाँकी छैन। मानिसहरूले पठाएपछि यहाँ देखिन्छ।")}</p>`}</div>
+ ${done.length?`<h2 class="ah">${T("Recently decided","हालै निर्णय गरिएका")}</h2><div class="rlist">${done.map(card).join("")}</div>`:""}<div style="height:40px"></div>`;
+ $("back").onclick=home;
+ const decide=async(id,ok,btn)=>{const x=QUEUE.find(q=>q.id===id);if(!x)return;btn.disabled=true;
+  try{if(ok)await DB.doc("words/"+id).set(x.kind==="audio"?{kind:"audio",target:x.target||null,roman:x.roman||"",dev:x.dev||"",audio:safeUrl(x.url),asset:x.asset||"",variety:x.variety||"",approvedAt:new Date().toISOString()}:{kind:x.kind,target:x.target||null,roman:x.roman,dev:x.dev,ne:x.ne,en:x.en,variety:x.variety||"",approvedAt:new Date().toISOString()});
+   const ref=DB.doc("suggestions/"+x.owner),cur=await ref.get(),items=((cur.data()||{}).items||[]).map(q=>q.id===id?Object.assign({},q,{status:ok?"approved":"rejected"}):q);
+   await ref.set({items});
+  }catch(e){btn.disabled=false;toast(T("Couldn't save. Try again.","सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"))}};
+ document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>decide(b.dataset.ok,true,b));
+ document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>decide(b.dataset.no,false,b));
+}
+function wordList(){
+ top0();
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Word list","शब्दसूची")}</span></header>
+ <p class="small">${S.dialect==="kham"?"Magar Kham":"Magar Dhut"} · romanized · Nepali gloss. All marked <span class="tag">needs review</span> until a native speaker confirms them.</p>
+ ${COURSE.map((u,i)=>`<h2 style="font-size:24px;margin:18px 0 8px">${NUM(i+1)}. ${esc(T(u.title,u.np))}</h2><div class="words">${u.words.map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>`).join("")}
+ <h2 style="font-size:24px;margin:18px 0 8px">${T("More words (Dhut dictionary)","थप शब्द (ढुट शब्दकोश)")}</h2><div class="words">${[...EXTRA,...EXTRA2].map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>
+ <p class="small" style="margin-bottom:40px">Sources: community word lists (laphaclub.blogspot.com, laanghali.blogspot.com); Grunow-Hårsta 2011, Adjectives and adjectivals in Magar, Himalayan Linguistics; ASJP Database and Chan, Numeral Systems of the World’s Languages, via Lexibank (CC BY 4.0); Nepali Wikipedia, मगर भाषा (CC BY-SA 4.0); D. K. Magar, A Semantic Analysis of English and Magar Verbs (TU thesis). Numbers 6 to 10 follow the western (Syangja) set; eastern Dhut uses the Nepali numbers.</p>`;
+ $("back").onclick=home;
+}
+
+/* ---------- lesson builder ---------- */
+function buildSteps(words,pool,review){
+ const steps=[],mc=(w,dir)=>{const ok=o=>o!==w&&o[0]!==w[0]&&o[3]!==w[3];const others=[...shuffle(words.filter(ok)),...shuffle(pool.filter(o=>ok(o)&&!words.includes(o)))].filter((o,i,a)=>a.findIndex(x=>x[0]===o[0])===i).slice(0,3);
+  return{t:"mc",w,dir,opts:shuffle([w,...others])}};
+ if(!review){
+  const half=Math.ceil(words.length/2),a=words.slice(0,half),b=words.slice(half);
+  a.forEach(w=>{steps.push({t:"new",w});steps.push(mc(w,"m2e"))});
+  if(a.length>1)steps.push({t:"match",ws:a});
+  b.forEach(w=>{steps.push({t:"new",w});steps.push(mc(w,"e2m"))});
+ }
+ steps.push({t:"match",ws:shuffle(words).slice(0,5)});
+ shuffle(words).slice(0,2).forEach(w=>steps.push({t:"type",w}));
+ shuffle(words).slice(0,review?6:3).forEach((w,i)=>steps.push(mc(w,i%2?"m2e":"e2m")));
+ return steps;
+}
+function startLesson(i){
+ const review=i<0,pool=allWords();
+ const words=review?shuffle(COURSE.filter(u=>S.done[u.id]).flatMap(u=>u.words)).slice(0,8):COURSE[i].words;
+ L={i,steps:buildSteps(words,pool,review),k:0,right:0,wrong:0,ans:null,checked:false,title:review?T("Practice","अभ्यास"):T(COURSE[i].title,COURSE[i].np)};
+ step();
+}
+function shell(inner){
+ top0();
+ const p=L.k/L.steps.length*100;
+ $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="quit" aria-label="Quit lesson">${I.x}</button>
+  <div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>${inner}</div>`;
+ $("quit").onclick=e=>{const b=e.currentTarget;if(b.dataset.c)home();else{b.dataset.c=1;b.title="Tap again to quit";b.style.color="var(--red)"}};
+}
+function foot(state,title,msg,label,fn,disabled){
+ $("foot").innerHTML=`<div class="foot ${state||""}"><div>${title?`<div class="fb pop"><h3>${title}</h3>${msg?`<p>${msg}</p>`:""}</div>`:'<div class="fb"></div>'}
+  <button class="btn" id="go" ${disabled?"disabled":""}>${label}</button></div></div>`;
+ $("go").onclick=fn;
+}
+function step(){
+ if(L.k>=L.steps.length)return finish();
+ const s=L.steps[L.k];L.ans=null;L.checked=false;
+ if(s.t==="new"){
+  shell(`<h2 class="q">${T("New word","नयाँ शब्द")}</h2><div class="newcard pop"><span class="chip">${T("needs native review","मातृभाषीको जाँच बाँकी")}</span>
+   <div class="bigrow"><div class="big">${esc(s.w[0])}</div>${spk(s.w[3],"mg","lg")}</div><div class="devw" lang="ne">${esc(s.w[3])}</div>${spellHTML(s.w[3])}<div class="en">${esc(s.w[1])}${spk(s.w[1],"en","sm")}</div><div class="np">${esc(s.w[2])}${spk(s.w[2],"ne","sm")}</div><div class="nbtns">${fixBtn(s.w)}${audBtn(s.w)}</div></div>`);
+  say(s.w[3],"mg",document.querySelector(".newcard .spk"));
+  foot("","","",T("Got it","बुझें"),next);
+ }else if(s.t==="mc"){
+  const mw=`<span style="color:var(--green)">${esc(s.w[0])}</span> <span class="wd">(${esc(s.w[3])})</span>${spk(s.w[3],"mg","sm")}`;
+  const q=s.dir==="m2e"?T(`What does ${mw} mean?`,`${mw} को अर्थ के हो?`):T(`How do you say “${meanTxt(s.w)}” in Magar?`,`“${meanTxt(s.w)}” लाई मगर भाषामा के भनिन्छ?`);
+  shell(`<h2 class="q">${q}</h2><div class="opts" id="opts">${s.opts.map((o,j)=>`<button class="opt" data-j="${j}">${s.dir==="m2e"?mean(o):`${esc(o[0])}<span class="np" lang="ne">${esc(o[3])}</span>`}</button>`).join("")}</div>`);
+  $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||L.checked)return;
+   document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));if(s.dir==="e2m")say(s.opts[+b.dataset.j][3],"mg");L.ans=+b.dataset.j;foot("","","",T("Check","जाँच्नुहोस्"),checkMc)};
+  foot("","","",T("Check","जाँच्नुहोस्"),checkMc,true);
+ }else if(s.t==="type"){
+  shell(`<h2 class="q">${T(`Type “${meanTxt(s.w)}” in Magar`,`“${meanTxt(s.w)}” मगर भाषामा लेख्नुहोस्`)}</h2><input class="inp" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${T("Type in Roman letters","रोमन अक्षरमा लेख्नुहोस्")}" aria-label="${T("Your answer","तपाईंको उत्तर")}">
+   <p class="small">${T(`Hint: starts with “${esc(s.w[0][0])}”, ${s.w[0].length} letters.`,`सङ्केत: “${esc(s.w[0][0])}” बाट सुरु हुन्छ, ${NUM(s.w[0].length)} अक्षर।`)}</p>`);
+  const inp=$("inp");inp.focus();
+  inp.oninput=()=>foot("","","",T("Check","जाँच्नुहोस्"),checkType,!inp.value.trim());
+  inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.preventDefault();L.checked?next():checkType()}};
+  foot("","","",T("Check","जाँच्नुहोस्"),checkType,true);
+ }else if(s.t==="match"){
+  const left=shuffle(s.ws),right=shuffle(s.ws);
+  shell(`<h2 class="q">${T("Tap the matching pairs","मिल्ने जोडी छान्नुहोस्")}</h2><div class="match" id="m">${left.map((w,j)=>`<button class="opt" data-s="m" data-w="${esc(w[0])}" style="grid-column:1;grid-row:${j+1}">${esc(w[0])}<span class="np" lang="ne">${esc(w[3])}</span></button>`).join("")}${right.map((w,j)=>`<button class="opt" data-s="e" data-w="${esc(w[0])}" style="grid-column:2;grid-row:${j+1}">${mean(w)}</button>`).join("")}</div>`);
+  let pick=null,left2=s.ws.length,miss=0;
+  $("m").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;if(b.dataset.s==="m"){const mw=s.ws.find(x=>x[0]===b.dataset.w);if(mw)say(mw[3],"mg")}
+   if(!pick||pick.dataset.s===b.dataset.s){if(pick)pick.setAttribute("aria-pressed",false);pick=b;b.setAttribute("aria-pressed",true);return}
+   if(pick.dataset.w===b.dataset.w){[pick,b].forEach(x=>{x.disabled=true;x.classList.add("ok","gone");x.removeAttribute("aria-pressed")});left2--}
+   else{miss++;const p=pick;[p,b].forEach(x=>x.classList.add("bad"));setTimeout(()=>[p,b].forEach(x=>{x.classList.remove("bad");x.setAttribute("aria-pressed",false)}),500)}
+   pick=null;
+   if(!left2){L.checked=true;miss?L.wrong++:L.right++;foot("good",miss?T("All matched","सबै मिल्यो"):T("Perfect!","उत्कृष्ट!"),miss?T(`${miss} miss${miss>1?"es":""} along the way`,`बीचमा ${NUM(miss)} पटक गल्ती`):"",T("Continue","अगाडि बढ्नुहोस्"),next)}};
+  foot("","","",T("Continue","अगाडि बढ्नुहोस्"),next,true);
+ }else if(s.t==="gmc"){
+  shell(`<h2 class="q">${s.q}</h2><div class="opts ${s.big?"lgrid":""}" id="opts">${s.opts.map((o,j)=>`<button class="opt ${s.big?"bigopt":""}" data-j="${j}">${esc(o)}</button>`).join("")}</div>`);
+  $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||L.checked)return;
+   document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));if(s.big)say(s.opts[+b.dataset.j],"ne");L.ans=+b.dataset.j;foot("","","",T("Check","जाँच्नुहोस्"),checkG)};
+  foot("","","",T("Check","जाँच्नुहोस्"),checkG,true);
+ }else if(s.t==="spell"){
+  const pieces=aks(s.w[3]),extra=shuffle(allWords().filter(w=>w!==s.w&&w[3]).flatMap(w=>aks(w[3])).filter(a=>!pieces.includes(a))).slice(0,2);
+  const tiles=shuffle([...pieces,...extra]);const picked=[];
+  shell(`<h2 class="q">${T(`Spell “${meanTxt(s.w)}” in Devanagari`,`“${meanTxt(s.w)}” देवनागरीमा लेख्नुहोस्`)}</h2>
+   <p class="small" style="margin-top:-8px">${T("Magar","मगर")}: <b>${esc(s.w[0])}</b>${spk(s.w[3],"mg","sm")} · ${T("tap the letters in order","अक्षर क्रमैसँग थिच्नुहोस्")}</p>
+   <div class="ansrow" id="ar" aria-live="polite"></div><div class="tiles" id="tl">${tiles.map((a,j)=>`<button class="tile" data-j="${j}">${esc(a)}</button>`).join("")}</div>`);
+  const draw=()=>{$("ar").innerHTML=picked.map((j,k)=>`<button class="tile" data-k="${k}">${esc(tiles[j])}</button>`).join("");
+   document.querySelectorAll("#tl .tile").forEach(b=>b.disabled=picked.includes(+b.dataset.j));
+   foot("","","",T("Check","जाँच्नुहोस्"),checkSpell,!picked.length)};
+  $("tl").onclick=e=>{const b=e.target.closest(".tile");if(!b||L.checked||b.disabled)return;picked.push(+b.dataset.j);draw()};
+  $("ar").onclick=e=>{const b=e.target.closest(".tile");if(!b||L.checked)return;picked.splice(+b.dataset.k,1);draw()};
+  L.spell=()=>picked.map(j=>tiles[j]).join("");draw();
+ }
+}
+function checkSpell(){
+ const s=L.steps[L.k];L.checked=true;document.querySelectorAll(".tile").forEach(b=>b.disabled=true);
+ result(L.spell()===s.w[3],null,`${esc(s.w[3])} (${esc(s.w[0])}) = ${esc(aks(s.w[3]).join(" + "))}${spk(s.w[3],"mg","sm")}`);
+}
+function checkMc(){
+ const s=L.steps[L.k];if(L.ans==null)return;L.checked=true;
+ const ok=s.opts[L.ans]===s.w;const btns=document.querySelectorAll(".opt");btns.forEach((b,j)=>{b.disabled=true;if(s.opts[j]===s.w)b.classList.add("ok");else if(j===L.ans)b.classList.add("bad")});
+ result(ok,s.w);
+}
+function checkType(){
+ const s=L.steps[L.k],v=$("inp").value;L.checked=true;$("inp").disabled=true;
+ result(norm(v)===norm(s.w[0]),s.w);
+}
+function result(ok,w,txt){
+ if(w){L.seen=L.seen||new Set();if(!L.seen.has(w)){L.seen.add(w);srsMark(w,ok)}}
+ ok?L.right++:(L.wrong++,L.steps.push(L.steps[L.k]));
+ foot(ok?"good":"wrong",ok?T(["Nice!","Correct!","Secha! (good)"],["राम्रो!","सही!","सेचा! (राम्रो)"])[Math.floor(Math.random()*3)]:T("Not quite","मिलेन"),
+  (txt??`${esc(w[0])} (${esc(w[3])}) = ${meanTxt(w)}`)+(w?spk(w[3],"mg","sm"):""),T("Continue","अगाडि बढ्नुहोस्"),next);
+}
+function next(){L.k++;step()}
+function finish(){
+ top0();
+ rollDay();
+ const gained=XP_PER+L.right*2;S.xp+=gained;S.dayXp+=gained;
+ const t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
+ if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}save();
+ const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
+ $("app").innerHTML=`<div class="done pop">
+  <svg viewBox="0 0 160 110" width="200" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
+  <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
+  <div class="stats"><div class="stat"><b>+${gained}</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
+  <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
+  <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
+ $("foot").innerHTML="";$("home").onclick=home;L=null;
+}
+
+
+/* ---------- public build ----------
+   build-site.sh flips PUBLIC to true for the public website copy: contribution buttons are hidden there
+   (they need the shared database inside Claude) and an install prompt is shown. */
+const PUBLIC=false;
+let INSTALL=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if($("cont"))home()});
+addEventListener("appinstalled",()=>{INSTALL=null;if($("cont"))home()});
+const installed=()=>{if(window.JhorleNative)return true;try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+if(PUBLIC){const st=document.createElement("style");st.textContent=".fixb,#addw{display:none!important}";document.head.appendChild(st)}
+
+/* ---------- Kham course (second variety) ----------
+   From the ASJP Database and Chan's numeral database via Lexibank (CC BY 4.0) and English Wikipedia (CC BY-SA 4.0).
+   Devanagari spellings come from the dataset and still need a native Kham speaker. */
+const KHAM=[
+ {id:"k1",title:"Me & you",np:"म र तिमी",desc:"I, you, we, he and she",npd:"म, तिमी, हामी, ऊ",words:[
+  ["nga","I","म","ङा"],["nã","you","तिमी","नँ"],["ge","we","हामी","गे"],["no","he / she","ऊ","नो"],["min","name","नाम","मिन्"],["mi","person","मान्छे","मि"]]},
+ {id:"k2",title:"The body",np:"शरीर",desc:"Ear, nose, tooth, hand",npd:"कान, नाक, दाँत, हात",words:[
+  ["na","ear","कान","ना"],["sani","nose","नाक","सनि"],["ha","tooth","दाँत","हा"],["se","tongue","जिब्रो","से"],["kwi","hand","हात","क्वि"],["gũda","knee","घुँडा","गुँडा"]]},
+ {id:"k3",title:"Nature",np:"प्रकृति",desc:"Sun, star, water, fire, path",npd:"घाम, तारा, पानी, आगो, बाटो",words:[
+  ["nimi","sun","घाम","निमि"],["soro","star","तारा","सोरो"],["rih","water","पानी","रिह्"],["lũ","stone","ढुङ्गा","लुँ"],["meh","fire","आगो","मेह्"],["yem","path","बाटो","येम्"],["ri","night","रात","रि"]]},
+ {id:"k4",title:"Numbers 1 to 5",np:"अङ्क १ देखि ५",desc:"Count in Kham",npd:"खाममा गन्नुहोस्",words:[
+  ["tubu","one (1)","एक","टुबु"],["jor","two (2)","दुई","जोर्"],["sohm","three (3)","तीन","सोह्म्"],["juih","four (4)","चार","जुइह्"],["pach","five (5)","पाँच","पाच्"]]},
+ {id:"k5",title:"Animals & actions",np:"जनावर र काम",desc:"Fish, dog, tree; drink, hear, come",npd:"माछा, कुकुर, रूख; पिउनु, सुन्नु, आउनु",words:[
+  ["ngah","fish","माछा","ङाह्"],["kah","dog","कुकुर","काह्"],["sĩ","tree","रूख","सिँ"],["o","to drink","पिउनु","ओ"],["thai","to hear","सुन्नु","ठइ"],["hu","to come","आउनु","हु"]]}
+];
+const KHAMW=new Set(KHAM.flatMap(u=>u.words));
+const setCourse=()=>{COURSE=S.dialect==="kham"?KHAM:DHUT};
+const wkey=w=>(KHAMW.has(w)?"k:":"")+w[0];
+
+/* ---------- spaced repetition (Leitner boxes) ----------
+   S.srs[key]={b:box 0-6,d:"YYYY-MM-DD" next due}. A right answer moves a word up a box, a wrong one sends it back to box 1. */
+const INT=[0,1,2,4,7,15,30];
+const addDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+function srsMark(w,ok){if(!w||!w[0])return;S.srs=S.srs||{};const k=wkey(w),c=S.srs[k]||{b:0};const b=ok?Math.min(6,(c.b||0)+1):1;S.srs[k]={b,d:addDays(ok?INT[b]:0)};save()}
+function seedSrs(){S.srs=S.srs||{};[...DHUT,...KHAM].forEach(u=>{if(S.done[u.id])u.words.forEach(w=>{const k=wkey(w);if(!S.srs[k])S.srs[k]={b:1,d:addDays(1)}})})}
+const srsWords=()=>Object.keys(S.srs||{}).map(k=>[k,findW(k)]).filter(x=>x[1]&&KHAMW.has(x[1])===(S.dialect==="kham"));
+const dueList=()=>srsWords().filter(([k])=>S.srs[k].d<=today()).map(x=>x[1]);
+function startDaily(){
+ const due=shuffle(dueList()).slice(0,10);let words=due;
+ if(words.length<4){const more=shuffle(srsWords().map(x=>x[1]).filter(w=>!words.includes(w))).sort((a,b)=>S.srs[wkey(a)].b-S.srs[wkey(b)].b);words=[...words,...more].slice(0,Math.max(4,words.length))}
+ if(words.length<4){toast(T("Finish your first trail stop, then daily practice will have words for you.","पहिलो पाइला पूरा गर्नुहोस्, त्यसपछि दैनिक अभ्यासमा शब्द आउँछन्।"));return}
+ L={i:-3,steps:buildSteps(words,[...allWords(),...words],true),k:0,right:0,wrong:0,ans:null,checked:false,title:T("Daily practice","दैनिक अभ्यास")};step();
+}
+
+/* ---------- shared screen bits ---------- */
+const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span></header>`;
+const draftNote=()=>`<div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${T("Needs checking by a native speaker.","मातृभाषीले जाँच्न बाँकी छ।")}</span></div>`;
+const wordCard=w=>`<span class="hw"><b>${esc(w[0])}</b> <span lang="ne">${esc(w[3])}</span>${spk(w[3],"mg","sm")} = ${meanTxt(w)}</span>`;
+
+/* ---------- flashcards ---------- */
+function decks(){
+ top0();$("foot").innerHTML="";
+ const dict=S.dialect==="kham"?[]:[...EXTRA,...EXTRA2],chunks=[];for(let i=0;i<dict.length;i+=20)chunks.push(dict.slice(i,i+20));
+ const due=dueList().length;
+ const deck=(id,title,sub,n)=>`<button class="deck" data-deck="${id}"><b>${title}</b><span>${sub}</span><i>${NUM(n)} ${T("cards","कार्ड")}</i></button>`;
+ $("app").innerHTML=`${subTop(T("Flashcards","फ्ल्यासकार्ड"))}
+ <p class="small" style="margin-top:12px">${T("Tap a card to see its meaning. Your answers feed your daily practice.","अर्थ हेर्न कार्ड थिच्नुहोस्। तपाईंका उत्तरले दैनिक अभ्यास मिलाउँछ।")}</p>
+ <div class="decks">${due?deck("due",T("Due today","आज दोहोर्याउने"),T("Words ready for review","दोहोर्याउन तयार शब्द"),due):""}
+ ${COURSE.map((u,i)=>deck("u"+i,`${NUM(i+1)}. ${esc(T(u.title,u.np))}`,esc(T(u.np,u.title)),u.words.length)).join("")}
+ ${chunks.map((c,i)=>deck("x"+i,T(`Dictionary ${i+1}`,`शब्दकोश ${NUM(i+1)}`),`${esc(c[0][1])} … ${esc(c[c.length-1][1])}`,c.length)).join("")}</div><div style="height:30px"></div>`;
+ $("back").onclick=home;
+ document.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{const d=b.dataset.deck;
+  const ws=d==="due"?dueList():d[0]==="u"?COURSE[+d.slice(1)].words:chunks[+d.slice(1)];cards(shuffle(ws),b.querySelector("b").textContent)});
+}
+function cards(words,title){
+ let k=0,known=0,flipped=false;const total=words.length,tries=new Map();
+ const draw=()=>{top0();
+  if(k>=words.length){$("foot").innerHTML="";
+   $("app").innerHTML=`<div class="done pop"><h1 style="font-size:36px">${esc(title)}</h1><div class="stats"><div class="stat"><b>${NUM(known)}/${NUM(total)}</b>${T("knew first time","पहिलो पटकमै आयो")}</div></div>
+    <div class="row-btns" style="justify-content:center"><button class="btn" id="again">${T("Go again","फेरि गर्नुहोस्")}</button><button class="btn ghost" id="bk">${T("All decks","सबै कार्ड")}</button></div></div>`;
+   $("again").onclick=()=>cards(shuffle(words.filter((w,i,a)=>a.indexOf(w)===i)),title);$("bk").onclick=decks;return}
+  const w=words[k];
+  $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button>
+   <div class="bar" role="progressbar" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="${words.length}"><i style="width:${k/words.length*100}%"></i></div></div>
+   <div class="fc pop ${flipped?"flip":""}" id="fc" role="button" tabindex="0" aria-label="${T("Flip card","कार्ड पल्टाउनुहोस्")}">
+    <span class="chip">${T("needs native review","मातृभाषीको जाँच बाँकी")}</span>
+    <div class="bigrow"><div class="big">${esc(w[0])}</div>${spk(w[3],"mg","lg")}</div><div class="devw" lang="ne">${esc(w[3])}</div>
+    ${flipped?`<div class="en">${esc(w[1])}${spk(w[1],"en","sm")}</div><div class="np" lang="ne">${esc(w[2])}${spk(w[2],"ne","sm")}</div>${w[3]?spellHTML(w[3]):""}`:`<p class="small">${T("Say it out loud, then tap to check","ठूलो स्वरमा भन्नुहोस्, अनि जाँच्न थिच्नुहोस्")}</p>`}</div></div>`;
+  $("back").onclick=decks;
+  $("fc").onclick=$("fc").onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;if(e.type==="keydown")e.preventDefault();flipped=!flipped;draw()};
+  if(!flipped){$("foot").innerHTML=`<div class="foot"><div><div class="fb"></div><button class="btn" id="go">${T("Show meaning","अर्थ हेर्नुहोस्")}</button></div></div>`;$("go").onclick=()=>{flipped=true;draw()}}
+  else{$("foot").innerHTML=`<div class="foot"><div class="two"><button class="btn ghost" id="fa">${T("Again","फेरि")}</button><button class="btn" id="fk">${T("I knew it","मलाई आयो")}</button></div></div>`;
+   $("fa").onclick=()=>{srsMark(w,false);tries.set(w,(tries.get(w)||0)+1);if(tries.get(w)<3)words.push(w);k++;flipped=false;draw()};
+   $("fk").onclick=()=>{if(!tries.get(w))known++;srsMark(w,true);k++;flipped=false;draw()}}
+ };
+ draw();
+}
+
+/* ---------- dialogues ----------
+   Stitched together from attested example sentences (see SENTS). A native speaker should rework them into natural conversation. */
+const DIALOGS=[
+ {t:"Meeting someone",np:"चिनजान",lines:[["A","jhorle!","झोर्ले!","Hello!","नमस्ते!"],["B","jhorle! ngao myarmin ram ale.","झोर्ले! ङाओ म्यार्मिन् राम् आले।","Hello! My name is Ram.","नमस्ते! मेरो नाम राम हो।"],["A","nga magar.","ङा मगर।","I am Magar.","म मगर।"],["B","secha!","सेचा!","Good!","राम्रो!"]]},
+ {t:"Making plans",np:"भेटघाटको कुरा",lines:[["A","senis hai laphako!","सेनिस है लाफाको!","Listen, friends!","सुन्नुस् है साथीहरू!"],["B","nang sen rahale?","नाङ सेन राहाले?","When will you come?","तिमी कहिले आउँछौ?"],["A","sen tahake?","सेन टाहाके?","When will we arrive?","कहिले पुग्ने?"]]},
+ {t:"My family",np:"मेरो परिवार",lines:[["A","mahajaja ngao nani ale.","माहाजाजा ङाओ नानि आले।","The young girl is my little sister.","सानी केटी मेरी बहिनी हो।"],["B","mahajaja sehcha ale.","माहाजाजा सेह्च आले।","The young girl is beautiful.","सानी केटी राम्री छ।"],["A","hose sehchyo kanthmala le.","होसे सेह्च्यो कान्ठ्माला ले।","She has a beautiful necklace.","उसको राम्रो कण्ठमाला छ।"]]},
+ {t:"At home",np:"घरमा",lines:[["A","isai im minam ale.","इसै इम् मिनाम् आले।","This house is new.","यो घर नयाँ हो।"],["B","hosei mhan minam le.","होसेइ म्हान् मिनाम् ले।","That bag is new.","त्यो झोला नयाँ छ।"],["A","hosei dherai jyapchyo chho jyale.","होसेइ ढेरै ज्याप्च्यो चो ज्याले।","They eat very tasty rice.","उनीहरू धेरै मीठो भात खान्छन्।"]]},
+ {t:"Feeling sick",np:"बिरामी हुँदा",lines:[["A","bikolesa.","बीकोलेसा।","It hurts!","दुख्दो रहेछ।"],["B","chhachyokoke usha yaho!","चाच्योकोके उशा याहो!","Give the medicine to the sick ones!","बिरामीहरूलाई औषधि देऊ!"],["A","dunchyo di magapo!","डुन्च्यो डि मागापो!","Don't scoop muddy water!","धमिलो पानी नउधिन!"]]}
+];
+const WHO={A:["Sita","सीता"],B:["Ram","राम"]};
+function talks(){
+ top0();$("foot").innerHTML="";
+ $("app").innerHTML=`${subTop(T("Conversations","कुराकानी"))}
+ <div class="note"><b>${T("Draft.","मस्यौदा।")}</b><span>${T("Built from separate example sentences, Magar Dhut. A native speaker should make them sound natural.","छुट्टाछुट्टै उदाहरण वाक्यबाट बनाइएको, मगर ढुट। मातृभाषीले स्वाभाविक बनाउनुपर्छ।")}</span></div>
+ <div class="decks">${DIALOGS.map((d,i)=>`<button class="deck" data-talk="${i}"><b>${NUM(i+1)}. ${esc(T(d.t,d.np))}</b><span>${esc(d.lines[0][1])} …</span><i>${NUM(d.lines.length)} ${T("lines","वाक्य")}</i></button>`).join("")}</div><div style="height:30px"></div>`;
+ $("back").onclick=home;
+ document.querySelectorAll("[data-talk]").forEach(b=>b.onclick=()=>talk(+b.dataset.talk));
+}
+function talk(i){
+ top0();const d=DIALOGS[i];
+ const mn=l=>G()==="en"?esc(l[3]):G()==="np"?`<span lang="ne">${esc(l[4])}</span>`:`${esc(l[3])}<span class="np" lang="ne">${esc(l[4])}</span>`;
+ $("app").innerHTML=`${subTop(esc(T(d.t,d.np)))}
+ <div class="chat">${d.lines.map((l,j)=>`<div class="bub ${l[0]==="B"?"me":""}" id="bub${j}"><small>${esc(T(WHO[l[0]][0],WHO[l[0]][1]))}</small>
+  <div class="bl1"><b>${esc(l[1])}</b>${spk(l[2],"mg","sm")}</div><div class="wd" lang="ne">${esc(l[2])}</div><div class="bm">${mn(l)}</div></div>`).join("")}</div>
+ <div class="row-btns"><button class="btn ghost" id="play">${T("Play all","सबै सुन्नुहोस्")}</button><button class="btn ghost" id="hide">${T("Hide meanings","अर्थ लुकाउनुहोस्")}</button></div>
+ <p class="small">${T("Sound is a computer voice until native recordings are added.","मातृभाषीको रेकर्डिङ नआउन्जेल आवाज कम्प्युटरको हो।")}</p><div style="height:120px"></div>`;
+ $("foot").innerHTML=`<div class="foot"><div><div class="fb"></div><button class="btn" id="go">${T("Test me","मलाई जाँच्नुहोस्")}</button></div></div>`;
+ $("back").onclick=talks;
+ $("hide").onclick=e=>{const h=$("app").classList.toggle("nomean");e.currentTarget.textContent=h?T("Show meanings","अर्थ देखाउनुहोस्"):T("Hide meanings","अर्थ लुकाउनुहोस्")};
+ $("play").onclick=()=>playLines(d.lines.map((l,j)=>[l[2],"bub"+j]));
+ $("go").onclick=()=>{$("app").classList.remove("nomean");
+  const all=DIALOGS.flatMap(x=>x.lines),m=l=>G()==="np"?l[4]:l[3];
+  const steps=shuffle(d.lines).map(l=>{const opts=shuffle([m(l),...shuffle(all.filter(o=>m(o)!==m(l)).map(m)).filter((v,k,a)=>a.indexOf(v)===k).slice(0,2)]);
+   return{t:"gmc",q:T(`What does <span style="color:var(--green)">${esc(l[1])}</span>${spk(l[2],"mg","sm")} mean?`,`<span style="color:var(--green)">${esc(l[1])}</span>${spk(l[2],"mg","sm")} को अर्थ के हो?`),opts,ans:opts.indexOf(m(l)),fb:`${l[2]} = ${m(l)}`}});
+  L={i:-4,steps,k:0,right:0,wrong:0,ans:null,checked:false,title:T(d.t,d.np)};step()};
+}
+function playLines(list){
+ if(window.JhorleNative&&!list.some(([t])=>AUDIO[t])){try{JhorleNative.stop()}catch(e){}let at=0;
+  list.forEach(([t,id],k)=>{setTimeout(()=>{document.querySelectorAll(".bub.on").forEach(b=>b.classList.remove("on"));const b=$(id);if(b)b.classList.add("on")},at);try{JhorleNative.speakAdd(t,"ne")}catch(e){}at+=900+t.length*120});
+  setTimeout(()=>document.querySelectorAll(".bub.on").forEach(b=>b.classList.remove("on")),at);return}
+ try{speechSynthesis.cancel()}catch(e){}
+ let j=0;const nx=()=>{document.querySelectorAll(".bub.on").forEach(b=>b.classList.remove("on"));if(j>=list.length)return;const[t,id]=list[j++];const b=$(id);if(!b)return;b.classList.add("on");
+  if(AUDIO[t]){const a=new Audio(AUDIO[t]);a.onended=nx;a.onerror=nx;a.play().catch(nx);return}
+  if(!("speechSynthesis" in window)){toast(T("Sound isn't available in this browser.","यो ब्राउजरमा आवाज उपलब्ध छैन।"));return}
+  const u=new SpeechSynthesisUtterance(t),v=pickV("mg");u.lang=v?v.lang:"ne-NP";if(v)u.voice=v;u.rate=.8;u.onend=u.onerror=()=>setTimeout(nx,350);speechSynthesis.speak(u)};
+ nx();
+}
+
+/* ---------- culture notes ---------- */
+const CULTURE=[
+ {t:"Maghe Sankranti",np:"माघे सङ्क्रान्ति",en:"The biggest festival for Magars, on the first day of the month of Magh (mid-January). Many Magars celebrate it as their new year. Families gather and eat sweet potato, yam (tarul), ghee and chaku, and villages hold songs and dances.",ne:"मगरहरूको सबैभन्दा ठूलो चाड, माघ १ गते (जनवरीको बीचतिर) मनाइन्छ। धेरै मगरहरू यसलाई नयाँ वर्षका रूपमा मनाउँछन्। परिवार भेला भएर सखरखण्ड, तरुल, घ्यू र चाकु खान्छन्, गाउँमा गीत र नाच हुन्छ।",words:["jhorle","syah"]},
+ {t:"One language, three branches",np:"एउटै भाषा, तीन शाखा",en:"Magar Dhut is spoken mostly in the western and central hills (Palpa, Syangja, Tanahun, Nawalparasi and nearby). Magar Kham is spoken further west, around Rolpa and Rukum. Kaike is a small language of Dolpa. Dhut and Kham are different enough that speakers often can't understand each other.",ne:"मगर ढुट मुख्यतः पश्चिम र मध्य पहाड (पाल्पा, स्याङ्जा, तनहुँ, नवलपरासी र आसपास) मा बोलिन्छ। मगर खाम अझ पश्चिम, रोल्पा र रुकुमतिर बोलिन्छ। काइके डोल्पाको सानो भाषा हो। ढुट र खाम यति फरक छन् कि बोल्नेहरूले एकअर्कालाई प्रायः बुझ्दैनन्।",words:[]},
+ {t:"Bara and Athara Magarat",np:"बारह र अठार मगरात",en:"In history, the Magar homeland was described as two regions: the Bara (12) Magarat in the central hills and the Athara (18) Magarat in the west, home of the Kham Magars. A famous Magar patriot, Lakhan Thapa Magar, is honoured in Nepal as a national hero.",ne:"इतिहासमा मगर भूमिलाई दुई क्षेत्रमा बाँडिन्थ्यो: मध्य पहाडको बारह मगरात र पश्चिमको अठार मगरात, जहाँ खाम मगरहरू बस्छन्। मगर देशभक्त लखन थापा मगरलाई नेपालमा राष्ट्रिय विभूतिका रूपमा सम्मान गरिन्छ।",words:["lis"]},
+ {t:"Clans",np:"थर",en:"Magars are often grouped into seven main clans: Ale, Budha, Gharti, Pun, Rana, Roka and Thapa. Each has many sub-clans, and elders in each village know the local ones best.",ne:"मगरहरूलाई प्रायः सात मुख्य थरमा राखिन्छ: आले, बुढा, घर्ती, पुन, राना, रोका र थापा। हरेक थरका धेरै उपथर छन्, र गाउँका पाका मानिसलाई स्थानीय उपथर राम्रोसँग थाहा हुन्छ।",words:[]},
+ {t:"Songs and dances",np:"गीत र नाच",en:"Kaura (karuha) is a lively Magar dance with the madal drum. Sorathi is a dance-drama performed in Magar villages, and Salaijo is a call-and-answer folk song. Ask elders which ones your village knows: the words and tunes vary from place to place.",ne:"कौरा (कारुहा) मादलसँग नाचिने रमाइलो मगर नाच हो। सोरठी मगर गाउँमा देखाइने नाच-नाटक हो, र सलैजो दोहोरी शैलीको लोकगीत हो। तपाईंको गाउँमा कुन चल्छ, पाका मानिसलाई सोध्नुहोस्: शब्द र लय ठाउँअनुसार फरक हुन्छ।",words:["karuha","syah","bahat"]},
+ {t:"Family words",np:"नाताका शब्द",en:"Magar has its own words for family. Older and younger relatives often have different words, like in Nepali.",ne:"मगर भाषामा नाताका आफ्नै शब्द छन्। नेपालीमा जस्तै जेठा र कान्छा नातेदारका लागि बेग्लै शब्द हुन्छन्।",words:["mai","boi","dajeko","dai","bhaya","nani","nini","baje","mija"]},
+ {t:"Dress and jewellery",np:"पहिरन र गहना",en:"Traditional dress differs by area. Women's jewellery often includes gold or silver earrings, nose rings and coin or bead necklaces. Men may wear a wrap-around kachhad with a vest. Ask your family for the names they use.",ne:"परम्परागत पहिरन ठाउँअनुसार फरक हुन्छ। महिलाका गहनामा प्रायः सुन वा चाँदीका कानका गहना, नाकको गहना र असर्फी वा पोतेको माला हुन्छ। पुरुषले कछाड र भोटो लगाउन सक्छन्। तपाईंको परिवारले के भन्छ, सोध्नुहोस्।",words:["kanthmala"]}
+];
+function culture(){
+ top0();$("foot").innerHTML="";
+ $("app").innerHTML=`${subTop(T("Culture","संस्कृति"))}
+ <div class="note"><b>${T("General notes.","सामान्य जानकारी।")}</b><span>${T("Written as a starting point. Please check with elders before sharing.","सुरुवातका लागि लेखिएको। बाँड्नुअघि पाका मानिसलाई सोध्नुहोस्।")}</span></div>
+ <div class="cult">${CULTURE.map(c=>{const ws=c.words.map(findW).filter(Boolean);
+  return `<details class="cc"><summary><b>${esc(T(c.t,c.np))}</b><span>${esc(T(c.np,c.t))}</span></summary>
+   <p>${esc(T(c.en,c.ne))}</p>${S.ui==="np"?"":`<p class="np" lang="ne">${esc(c.ne)}</p>`}
+   ${ws.length?`<div class="cw">${ws.map(wordCard).join("")}</div>`:""}</details>`}).join("")}</div><div style="height:30px"></div>`;
+ $("back").onclick=home;
+}
+
+/* ---------- speaking practice ----------
+   Listen to the reference, record yourself, compare, rate. Recording needs microphone access,
+   which the installed app has; inside some embedded views it is blocked, so the page explains that. */
+let REC=null;
+function speakPrac(){
+ const pool=srsWords().map(x=>x[1]);const words=shuffle(pool.length>=4?pool:COURSE[0].words).slice(0,6);
+ let k=0,good=0,mine=null;
+ const draw=()=>{top0();
+  if(k>=words.length){$("foot").innerHTML="";S.xp+=good*2;rollDay();S.dayXp+=good*2;save();
+   $("app").innerHTML=`<div class="done pop"><h1 style="font-size:36px">${T("Speaking done!","बोल्ने अभ्यास सकियो!")}</h1><div class="stats"><div class="stat"><b>${NUM(good)}/${NUM(words.length)}</b>${T("sounded right","मिल्यो")}</div><div class="stat"><b>+${NUM(good*2)}</b>XP</div></div><button class="btn" id="bk">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;$("bk").onclick=home;return}
+  const w=words[k],nat=!!AUDIO[w[3]];
+  $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button>
+   <div class="bar"><i style="width:${k/words.length*100}%"></i></div></div><h2 class="q">${T("Say this word","यो शब्द भन्नुहोस्")}</h2>
+   <div class="newcard pop"><div class="bigrow"><div class="big">${esc(w[0])}</div></div><div class="devw" lang="ne">${esc(w[3])}</div><div class="en">${meanTxt(w)}</div>
+    <div class="sprow"><button class="btn ghost" id="ref">${I.spk.replace("<svg",'<svg width="22" height="22"')} ${nat?T("Native voice","मातृभाषीको आवाज"):T("Computer voice","कम्प्युटर आवाज")}</button>
+    <button class="btn" id="rec">${T("Record me","मेरो आवाज रेकर्ड")}</button></div>
+    <div id="mine"></div><p class="small" id="rmsg">${nat?"":T("No native recording yet, so the reference is a computer voice and may be off.","मातृभाषीको रेकर्डिङ अझै छैन, त्यसैले कम्प्युटर आवाज अलि फरक हुन सक्छ।")}</p></div></div>`;
+  $("back").onclick=()=>{stopRec();home()};
+  $("ref").onclick=e=>say(w[3],"mg",e.currentTarget);
+  $("rec").onclick=async e=>{const b=e.currentTarget;if(REC){stopRec();return}
+   try{await startRec(blob=>{if(mine)URL.revokeObjectURL(mine);mine=URL.createObjectURL(blob);$("mine").innerHTML=`<p class="small" style="margin:6px 0 2px">${T("Your voice","तपाईंको आवाज")}</p><audio controls src="${mine}"></audio>`;b.textContent=T("Record again","फेरि रेकर्ड");$("mine").querySelector("audio").play().catch(()=>{})});
+    b.textContent=T("Stop","रोक्नुहोस्");setTimeout(()=>{if(REC)stopRec()},5000)}
+   catch(err){$("rmsg").textContent=T("Recording isn't allowed here. It works in the installed app. You can still listen and say it out loud.","यहाँ रेकर्ड गर्न मिलेन। इन्स्टल गरिएको एपमा मिल्छ। सुनेर ठूलो स्वरमा भन्न भने सक्नुहुन्छ।");b.disabled=true}};
+  $("foot").innerHTML=`<div class="foot"><div class="two"><button class="btn ghost" id="fa">${T("Needs work","अझै अभ्यास")}</button><button class="btn" id="fk">${T("Sounded right","मिल्यो")}</button></div></div>`;
+  $("fa").onclick=()=>{stopRec();srsMark(w,false);k++;draw()};$("fk").onclick=()=>{stopRec();srsMark(w,true);good++;k++;draw()};
+ };
+ draw();
+}
+async function startRec(done){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)throw new Error("no recorder");
+ const st=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(st),ch=[];
+ r.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};r.onstop=()=>{st.getTracks().forEach(t=>t.stop());done(new Blob(ch,{type:r.mimeType||"audio/webm"}))};r.start();REC=r;
+}
+function stopRec(){if(REC){try{REC.stop()}catch(e){}REC=null}}
+
+/* ---------- daily reminder ---------- */
+const inClaude=()=>!!(window.claude&&window.claude.use)||/claude/.test(location.host);
+function reminder(){
+ top0();$("foot").innerHTML="";
+ const tm=S.remind||"19:00";
+ $("app").innerHTML=`${subTop(T("Daily reminder","दैनिक सम्झना"))}
+ <p style="margin-top:14px">${T("Pick a time and add a repeating reminder to your phone's calendar. A few minutes a day keeps your streak going.","समय छान्नुहोस् र फोनको क्यालेन्डरमा दोहोरिने सम्झना थप्नुहोस्। दिनको केही मिनेटले लय कायम राख्छ।")}</p>
+ <label class="fl"><span>${T("Reminder time","सम्झनाको समय")}</span><input type="time" id="rt" class="inp" value="${esc(tm)}"></label>
+ <div class="row-btns"><a class="btn" id="gcal" target="_blank" rel="noopener">${T("Add to Google Calendar","Google Calendar मा थप्नुहोस्")}</a>${inClaude()?"":`<a class="btn ghost" id="ics" download="jhorle-reminder.ics">${T("Calendar file (iPhone, Outlook)","क्यालेन्डर फाइल (iPhone, Outlook)")}</a>`}</div>
+ <h2 class="ah">${T("Install the app","एप इन्स्टल गर्नुहोस्")}</h2>
+ ${INSTALL?`<div class="row-btns"><button class="btn" id="inst2">${T("Install Jhorle","Jhorle इन्स्टल गर्नुहोस्")}</button></div>`:""}
+ <ol class="steps"><li><b>Android:</b> ${T("open the link in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.","लिङ्क Chrome मा खोल्नुहोस्, ⋮ मेनु थिच्नुहोस्, अनि “Install app” वा “Add to Home screen” छान्नुहोस्।")}</li>
+ <li><b>iPhone:</b> ${T("open the link in Safari, tap Share (the square with an arrow), then “Add to Home Screen”.","लिङ्क Safari मा खोल्नुहोस्, Share (तीर भएको बाकस) थिच्नुहोस्, अनि “Add to Home Screen” छान्नुहोस्।")}</li></ol>
+ <p>${T("After that Jhorle opens from its own icon, works without internet and can record your voice.","त्यसपछि Jhorle आफ्नै आइकनबाट खुल्छ, इन्टरनेटबिना चल्छ र तपाईंको आवाज रेकर्ड गर्न सक्छ।")}</p><div style="height:30px"></div>`;
+ $("back").onclick=home;
+ const upd=()=>{const v=$("rt").value||"19:00";S.remind=v;save();const[h,m]=v.split(":");const d=new Date();d.setHours(+h,+m,0,0);if(d<new Date())d.setDate(d.getDate()+1);
+  const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0")+"T"+String(x.getHours()).padStart(2,"0")+String(x.getMinutes()).padStart(2,"0")+"00",e=new Date(d.getTime()+10*6e4);
+  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_){}
+  const title="Jhorle: practise Magar",det="Open Jhorle and do today's practice. / आजको मगर भाषा अभ्यास गर्नुहोस्।";
+  $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&details="+encodeURIComponent(det)+"&dates="+f(d)+"/"+f(e)+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+(tz?"&ctz="+encodeURIComponent(tz):"");
+  if($("ics")){const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jhorle//EN","BEGIN:VEVENT","UID:jhorle-daily@jhorle","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"RRULE:FREQ=DAILY","SUMMARY:"+title,"DESCRIPTION:Open Jhorle and do today's practice.","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+title,"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+   $("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics)}};
+ $("rt").oninput=upd;upd();
+ if($("inst2"))$("inst2").onclick=()=>{INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;reminder()})};
+}
+
+/* ---------- native recordings from contributors ----------
+   A contributor records or picks a file; it is re-encoded to WebM in the browser (the asset store takes video types, and a
+   WebM with only sound is one), uploaded, and sent to the review queue. Approval maps the word to the recording for everyone. */
+const safeUrl=u=>typeof u==="string"&&(u.startsWith("/_blob/")||u.startsWith("https://"))?u:"";
+const audBtn=w=>w&&w[3]?`<button class="fixb" data-aud="${esc(wkey(w))}">${T("Add your voice","आफ्नो आवाज थप्नुहोस्")}</button>`:"";
+async function toWebm(blob){
+ if(/webm/.test(blob.type))return new Blob([blob],{type:"video/webm"});
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!window.MediaRecorder)throw new Error("convert");
+ const ac=new AC(),buf=await ac.decodeAudioData(await blob.arrayBuffer());
+ if(buf.duration>30)throw new Error("long");
+ const dst=ac.createMediaStreamDestination(),src=ac.createBufferSource();src.buffer=buf;src.connect(dst);
+ const r=new MediaRecorder(dst.stream,MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?{mimeType:"audio/webm;codecs=opus"}:undefined),ch=[];
+ return await new Promise((ok,no)=>{r.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};r.onstop=()=>{ac.close();ok(new Blob(ch,{type:"video/webm"}))};r.onerror=no;
+  r.start();src.onended=()=>setTimeout(()=>r.stop(),150);src.start()});
+}
+function openAudio(w){
+ if(!w)return;let blob=null,url=null;
+ const box=document.createElement("div");box.className="sheet";box.id="sheet";
+ box.innerHTML=`<div class="sheetp pop" role="dialog" aria-modal="true" aria-labelledby="sht">
+  <h2 id="sht" style="font-size:24px">${T("Add your voice","आफ्नो आवाज थप्नुहोस्")}</h2>
+  <p>${T("Say this word the way your family says it","यो शब्द तपाईंको परिवारले भन्ने जसरी भन्नुहोस्")}: <b>${esc(w[0])}</b> <b lang="ne">${esc(w[3])}</b> = ${meanTxt(w)}</p>
+  <div class="row-btns" style="margin:4px 0"><button class="btn" id="arec">${T("Record","रेकर्ड")}</button>
+   <label class="btn ghost" style="display:inline-flex;align-items:center">${T("Choose a file","फाइल छान्नुहोस्")}<input type="file" id="afile" accept="audio/*,video/webm" hidden></label></div>
+  <p class="small">${T("Tip: you can record with your phone's voice recorder and choose the file here. Keep it short: just the word.","सुझाव: फोनको भ्वाइस रेकर्डरले रेकर्ड गरेर यहाँ फाइल छान्न सकिन्छ। छोटो राख्नुहोस्: शब्द मात्र।")}</p>
+  <div id="aprev"></div>
+  <label class="fl"><span>${T("Note (optional): your village or area","टिप्पणी (ऐच्छिक): तपाईंको गाउँ वा क्षेत्र")}</span><input id="anote" class="inp" autocomplete="off"></label>
+  <p class="ferr" id="ferr" role="alert"></p>
+  <div class="row-btns" style="margin:8px 0 0"><button class="btn" id="asend" disabled>${T("Send for review","जाँचका लागि पठाउनुहोस्")}</button><button class="btn ghost" id="fcancel">${T("Cancel","रद्द")}</button></div></div>`;
+ ($("phone")&&getComputedStyle($("phone")).display!=="contents"?$("phone"):document.body).appendChild(box);
+ const close=()=>{stopRec();if(url)URL.revokeObjectURL(url);box.remove()};
+ box.onclick=e=>{if(e.target===box)close()};$("fcancel").onclick=close;
+ const got=async b=>{const err=$("ferr");err.textContent=T("Preparing…","तयार गर्दै…");
+  try{blob=await toWebm(b);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("aprev").innerHTML=`<audio controls src="${url}"></audio>`;err.textContent="";$("asend").disabled=false}
+  catch(e){err.textContent=e&&e.message==="long"?T("Please keep it under 30 seconds.","३० सेकेन्डभन्दा छोटो राख्नुहोस्।"):T("This file couldn't be read. Try another recording.","यो फाइल पढ्न सकिएन। अर्को रेकर्डिङ प्रयास गर्नुहोस्।")}};
+ $("afile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)got(f)};
+ $("arec").onclick=async e=>{const b=e.currentTarget;if(REC){stopRec();b.textContent=T("Record","रेकर्ड");return}
+  try{await startRec(got);b.textContent=T("Stop","रोक्नुहोस्");setTimeout(()=>{if(REC){stopRec();b.textContent=T("Record","रेकर्ड")}},6000)}
+  catch(_){$("ferr").textContent=T("Recording isn't allowed here. Record with your phone's voice recorder and choose the file instead.","यहाँ रेकर्ड गर्न मिलेन। फोनको भ्वाइस रेकर्डरले रेकर्ड गरेर फाइल छान्नुहोस्।");b.disabled=true}};
+ $("asend").onclick=async()=>{const err=$("ferr");
+  if(!DB||!UID){err.textContent=T("Recordings can be sent only from the shared app while signed in.","रेकर्डिङ साझा एपबाट साइन इन गरेर मात्र पठाउन सकिन्छ।");return}
+  const assets=await window.claude.use("assets").catch(()=>null);
+  if(!assets){err.textContent=T("Your access to this app doesn't allow uploads. Ask the owner for Contributor access.","यो एपमा अपलोड गर्ने अनुमति छैन। मालिकसँग Contributor पहुँच माग्नुहोस्।");return}
+  $("asend").disabled=true;err.textContent=T("Sending…","पठाउँदै…");
+  try{const up=await assets.upload(blob);
+   const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind:"audio",target:wkey(w),roman:w[0],dev:w[3],en:w[1],ne:w[2],variety:KHAMW.has(w)?"kham":"dhut",asset:up.id,url:up.url,note:$("anote").value.trim(),at:new Date().toISOString(),status:"pending"};
+   const ref=DB.doc("suggestions/"+UID),cur=await ref.get(),items=(cur.exists&&Array.isArray((cur.data()||{}).items))?cur.data().items.slice():[];items.push(item);await ref.set({items});
+   box.querySelector(".sheetp").innerHTML=`<h2 style="font-size:26px">${T("Thank you!","धन्यवाद!")}</h2><p>${T("Your recording was sent for review. Once it is approved, everyone will hear your voice for this word.","तपाईंको रेकर्डिङ जाँचका लागि पठाइयो। स्वीकृत भएपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।")}</p><button class="btn" id="fok">${T("Done","ठीक छ")}</button>`;$("fok").onclick=close;
+  }catch(e){$("asend").disabled=false;err.textContent=e&&e.code==="invalid_argument"?T("This recording type isn't accepted. Try recording again here.","यो रेकर्डिङ प्रकार स्वीकार भएन। यहीँ फेरि रेकर्ड गर्नुहोस्।"):T("Couldn't send. Check your connection and try again.","पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।")}};
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-aud]");if(!b)return;e.stopPropagation();e.preventDefault();openAudio(findW(b.dataset.aud))},true);
+
+load();if(!["dhut","kham"].includes(S.dialect))S.dialect="dhut";setCourse();seedSrs();fit();home();initShared();
+window.claude?.hot?.snapshot?.(()=>S);
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>

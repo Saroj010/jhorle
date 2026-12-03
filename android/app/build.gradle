@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+def ks = new Properties()
+def ksFile = rootProject.file("keystore.properties")
+if (ksFile.exists()) ks.load(new FileInputStream(ksFile))
+android {
+    namespace "app.jhorle.magar"
+    compileSdk 35
+    defaultConfig {
+        applicationId "app.jhorle.magar"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "0.1"
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks["storeFile"])
+                storePassword ks["storePassword"]
+                keyAlias ks["keyAlias"]
+                keyPassword ks["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

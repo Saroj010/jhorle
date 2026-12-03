@@ -1,0 +1,131 @@
+package app.jhorle.magar;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.util.Locale;
+
+/** Jhorle: the Magar course from assets/index.html in a full-screen WebView.
+ *  Adds what a plain WebView lacks: text-to-speech (Nepali voice, else Hindi), microphone access
+ *  for speaking practice, external links in the browser, and the back button. */
+public class MainActivity extends Activity {
+    private WebView web;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+    private Locale magarLocale = null;
+    private boolean warned = false;
+    private PermissionRequest pendingMic = null;
+    private static final int MIC = 7;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().setStatusBarColor(Color.parseColor("#1f5c3a"));
+        web = new WebView(this);
+        setContentView(web);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        web.addJavascriptInterface(new Bridge(), "JhorleNative");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if ("appassets".equals(u.getHost()) || "file".equals(u.getScheme())) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
+                return true;
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest req) {
+                runOnUiThread(() -> {
+                    boolean audio = false;
+                    for (String r : req.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audio = true;
+                    if (!audio) { req.deny(); return; }
+                    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    } else {
+                        pendingMic = req;
+                        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
+                    }
+                });
+            }
+        });
+        tts = new TextToSpeech(this, status -> {
+            if (status != TextToSpeech.SUCCESS) return;
+            for (Locale l : new Locale[]{new Locale("ne", "NP"), new Locale("ne"), new Locale("hi", "IN")}) {
+                int a = tts.isLanguageAvailable(l);
+                if (a >= TextToSpeech.LANG_AVAILABLE) { magarLocale = l; break; }
+            }
+            ttsReady = true;
+        });
+        if (state != null) web.restoreState(state);
+        else web.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        if (code == MIC && pendingMic != null) {
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED)
+                pendingMic.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+            else pendingMic.deny();
+            pendingMic = null;
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("(function(){var s=document.getElementById('sheet');if(s){s.remove();return 1}var b=document.getElementById('back')||document.getElementById('quit');if(b){b.click();return 1}return 0})()",
+            v -> { if (!"1".equals(v)) finish(); });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        web.destroy();
+        super.onDestroy();
+    }
+
+    private class Bridge {
+        private void say(String text, String lang, int mode) {
+            if (!ttsReady || text == null) return;
+            Locale want = "en".equals(lang) ? Locale.US : magarLocale;
+            if (want == null) {
+                want = Locale.getDefault();
+                if (!warned) {
+                    warned = true;
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                        "No Nepali voice on this phone. Add one in Settings > Text-to-speech for better sound.", Toast.LENGTH_LONG).show());
+                }
+            }
+            tts.setLanguage(want);
+            tts.setSpeechRate("en".equals(lang) ? 0.95f : 0.8f);
+            tts.speak(text, mode, null, "j" + System.nanoTime());
+        }
+        @JavascriptInterface public void speak(String text, String lang) { say(text, lang, TextToSpeech.QUEUE_FLUSH); }
+        @JavascriptInterface public void speakAdd(String text, String lang) { say(text, lang, TextToSpeech.QUEUE_ADD); }
+        @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }
+        @JavascriptInterface public String version() { return Build.VERSION.RELEASE; }
+    }
+}
