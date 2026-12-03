@@ -341,8 +341,12 @@ const magarFor=l=>allWords().find(w=>w[3]&&w[3].startsWith(l)&&!(l.length===1&&w
 const today=()=>new Date().toISOString().slice(0,10);
 const blank={xp:0,done:{},streak:0,last:null,dayXp:0,day:null,dialect:"dhut",gloss:"both",ui:null};
 let S=Object.assign({},blank);
-const load=()=>{try{const v=JSON.parse(localStorage.getItem("jhorle")||"null");if(v)Object.assign(S,v)}catch(e){}};
-const save=()=>{try{localStorage.setItem("jhorle",JSON.stringify(S))}catch(e){}};
+/* In the Android app, progress is also kept by the app itself (JhorleNative), so it survives switching
+   between the live site and the offline copy built into the app. The newer copy (by S.t) wins. */
+const load=()=>{let v=null,n=null;try{v=JSON.parse(localStorage.getItem("jhorle")||"null")}catch(e){}
+ try{if(window.JhorleNative&&JhorleNative.load)n=JSON.parse(JhorleNative.load()||"null")}catch(e){}
+ const best=v&&n?((n.t||0)>(v.t||0)?n:v):(v||n);if(best)Object.assign(S,best)};
+const save=()=>{S.t=Date.now();const j=JSON.stringify(S);try{localStorage.setItem("jhorle",j)}catch(e){}try{if(window.JhorleNative&&JhorleNative.save)JhorleNative.save(j)}catch(e){}};
 let L=null; // lesson in progress
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

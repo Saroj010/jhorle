@@ -1,5 +1,5 @@
 // Offline cache for the Jhorle website. The version changes on every build.
-const CACHE = "jhorle-site-202612031034";
+const CACHE = "jhorle-site-202612031040";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(
@@ -9,7 +9,10 @@ self.addEventListener("activate", e => e.waitUntil(
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put("./", c)); return r; }).catch(() => caches.match("./")));
+    // Wait up to 4 seconds for the network (slow mobile data), then fall back to the saved copy.
+    const net = fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put("./", c)); } return r; });
+    const slow = new Promise(res => setTimeout(res, 4000)).then(() => caches.match("./")).then(r => r || net);
+    e.respondWith(Promise.race([net.catch(() => caches.match("./")), slow]));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {

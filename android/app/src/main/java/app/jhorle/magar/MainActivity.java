@@ -12,15 +12,19 @@ import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.content.SharedPreferences;
 
 import java.util.Locale;
 
-/** Jhorle: the Magar course from assets/index.html in a full-screen WebView.
+/** Jhorle: the Magar course in a full-screen WebView. It opens the live site (so the app updates itself
+ *  whenever the website is updated); the site's service worker keeps an offline copy, and if the site can't
+ *  be reached on a first launch without internet, the copy built into the app (assets/index.html) is used.
  *  Adds what a plain WebView lacks: text-to-speech (Nepali voice, else Hindi), microphone access
  *  for speaking practice, external links in the browser, and the back button. */
 public class MainActivity extends Activity {
@@ -31,6 +35,9 @@ public class MainActivity extends Activity {
     private boolean warned = false;
     private PermissionRequest pendingMic = null;
     private static final int MIC = 7;
+    static final String LIVE = "https://saroj010.github.io/jhorle/";
+    static final String LOCAL = "file:///android_asset/index.html";
+    private boolean fellBack = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -48,9 +55,17 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if ("appassets".equals(u.getHost()) || "file".equals(u.getScheme())) return false;
+                if ("file".equals(u.getScheme()) || u.toString().startsWith(LIVE)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
                 return true;
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError err) {
+                if (r.isForMainFrame() && !fellBack) { fellBack = true; v.loadUrl(LOCAL); }
+            }
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest r, android.webkit.WebResourceResponse res) {
+                if (r.isForMainFrame() && res.getStatusCode() >= 400 && !fellBack) { fellBack = true; v.loadUrl(LOCAL); }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -78,7 +93,7 @@ public class MainActivity extends Activity {
             ttsReady = true;
         });
         if (state != null) web.restoreState(state);
-        else web.loadUrl("file:///android_asset/index.html");
+        else web.loadUrl(LIVE);
     }
 
     @Override
@@ -126,6 +141,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void speak(String text, String lang) { say(text, lang, TextToSpeech.QUEUE_FLUSH); }
         @JavascriptInterface public void speakAdd(String text, String lang) { say(text, lang, TextToSpeech.QUEUE_ADD); }
         @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }
+        @JavascriptInterface public void save(String json) {
+            getSharedPreferences("jhorle", MODE_PRIVATE).edit().putString("state", json).apply();
+        }
+        @JavascriptInterface public String load() {
+            return getSharedPreferences("jhorle", MODE_PRIVATE).getString("state", "");
+        }
         @JavascriptInterface public String version() { return Build.VERSION.RELEASE; }
     }
 }
