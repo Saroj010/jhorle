@@ -558,36 +558,62 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .stop{padding-left:calc((var(--o) + 1.6) * 7%)}
 
 /* ================= motion: mascots, reactions, celebration, reveals ================= */
-.mascot{width:220px;max-width:100%;margin:0 auto}.mascot svg{width:100%;height:auto;display:block;overflow:visible}
-.mascot.sm{width:96px;margin:0}.mascot.xs{width:64px;margin:0;flex:none}@media (max-width:480px){.mascot.xs{width:48px}.fb.hasm{flex-basis:100%}}.mascot.band{width:190px;margin-bottom:6px}
-.m-man,.m-wom,.m-head,.m-eyes,.m-mouth,.m-drl,.m-drr,.m-arml,.m-armr,.m-madal,.m-notes{transform-box:fill-box}
-.m-man{transform-origin:50% 100%;animation:mBob 2.6s ease-in-out infinite}
-.m-wom{transform-origin:50% 100%;animation:mBob 2.6s ease-in-out -1.3s infinite}
-.m-eyes{transform-origin:50% 50%;animation:mBlink 4.2s infinite}
-.m-wom .m-eyes{animation-delay:-1.7s}
-.m-drl{transform-origin:80% 10%;animation:mDrum 1.2s ease-in-out infinite}
-.m-drr{transform-origin:20% 10%;animation:mDrum 1.2s ease-in-out -.6s infinite}
+.mascot{width:230px;max-width:100%;margin:0 auto}.mascot svg{width:100%;height:auto;display:block;overflow:visible}
+.mascot.sm{width:104px;margin:0}.mascot.xs{width:64px;margin:0;flex:none}.mascot.band{width:200px;margin-bottom:6px}.mascot.big{width:260px;position:relative;z-index:1;margin-top:44px}
+.mascot.q{width:84px;margin:0;flex:none}.mascot.q.w-both{width:150px}
+@media (max-width:480px){.mascot.xs{width:48px}.fb.hasm{flex-basis:100%}.mascot.q{width:68px}}
+.mascot g{transform-box:fill-box}
+.m-man,.m-wom{transform-origin:50% 100%;animation:mIdle 2.4s ease-in-out infinite}.m-wom{animation-delay:-1.2s}
+.m-head{transform-origin:50% 90%;animation:mNod 2.4s ease-in-out infinite}.m-wom .m-head{animation-delay:-1.2s}
+.m-eyes{transform-origin:50% 50%;animation:mBlink 3.8s infinite}.m-wom .m-eyes{animation-delay:-1.6s}
+.m-frown,.m-open{display:none}
+.m-drl,.m-drr,.m-arml,.m-armr{transform-box:fill-box;transform-origin:50% 50%}.m-drl{animation:mDrum 1.1s ease-in-out infinite}.m-drr{animation:mDrum 1.1s ease-in-out -.55s infinite}
+
 .m-notes{opacity:0}
-.mascot.happy .m-man,.mascot.happy .m-wom{animation:mJump .55s ease-out 2}
-.mascot.happy .m-wom{animation-delay:.12s}
-.mascot.happy .m-drl,.mascot.happy .m-drr{animation-duration:.3s}
-.mascot.happy .m-notes,.mascot.dance .m-notes{animation:mNotes 1.6s ease-out infinite}
-.mascot.sad .m-head{transform-origin:50% 90%;animation:mShake .5s ease-in-out 2}
-.mascot.sad .m-mouth{transform:scaleY(-1);transform-origin:50% 50%}
+.mascot.talk .m-smile{display:none}.mascot.talk .m-open{display:block;transform-origin:50% 0;animation:mTalk .32s ease-in-out 6 alternate}
+.mascot.talk .m-man,.mascot.talk .m-wom{animation:mPopIn .5s cubic-bezier(.3,1.6,.5,1) both,mIdle 2.4s ease-in-out .5s infinite}
+.mascot.happy .m-smile{display:none}.mascot.happy .m-open{display:block}
+.mascot.happy .m-man,.mascot.happy .m-wom{animation:mJump .6s cubic-bezier(.3,1.4,.6,1) 2}
+.mascot.happy .m-wom{animation-delay:.1s}
+.mascot.happy .m-arml{animation:mWaveL .3s ease-in-out 4 alternate}.mascot.happy .m-armr{animation:mWaveR .3s ease-in-out 4 alternate}
+.mascot.happy .m-drl,.mascot.happy .m-drr{animation-duration:.28s}
+.mascot.happy .m-notes,.mascot.dance .m-notes{animation:mNotes 1.4s ease-out infinite}
+.mascot.sad .m-smile{display:none}.mascot.sad .m-frown{display:block}
+.mascot.sad .m-man,.mascot.sad .m-wom{animation:mDroop .7s ease-out forwards}
+.mascot.sad .m-head{animation:mShake .45s ease-in-out 2}
 .mascot.sad .m-drl,.mascot.sad .m-drr{animation:none}
-.mascot.dance .m-man{animation:mSway 1s ease-in-out infinite;transform-origin:50% 100%}
-.mascot.dance .m-wom{animation:mSway 1s ease-in-out -.5s infinite;transform-origin:50% 100%}
-.mascot.dance .m-arml{transform-origin:90% 5%;animation:mWave .5s ease-in-out infinite alternate}
-.mascot.dance .m-armr{transform-origin:10% 5%;animation:mWave .5s ease-in-out -.25s infinite alternate}
-.mascot.dance .m-drl,.mascot.dance .m-drr{animation-duration:.5s}
-@keyframes mBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes mBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes mDrum{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
-@keyframes mJump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.03,.97)}70%{transform:translateY(0) scale(1.04,.94)}}
-@keyframes mShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-@keyframes mSway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
-@keyframes mWave{to{transform:rotate(-40deg)}}
-@keyframes mNotes{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.mascot.dance .m-smile{display:none}.mascot.dance .m-open{display:block}
+.mascot.dance .m-man{animation:mDance .9s ease-in-out infinite}.mascot.dance .m-wom{animation:mDance .9s ease-in-out -.45s infinite}
+.mascot.dance .m-arml{animation:mWaveL .45s ease-in-out infinite alternate}.mascot.dance .m-armr{animation:mWaveR .45s ease-in-out -.22s infinite alternate}
+.mascot.dance .m-drl,.mascot.dance .m-drr{animation-duration:.45s}
+@keyframes mIdle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.975)}}
+@keyframes mNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(1px)}}
+@keyframes mBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes mDrum{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes mTalk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes mPopIn{0%{transform:scale(.4,.4) translateY(30px);opacity:0}60%{transform:scale(1.08,.92)}100%{transform:none;opacity:1}}
+@keyframes mJump{0%{transform:scale(1,1)}15%{transform:scale(1.12,.86)}45%{transform:translateY(-26px) scale(.92,1.1)}75%{transform:translateY(0) scale(1.1,.9)}100%{transform:scale(1,1)}}
+@keyframes mDroop{to{transform:scale(1.04,.94)}}
+@keyframes mShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes mDance{0%,100%{transform:rotate(-6deg) translateY(0) scale(1.04,.96)}50%{transform:rotate(6deg) translateY(-12px) scale(.97,1.04)}}
+@keyframes mWaveL{to{transform:rotate(70deg)}}@keyframes mWaveR{to{transform:rotate(-70deg)}}
+@keyframes mNotes{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+/* lesson: character asks the question */
+.qrow{display:flex;align-items:flex-end;gap:10px;margin:8px 0 14px}
+.qbub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:12px 16px;margin-bottom:28px;animation:popIn .4s .15s both}
+.qbub:before{content:"";position:absolute;left:-10px;bottom:16px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.qbub .q{margin:0}
+.combo{display:inline-block;margin:0 8px 4px 0;padding:2px 10px;border-radius:99px;background:var(--gold);color:#3a2600;font:900 13px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;animation:comboPop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes comboPop{from{transform:scale(.3) rotate(-10deg)}}
+/* streak flame and XP */
+.pill svg{transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}.pill+.pill svg{animation:shine 3s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.94,1.08) rotate(-4deg)}60%{transform:scale(1.05,.95) rotate(3deg)}}
+@keyframes shine{0%,80%,100%{transform:none}88%{transform:scale(1.25) rotate(12deg)}}
+/* lesson-complete burst */
+.done{position:relative}
+.burst{position:absolute;left:50%;top:0;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--gold) 35%,transparent) 0 12deg,transparent 12deg 30deg);animation:spin 14s linear infinite,popIn .6s ease-out;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done .stat{animation:popIn .5s cubic-bezier(.3,1.6,.5,1) both}.done .stat+.stat{animation-delay:.15s}
 /* greeting on home */
 .greet{display:flex;align-items:flex-end;gap:10px;margin:6px 0 0}
 .bubble{position:relative;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:10px 14px;display:grid;margin-bottom:22px;animation:popIn .5s .2s both}
@@ -754,50 +780,59 @@ const NI={home:'<svg viewBox="0 0 24 24"><path fill="#0e8f5d" d="M3 11 12 3l9 8v
 /* ---------- Jhorle mascots: an original Magar couple, drawn by Claude (inspired by traditional dress:
    he wears a topi, white daura and black vest with a crossed patuki; she wears a red cholo, gold sirbandi,
    tilhari necklace and a dark lungi and plays the madal). mood: idle | happy | sad | dance */
-const MASCOT=(mood="idle",size="")=>`<div class="mascot ${mood} ${size}" aria-hidden="true"><svg viewBox="0 0 220 210">
- <ellipse cx="110" cy="203" rx="92" ry="6" fill="rgba(0,0,0,.08)"/>
- <g class="m-man">
-  <path d="M40 198h14v-14H40zM66 198h14v-14H66z" fill="#2b2b2b"/>
-  <path d="M34 112q26-12 52 0l6 76H28z" fill="#fbfbf8" stroke="#d9d9d3" stroke-width="2"/>
-  <path d="M38 112q22-9 44 0l-4 44H42z" fill="#2f3436"/>
-  <path d="M42 114 78 148" stroke="#fbfbf8" stroke-width="7" stroke-linecap="round"/><path d="M36 150h48" stroke="#e8c46a" stroke-width="7"/>
-  <path class="m-arml" d="M36 116q-14 22-6 46" stroke="#fbfbf8" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <path class="m-armr" d="M84 116q14 22 6 46" stroke="#fbfbf8" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <circle cx="30" cy="164" r="6" fill="#f0c39f"/><circle cx="90" cy="164" r="6" fill="#f0c39f"/>
-  <g class="m-head"><rect x="53" y="92" width="14" height="14" fill="#f0c39f"/>
-   <circle cx="60" cy="72" r="25" fill="#f3cba8"/>
-   <path d="M35 70q2-20 25-22 23 2 25 22-4-12-25-12t-25 12z" fill="#1e1e1e"/>
-   <path d="M35 57 40 30Q60 22 82 34L86 57Q60 50 35 57z" fill="#c0392b"/><path d="M42 50l6-6 6 6 6-6 6 6 6-6 6 6M43 40l6-5 6 5 6-5 6 5 6-5 6 5" stroke="#1e1e1e" stroke-width="1.6" fill="none"/><path d="M41 44h40" stroke="#f2b632" stroke-width="1.4"/>
-   <g class="m-eyes"><ellipse cx="51" cy="74" rx="3" ry="4" fill="#1e1e1e"/><ellipse cx="69" cy="74" rx="3" ry="4" fill="#1e1e1e"/></g>
-   <circle cx="45" cy="83" r="4" fill="#f4a39a" opacity=".7"/><circle cx="75" cy="83" r="4" fill="#f4a39a" opacity=".7"/>
-   <path class="m-mouth" d="M52 85q8 7 16 0" stroke="#8a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
- </g>
- <g class="m-wom">
-  <path d="M128 112q24-8 48 0l12 82h-72z" fill="#25304a"/>
-  <path d="M122 160h76M120 176h80M140 112l-6 84M160 112v84M180 112l6 84" stroke="#3b4a6e" stroke-width="2.5"/>
-  <path d="M130 106q22-10 44 0l4 34h-52z" fill="#d42b2b"/>
-  <path d="M136 108q16 22 32 0" stroke="#f2b632" stroke-width="3.5" fill="none"/><circle cx="152" cy="122" r="5" fill="#f2b632"/>
-  <path d="M140 108q12 10 24 0" stroke="#2f8a4a" stroke-width="2.5" fill="none"/>
-  <g class="m-madal"><rect x="122" y="140" width="62" height="24" rx="11" fill="#8a4b22"/><ellipse cx="124" cy="152" rx="6" ry="12" fill="#e9d6b5" stroke="#5a2f14" stroke-width="2"/><ellipse cx="182" cy="152" rx="6" ry="12" fill="#e9d6b5" stroke="#5a2f14" stroke-width="2"/>
-   <path d="M132 142v20M142 141v22M152 141v22M162 141v22M172 142v20" stroke="#5a2f14" stroke-width="1.6"/></g>
-  <path class="m-drl" d="M132 114q-14 16-6 34" stroke="#d42b2b" stroke-width="11" stroke-linecap="round" fill="none"/><circle class="m-drl" cx="126" cy="150" r="6" fill="#f3cba8"/>
-  <path class="m-drr" d="M172 114q14 16 6 34" stroke="#d42b2b" stroke-width="11" stroke-linecap="round" fill="none"/><circle class="m-drr" cx="180" cy="150" r="6" fill="#f3cba8"/>
-  <g class="m-head"><rect x="146" y="90" width="12" height="14" fill="#f3cba8"/>
-   <circle cx="176" cy="66" r="11" fill="#1e1e1e"/><path d="M180 74q8 24 2 44" stroke="#1e1e1e" stroke-width="7" stroke-linecap="round" fill="none"/>
-   <circle cx="152" cy="72" r="24" fill="#f6d2b3"/>
-   <path d="M128 70q2-24 24-24t24 24q-6-14-24-14t-24 14z" fill="#1e1e1e"/>
-   <path d="M130 62q22-12 44 0" stroke="#f2b632" stroke-width="4" fill="none"/><circle cx="152" cy="46" r="8" fill="#f2b632" stroke="#c98a12" stroke-width="2"/><circle cx="152" cy="46" r="3" fill="#d42b2b"/>
-   <path d="M170 52q8-4 10 4-6 4-10-4z" fill="#e0457b"/>
-   <circle cx="128" cy="82" r="4" fill="#f2b632"/><circle cx="176" cy="82" r="4" fill="#f2b632"/><circle cx="152" cy="68" r="1.8" fill="#d42b2b"/>
-   <g class="m-eyes"><ellipse cx="144" cy="75" rx="3" ry="4" fill="#1e1e1e"/><ellipse cx="160" cy="75" rx="3" ry="4" fill="#1e1e1e"/></g>
-   <circle cx="138" cy="84" r="4" fill="#f4a39a" opacity=".7"/><circle cx="166" cy="84" r="4" fill="#f4a39a" opacity=".7"/>
-   <path class="m-mouth" d="M145 86q7 6 14 0" stroke="#8a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
- </g>
- <g class="m-notes" fill="var(--green)"><text x="196" y="40" font-size="22">♪</text><text x="10" y="44" font-size="18">♫</text></g>
+const MASCOT=(mood="idle",size="",who="both")=>`<div class="mascot ${mood} ${size} w-${who}" aria-hidden="true"><svg viewBox="${who==="man"?"0 0 112 220":who==="wom"?"108 0 112 220":"0 0 220 220"}">
+ <ellipse cx="${who==="wom"?164:who==="man"?56:110}" cy="214" rx="${who==="both"?96:46}" ry="5" fill="rgba(0,0,0,.08)"/>
+ ${who!=="wom"?`<g class="m-man"><g class="m-body">
+  <ellipse cx="46" cy="210" rx="8" ry="4.5" fill="#2b2b2b"/><ellipse cx="66" cy="210" rx="8" ry="4.5" fill="#2b2b2b"/>
+  <path d="M46 196v12M64 196v12" stroke="#fbdcc2" stroke-width="7"/>
+  <path d="M30 124Q56 114 82 124L88 196Q56 203 24 196Z" fill="#fff" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M33 124Q56 116 79 124L76 162Q56 168 36 162Z" fill="#2c2f33" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><path d="M49 121 56 150 63 121Z" fill="#fff" stroke="#3b2a20" stroke-width="2"/>
+  <path d="M38 158Q56 166 74 158" stroke="#e8c46a" stroke-width="4" fill="none"/>
+  
+  
+  <g class="m-drum"><circle cx="56" cy="172" r="19" fill="#f6f0e2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><circle cx="56" cy="172" r="13" fill="none" stroke="#c9b48a" stroke-width="2"/><path d="M48 168h6v8M58 166v10h6" stroke="#2b6fb0" stroke-width="2.4" fill="none"/></g>
+  <g class="m-arml"><circle cx="33" cy="128" r="48" fill="none"/><path d="M33 128q-12 20-2 38" stroke="#3b2a20" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M33 128q-12 20-2 38" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="31" cy="166" r="6" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/></g><g class="m-armr"><circle cx="79" cy="128" r="48" fill="none"/><path d="M79 128q12 20 2 38" stroke="#3b2a20" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M79 128q12 20 2 38" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="81" cy="166" r="6" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/></g></g>
+ <g class="m-head"><circle cx="18" cy="84" r="7" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><circle cx="94" cy="84" r="7" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="56" cy="80" r="38" fill="#fde2cb" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M20 80Q20 46 56 44Q92 46 92 80Q86 62 72 60Q60 68 40 62Q26 66 20 80Z" fill="#231b17"/>
+  <path d="M22 54Q24 22 56 18Q88 20 90 54Q56 44 22 54Z" fill="#fff" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 28l12 10M62 28 50 38" stroke="#7a6f66" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="m-eyes"><ellipse cx="43" cy="86" rx="6.2" ry="7.6" fill="#2a1d17"/><ellipse cx="69" cy="86" rx="6.2" ry="7.6" fill="#2a1d17"/><circle cx="41" cy="83" r="2.3" fill="#fff"/><circle cx="67" cy="83" r="2.3" fill="#fff"/></g>
+   <path class="m-brow" d="M37 73q6-4 11 0M64 73q6-4 11 0" stroke="#2a1d17" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="35" cy="98" rx="6" ry="3.6" fill="#f59a8c" opacity=".75"/><ellipse cx="77" cy="98" rx="6" ry="3.6" fill="#f59a8c" opacity=".75"/>
+   <path class="m-smile" d="M48 99q8 9 16 0z" fill="#b8402f" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+   <path class="m-frown" d="M49 105q7-7 14 0" fill="none" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/>
+   <ellipse class="m-open" cx="56" cy="103" rx="7" ry="8" fill="#b8402f" stroke="#3b2a20" stroke-width="2"/></g></g>`:""}
+ ${who!=="man"?`<g class="m-wom"><g class="m-body">
+  <ellipse cx="154" cy="210" rx="8" ry="4.5" fill="#2b2b2b"/><ellipse cx="176" cy="210" rx="8" ry="4.5" fill="#2b2b2b"/>
+  <path d="M140 128Q165 120 190 128L198 202Q165 208 132 202Z" fill="#263052" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M138 160h56M136 180h60M152 126l-4 80M165 124v82M178 126l4 80" stroke="#4a5a86" stroke-width="2"/>
+  <path d="M142 120Q165 111 188 120L186 148Q165 153 144 148Z" fill="#d6302f" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M142 121q-6 4-6 12l8 1zM188 121q6 4 6 12l-8 1z" fill="#231b17"/>
+  <path d="M150 120q15 18 30 0" stroke="#2f8a4a" stroke-width="3" fill="none"/><path d="M152 121q13 22 26 0" stroke="#f2b632" stroke-width="3" fill="none"/><circle cx="165" cy="137" r="5" fill="#f2b632" stroke="#b07a10" stroke-width="1.5"/>
+  
+  
+  <g class="m-madal"><rect x="134" y="154" width="62" height="26" rx="12" fill="#9a5528" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="136" cy="167" rx="6" ry="13" fill="#efe0c2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="194" cy="167" rx="6" ry="13" fill="#efe0c2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M146 156v22M156 155v24M166 155v24M176 155v24M186 156v22" stroke="#5a2f14" stroke-width="1.6"/></g>
+  <g class="m-drl"><circle cx="142" cy="126" r="48" fill="none"/><path d="M142 126q-12 18-4 36" stroke="#3b2a20" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M142 126q-12 18-4 36" stroke="#d6302f" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="138" cy="164" r="6" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/></g><g class="m-drr"><circle cx="188" cy="126" r="48" fill="none"/><path d="M188 126q12 18 4 36" stroke="#3b2a20" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M188 126q12 18 4 36" stroke="#d6302f" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="192" cy="164" r="6" fill="#fbdcc2" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/></g></g>
+ <g class="m-head"><path d="M198 86q14 30 4 58" stroke="#231b17" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <circle cx="165" cy="82" r="38" fill="#fde2cb" stroke="#3b2a20" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M127 86Q125 42 165 42Q205 42 203 86Q198 60 165 58Q132 60 127 86Z" fill="#231b17"/>
+  <path d="M131 66Q165 50 199 66" stroke="#f2b632" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="165" cy="38" r="13" fill="#f6c443" stroke="#b07a10" stroke-width="2.4"/><circle cx="165" cy="38" r="7" fill="#e8a414" stroke="#b07a10" stroke-width="1.5"/><circle cx="165" cy="38" r="3" fill="#d6302f"/>
+  <circle cx="190" cy="48" r="5" fill="#e0457b"/><circle cx="196" cy="53" r="4" fill="#e0457b"/><circle cx="192" cy="51" r="2" fill="#f6c443"/>
+  <circle cx="128" cy="100" r="6" fill="#f6c443" stroke="#b07a10" stroke-width="1.6"/><circle cx="202" cy="100" r="6" fill="#f6c443" stroke="#b07a10" stroke-width="1.6"/>
+  <circle cx="165" cy="70" r="2.4" fill="#d6302f"/><circle cx="171" cy="96" r="2.2" fill="none" stroke="#e8a414" stroke-width="1.6"/>
+  <g class="m-eyes"><ellipse cx="152" cy="88" rx="6.2" ry="7.6" fill="#2a1d17"/><ellipse cx="178" cy="88" rx="6.2" ry="7.6" fill="#2a1d17"/><circle cx="150" cy="85" r="2.3" fill="#fff"/><circle cx="176" cy="85" r="2.3" fill="#fff"/></g>
+   <path class="m-brow" d="M146 75q6-4 11 0M173 75q6-4 11 0" stroke="#2a1d17" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="144" cy="100" rx="6" ry="3.6" fill="#f59a8c" opacity=".75"/><ellipse cx="186" cy="100" rx="6" ry="3.6" fill="#f59a8c" opacity=".75"/>
+   <path class="m-smile" d="M157 101q8 9 16 0z" fill="#b8402f" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+   <path class="m-frown" d="M158 107q7-7 14 0" fill="none" stroke="#3b2a20" stroke-width="2.4" stroke-linecap="round"/>
+   <ellipse class="m-open" cx="165" cy="105" rx="7" ry="8" fill="#b8402f" stroke="#3b2a20" stroke-width="2"/></g></g>`:""}
+ <g class="m-notes" fill="var(--green)"><text x="${who==="man"?90:200}" y="40" font-size="22">♪</text><text x="${who==="wom"?118:8}" y="46" font-size="18">♫</text></g>
 </svg></div>`;
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
- return `<div class="greet">${MASCOT(S.streak&&S.last===today()?"dance":"idle","sm")}<div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
+ return `<div class="greet">${MASCOT(S.streak&&S.last===today()?"dance":"talk","sm")}<div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
 const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*1.2).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${["#0e8f5d","#ffb020","#e8641e","#2b9fe0","#d42b2b"][i%5]}"></i>`).join("")}</div>`;
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
@@ -1322,13 +1357,15 @@ function startLesson(i){
 }
 function shell(inner){
  top0();
+ const qm=inner.match(/^\s*<h2 class="q">([\s\S]*?)<\/h2>/);
+ if(qm)inner=`<div class="qrow">${MASCOT("talk","q",L.k%2?"wom":"man")}<div class="qbub"><h2 class="q">${qm[1]}</h2></div></div>`+inner.slice(qm[0].length);
  const p=L.k/L.steps.length*100;
  $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="quit" aria-label="Quit lesson">${I.x}</button>
   <div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>${inner}</div>`;
  $("quit").onclick=e=>{const b=e.currentTarget;if(b.dataset.c)home();else{b.dataset.c=1;b.title="Tap again to quit";b.style.color="var(--red)"}};
 }
 function foot(state,title,msg,label,fn,disabled){
- const mood=state==="good"?"happy":state==="wrong"?"sad":"";
+ const mood=document.querySelector(".qrow")?"":state==="good"?"happy":state==="wrong"?"sad":"";
  $("foot").innerHTML=`<div class="foot ${state||""}"><div>${title?`<div class="fb pop ${mood?"hasm":""}">${mood?MASCOT(mood,"xs"):""}<div><h3>${title}</h3>${msg?`<p>${msg}</p>`:""}</div></div>`:'<div class="fb"></div>'}
   <button class="btn" id="go" ${disabled?"disabled":""}>${label}</button></div></div>`;
  $("go").onclick=fn;
@@ -1417,7 +1454,9 @@ function checkType(){
 function result(ok,w,txt){
  if(w){L.seen=L.seen||new Set();if(!L.seen.has(w)){L.seen.add(w);srsMark(w,ok)}}
  ok?L.right++:(L.wrong++,L.steps.push(L.steps[L.k]));
- foot(ok?"good":"wrong",ok?T(["Nice!","Correct!","Secha! (good)"],["राम्रो!","सही!","सेचा! (राम्रो)"])[Math.floor(Math.random()*3)]:T("Not quite","मिलेन"),
+ {const qm=document.querySelector(".qrow .mascot");if(qm){qm.classList.remove("talk");qm.classList.add(ok?"happy":"sad")}}
+ L.combo=ok?(L.combo||0)+1:0;
+ foot(ok?"good":"wrong",(L.combo>=3?`<span class="combo">${T(`${L.combo} in a row!`,`लगातार ${NUM(L.combo)} सही!`)}</span>`:"")+(ok?T(["Nice!","Correct!","Secha! (good)"],["राम्रो!","सही!","सेचा! (राम्रो)"])[Math.floor(Math.random()*3)]:T("Not quite","मिलेन")),
   (txt??`${esc(w[0])} (${esc(w[3])}) = ${meanTxt(w)}`)+(w?spk(w[3],"mg","sm"):""),T("Continue","अगाडि बढ्नुहोस्"),next);
 }
 function next(){L.k++;step()}
@@ -1430,7 +1469,7 @@ function finish(){
  if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv,fromAk=!!L.akk;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
  $("app").innerHTML=`${confetti()}<div class="done pop">
-  ${MASCOT("dance")}
+  <div class="burst"></div>${MASCOT("dance","big")}
   <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
   <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
