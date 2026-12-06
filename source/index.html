@@ -556,6 +556,71 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
  .site .stop{padding-left:calc((var(--o) + 1.6) * 7%)}
 }
 .stop{padding-left:calc((var(--o) + 1.6) * 7%)}
+
+/* ================= motion: mascots, reactions, celebration, reveals ================= */
+.mascot{width:220px;max-width:100%;margin:0 auto}.mascot svg{width:100%;height:auto;display:block;overflow:visible}
+.mascot.sm{width:96px;margin:0}.mascot.xs{width:64px;margin:0;flex:none}@media (max-width:480px){.mascot.xs{width:48px}.fb.hasm{flex-basis:100%}}.mascot.band{width:190px;margin-bottom:6px}
+.m-man,.m-wom,.m-head,.m-eyes,.m-mouth,.m-drl,.m-drr,.m-arml,.m-armr,.m-madal,.m-notes{transform-box:fill-box}
+.m-man{transform-origin:50% 100%;animation:mBob 2.6s ease-in-out infinite}
+.m-wom{transform-origin:50% 100%;animation:mBob 2.6s ease-in-out -1.3s infinite}
+.m-eyes{transform-origin:50% 50%;animation:mBlink 4.2s infinite}
+.m-wom .m-eyes{animation-delay:-1.7s}
+.m-drl{transform-origin:80% 10%;animation:mDrum 1.2s ease-in-out infinite}
+.m-drr{transform-origin:20% 10%;animation:mDrum 1.2s ease-in-out -.6s infinite}
+.m-notes{opacity:0}
+.mascot.happy .m-man,.mascot.happy .m-wom{animation:mJump .55s ease-out 2}
+.mascot.happy .m-wom{animation-delay:.12s}
+.mascot.happy .m-drl,.mascot.happy .m-drr{animation-duration:.3s}
+.mascot.happy .m-notes,.mascot.dance .m-notes{animation:mNotes 1.6s ease-out infinite}
+.mascot.sad .m-head{transform-origin:50% 90%;animation:mShake .5s ease-in-out 2}
+.mascot.sad .m-mouth{transform:scaleY(-1);transform-origin:50% 50%}
+.mascot.sad .m-drl,.mascot.sad .m-drr{animation:none}
+.mascot.dance .m-man{animation:mSway 1s ease-in-out infinite;transform-origin:50% 100%}
+.mascot.dance .m-wom{animation:mSway 1s ease-in-out -.5s infinite;transform-origin:50% 100%}
+.mascot.dance .m-arml{transform-origin:90% 5%;animation:mWave .5s ease-in-out infinite alternate}
+.mascot.dance .m-armr{transform-origin:10% 5%;animation:mWave .5s ease-in-out -.25s infinite alternate}
+.mascot.dance .m-drl,.mascot.dance .m-drr{animation-duration:.5s}
+@keyframes mBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mDrum{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@keyframes mJump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.03,.97)}70%{transform:translateY(0) scale(1.04,.94)}}
+@keyframes mShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes mSway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+@keyframes mWave{to{transform:rotate(-40deg)}}
+@keyframes mNotes{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+/* greeting on home */
+.greet{display:flex;align-items:flex-end;gap:10px;margin:6px 0 0}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:10px 14px;display:grid;margin-bottom:22px;animation:popIn .5s .2s both}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:14px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bubble b{font:900 18px Nunito,Mukta,sans-serif;color:var(--green)}.bubble span{color:var(--soft);font-size:15px}
+/* feedback footer mascot */
+.fb.hasm{display:flex;align-items:center;gap:12px}
+.foot.good,.foot.wrong{animation:slideUp .28s ease-out}
+.opt.ok{animation:okPop .4s ease-out}.opt.bad{animation:badShake .4s ease-in-out}
+@keyframes slideUp{from{transform:translateY(100%)}}
+@keyframes okPop{50%{transform:scale(1.04)}}
+@keyframes badShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}}
+/* path: stones pop in one by one, current one breathes */
+.stop .stone,.stop .lab{animation:popIn .45s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.stop.cur .stone{animation:popIn .45s cubic-bezier(.3,1.5,.6,1) both,breathe 2s ease-in-out .8s infinite;animation-delay:calc(var(--i,0) * 60ms),.8s}
+@keyframes breathe{50%{transform:scale(1.07)}}
+.stone:not(.lock):hover{filter:brightness(1.08);transform:translateY(-2px)}
+.hubc,.advc,.lt,.lang,.scard,.wl-f{transition:transform .15s,border-color .15s}
+.hubc:hover,.advc:hover,.lang:hover,.wl-f:hover{transform:translateY(-3px)}
+.ubanner{animation:popIn .4s ease-out both}
+/* celebration */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;left:var(--x);width:10px;height:14px;background:var(--c);border-radius:3px;transform:rotate(var(--r));animation:fall 2.6s ease-in var(--d) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg));opacity:.9}}
+.done .mascot{width:230px}
+/* landing reveals */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+.wl-art img,.wl-logo{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px) rotate(-1deg)}}
+.wl-cta .btn.big{animation:popIn .5s ease-out both}.wl-cta .btn.big+.btn{animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.confetti{display:none}}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -685,6 +750,57 @@ const NI={home:'<svg viewBox="0 0 24 24"><path fill="#0e8f5d" d="M3 11 12 3l9 8v
  adv:'<svg viewBox="0 0 24 24"><path fill="#8a4fd6" d="M12 2 22 7 12 12 2 7z"/><path fill="#b48ae8" d="M6 10v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z"/></svg>',
  cards:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="14" height="18" rx="3" fill="#e8641e"/><rect x="3" y="5" width="14" height="17" rx="3" fill="#ff9a5c" stroke="#fff" stroke-width="1.5"/></svg>',
  list:'<svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4" fill="#0e8f5d"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+
+/* ---------- Jhorle mascots: an original Magar couple, drawn by Claude (inspired by traditional dress:
+   he wears a topi, white daura and black vest with a crossed patuki; she wears a red cholo, gold sirbandi,
+   tilhari necklace and a dark lungi and plays the madal). mood: idle | happy | sad | dance */
+const MASCOT=(mood="idle",size="")=>`<div class="mascot ${mood} ${size}" aria-hidden="true"><svg viewBox="0 0 220 210">
+ <ellipse cx="110" cy="203" rx="92" ry="6" fill="rgba(0,0,0,.08)"/>
+ <g class="m-man">
+  <path d="M40 198h14v-14H40zM66 198h14v-14H66z" fill="#2b2b2b"/>
+  <path d="M34 112q26-12 52 0l6 76H28z" fill="#fbfbf8" stroke="#d9d9d3" stroke-width="2"/>
+  <path d="M38 112q22-9 44 0l-4 44H42z" fill="#2f3436"/>
+  <path d="M42 114 78 148" stroke="#fbfbf8" stroke-width="7" stroke-linecap="round"/><path d="M36 150h48" stroke="#e8c46a" stroke-width="7"/>
+  <path class="m-arml" d="M36 116q-14 22-6 46" stroke="#fbfbf8" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path class="m-armr" d="M84 116q14 22 6 46" stroke="#fbfbf8" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <circle cx="30" cy="164" r="6" fill="#f0c39f"/><circle cx="90" cy="164" r="6" fill="#f0c39f"/>
+  <g class="m-head"><rect x="53" y="92" width="14" height="14" fill="#f0c39f"/>
+   <circle cx="60" cy="72" r="25" fill="#f3cba8"/>
+   <path d="M35 70q2-20 25-22 23 2 25 22-4-12-25-12t-25 12z" fill="#1e1e1e"/>
+   <path d="M35 57 40 30Q60 22 82 34L86 57Q60 50 35 57z" fill="#c0392b"/><path d="M42 50l6-6 6 6 6-6 6 6 6-6 6 6M43 40l6-5 6 5 6-5 6 5 6-5 6 5" stroke="#1e1e1e" stroke-width="1.6" fill="none"/><path d="M41 44h40" stroke="#f2b632" stroke-width="1.4"/>
+   <g class="m-eyes"><ellipse cx="51" cy="74" rx="3" ry="4" fill="#1e1e1e"/><ellipse cx="69" cy="74" rx="3" ry="4" fill="#1e1e1e"/></g>
+   <circle cx="45" cy="83" r="4" fill="#f4a39a" opacity=".7"/><circle cx="75" cy="83" r="4" fill="#f4a39a" opacity=".7"/>
+   <path class="m-mouth" d="M52 85q8 7 16 0" stroke="#8a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+ </g>
+ <g class="m-wom">
+  <path d="M128 112q24-8 48 0l12 82h-72z" fill="#25304a"/>
+  <path d="M122 160h76M120 176h80M140 112l-6 84M160 112v84M180 112l6 84" stroke="#3b4a6e" stroke-width="2.5"/>
+  <path d="M130 106q22-10 44 0l4 34h-52z" fill="#d42b2b"/>
+  <path d="M136 108q16 22 32 0" stroke="#f2b632" stroke-width="3.5" fill="none"/><circle cx="152" cy="122" r="5" fill="#f2b632"/>
+  <path d="M140 108q12 10 24 0" stroke="#2f8a4a" stroke-width="2.5" fill="none"/>
+  <g class="m-madal"><rect x="122" y="140" width="62" height="24" rx="11" fill="#8a4b22"/><ellipse cx="124" cy="152" rx="6" ry="12" fill="#e9d6b5" stroke="#5a2f14" stroke-width="2"/><ellipse cx="182" cy="152" rx="6" ry="12" fill="#e9d6b5" stroke="#5a2f14" stroke-width="2"/>
+   <path d="M132 142v20M142 141v22M152 141v22M162 141v22M172 142v20" stroke="#5a2f14" stroke-width="1.6"/></g>
+  <path class="m-drl" d="M132 114q-14 16-6 34" stroke="#d42b2b" stroke-width="11" stroke-linecap="round" fill="none"/><circle class="m-drl" cx="126" cy="150" r="6" fill="#f3cba8"/>
+  <path class="m-drr" d="M172 114q14 16 6 34" stroke="#d42b2b" stroke-width="11" stroke-linecap="round" fill="none"/><circle class="m-drr" cx="180" cy="150" r="6" fill="#f3cba8"/>
+  <g class="m-head"><rect x="146" y="90" width="12" height="14" fill="#f3cba8"/>
+   <circle cx="176" cy="66" r="11" fill="#1e1e1e"/><path d="M180 74q8 24 2 44" stroke="#1e1e1e" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <circle cx="152" cy="72" r="24" fill="#f6d2b3"/>
+   <path d="M128 70q2-24 24-24t24 24q-6-14-24-14t-24 14z" fill="#1e1e1e"/>
+   <path d="M130 62q22-12 44 0" stroke="#f2b632" stroke-width="4" fill="none"/><circle cx="152" cy="46" r="8" fill="#f2b632" stroke="#c98a12" stroke-width="2"/><circle cx="152" cy="46" r="3" fill="#d42b2b"/>
+   <path d="M170 52q8-4 10 4-6 4-10-4z" fill="#e0457b"/>
+   <circle cx="128" cy="82" r="4" fill="#f2b632"/><circle cx="176" cy="82" r="4" fill="#f2b632"/><circle cx="152" cy="68" r="1.8" fill="#d42b2b"/>
+   <g class="m-eyes"><ellipse cx="144" cy="75" rx="3" ry="4" fill="#1e1e1e"/><ellipse cx="160" cy="75" rx="3" ry="4" fill="#1e1e1e"/></g>
+   <circle cx="138" cy="84" r="4" fill="#f4a39a" opacity=".7"/><circle cx="166" cy="84" r="4" fill="#f4a39a" opacity=".7"/>
+   <path class="m-mouth" d="M145 86q7 6 14 0" stroke="#8a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+ </g>
+ <g class="m-notes" fill="var(--green)"><text x="196" y="40" font-size="22">♪</text><text x="10" y="44" font-size="18">♫</text></g>
+</svg></div>`;
+const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
+ const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
+ return `<div class="greet">${MASCOT(S.streak&&S.last===today()?"dance":"idle","sm")}<div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
+const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*1.2).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${["#0e8f5d","#ffb020","#e8641e","#2b9fe0","#d42b2b"][i%5]}"></i>`).join("")}</div>`;
+const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
 const APPV="dev";
 function home(){
@@ -696,7 +812,7 @@ function home(){
  const ci0=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k)),ci=ci0;
  const stops=COURSE.map((u,i)=>{
   const done=!!S.done[u.id],open=unlocked(i),o=[0,1,1.6,1,0,-1,-1.6,-1][i%8];
-  return `<div class="stop${i===ci?" cur":""}" style="--o:${o}">
+  return `<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  const cu=COURSE[ci<0?COURSE.length-1:ci];
@@ -717,6 +833,7 @@ function home(){
    <text x="42" y="40" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="var(--ink)">${S.dayXp}</text>
    <text x="42" y="56" text-anchor="middle" font-size="11" fill="var(--soft)">${T(`of ${DAILY_GOAL} XP`,`${NUM(DAILY_GOAL)} XP मध्ये`)}</text></svg>
  </section>
+${GREET()}
  <div class="ubanner"><div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
   <button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
  ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
@@ -809,14 +926,15 @@ function welcome(){
    <div class="wl-stats"><span><b>${DICT.length}</b> words</span><span><b>${DHUT.length+ADV.length}</b> units</span><span><b>${SENTS.length+ADV.reduce((a,u)=>a+u.s.length,0)}</b> example sentences</span></div>
   </div>
  </section>
- ${WSEC.map(([k,h,p,np],i)=>`<section class="wsec ${i%2?"rev":""}"><div class="wsec-ill">${ILL[k]()}</div><div class="wsec-txt"><h2>${h}</h2><p>${p}</p><p class="np" lang="ne">${np}</p></div></section>`).join("")}
- <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f"><i>${i+1}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
- <section class="wl-band"><h2>Learn Magar with Jhorle</h2><p lang="ne">जोर्लेसँग मगर भाषा सिकौं</p>${start("inv")}</section>
+ ${WSEC.map(([k,h,p,np],i)=>`<section class="wsec rv ${i%2?"rev":""}"><div class="wsec-ill">${ILL[k]()}</div><div class="wsec-txt"><h2>${h}</h2><p>${p}</p><p class="np" lang="ne">${np}</p></div></section>`).join("")}
+ <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f rv" style="--i:${i}"><i>${i+1}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
+ <section class="wl-band rv">${MASCOT("dance","band")}<h2>Learn Magar with Jhorle</h2><p lang="ne">जोर्लेसँग मगर भाषा सिकौं</p>${start("inv")}</section>
  ${PUBLIC&&!window.JhorleNative?`<section class="wl-get"><div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
   <div class="row-btns"><a class="btn" href="download/Jhorle.apk" download>Android app (APK)</a><button class="btn ghost" id="wlinst">iPhone / other phones</button></div></section>`:""}
  <p class="small wl-draft"><span class="tag">needs review</span> All Magar words are drafts from community word lists and still need checking by native speakers. You can change the app language later. / सबै मगर शब्द मस्यौदा हुन्, मातृभाषीले जाँच्न बाँकी छ।</p></div>`;
  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.l;S.gloss=S.ui==="np"?"np":"both";save();home()});
  if($("wlinst"))$("wlinst").onclick=()=>{S.ui=S.ui||"en";save();reminder()};
+ reveal($("app"));
 }
 function drawTrail(){
  const h=$("hill"),t=$("trail");if(!h)return;const hb=h.getBoundingClientRect();
@@ -1210,7 +1328,8 @@ function shell(inner){
  $("quit").onclick=e=>{const b=e.currentTarget;if(b.dataset.c)home();else{b.dataset.c=1;b.title="Tap again to quit";b.style.color="var(--red)"}};
 }
 function foot(state,title,msg,label,fn,disabled){
- $("foot").innerHTML=`<div class="foot ${state||""}"><div>${title?`<div class="fb pop"><h3>${title}</h3>${msg?`<p>${msg}</p>`:""}</div>`:'<div class="fb"></div>'}
+ const mood=state==="good"?"happy":state==="wrong"?"sad":"";
+ $("foot").innerHTML=`<div class="foot ${state||""}"><div>${title?`<div class="fb pop ${mood?"hasm":""}">${mood?MASCOT(mood,"xs"):""}<div><h3>${title}</h3>${msg?`<p>${msg}</p>`:""}</div></div>`:'<div class="fb"></div>'}
   <button class="btn" id="go" ${disabled?"disabled":""}>${label}</button></div></div>`;
  $("go").onclick=fn;
 }
@@ -1310,12 +1429,13 @@ function finish(){
  if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
  if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv,fromAk=!!L.akk;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
- $("app").innerHTML=`<div class="done pop">
-  <svg viewBox="0 0 160 110" width="200" aria-hidden="true"><path d="M0 110 L40 50 60 70 95 20 160 110z" fill="var(--t3)"/><path d="M0 110 L30 80 70 95 110 60 160 110z" fill="var(--green)"/><path d="M95 20v-16" stroke="var(--ink)" stroke-width="3"/><path d="M95 4h22l-6 6 6 6H95z" fill="var(--gold)"/></svg>
+ $("app").innerHTML=`${confetti()}<div class="done pop">
+  ${MASCOT("dance")}
   <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
-  <div class="stats"><div class="stat"><b>+${gained}</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
+  <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
   <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
+ document.querySelectorAll(".countup").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent="+"+Math.round(n*k*(2-k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  $("foot").innerHTML="";$("home").onclick=fromAk?()=>alpha():fromAdv?advanced:home;if(fromAk)$("home").textContent=T("Back to the alphabet","वर्णमालामा फर्कनुहोस्");else if(fromAdv)$("home").textContent=T("Back to Advanced","उच्च तहमा फर्कनुहोस्");L=null;
 }
 
