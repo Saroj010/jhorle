@@ -675,6 +675,28 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .wl-band{isolation:isolate}
 .ubanner::before{content:"";position:absolute;right:0;top:0;bottom:0;width:min(46%,320px);background:var(--bhangra) center/cover no-repeat;opacity:1;height:auto}
 .wl-f i{background:var(--card)!important;color:var(--ink)!important;border:3px solid var(--mo-gold);box-shadow:0 0 0 2px var(--card),0 0 0 4px color-mix(in srgb,var(--mo-gold) 45%,transparent);width:32px;height:32px}
+
+/* ===== units 16-30, quests, speed round, contribute ===== */
+.sect{position:relative;z-index:2;display:grid;justify-items:center;gap:2px;width:max-content;max-width:100%;margin:18px auto 8px;padding:10px 22px;border-radius:16px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;text-align:center}
+.sect b{font:900 17px Nunito,Mukta,sans-serif;color:var(--green)}.sect span{font-size:13px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.site .hill .sect{transform:none}
+.scr-ans{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center;justify-content:center;padding:10px;border-bottom:2px solid var(--line);margin:4px 0 18px}
+.scr-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.scr-t{min-width:52px;height:56px;font:800 24px Nunito,sans-serif;display:grid;place-items:center;background:var(--card);color:var(--ink);cursor:pointer;padding:0 12px}
+.scr-t:disabled{opacity:.25;cursor:default}
+.squest .qline{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-top:10px}.squest .qline .gbar{grid-column:1/-1;margin:0}
+.squest .qline small{color:var(--soft);font-weight:700}.squest .qline.ok span{color:var(--green);font-weight:800}.squest .qline.ok span::before{content:"✓ "}
+.qdone{font-weight:800;color:#8a5a00;background:var(--gold2);padding:6px 14px;border-radius:99px;display:inline-block}
+.tbar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:sDrain linear forwards}
+@keyframes sDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.sscore{font:900 24px Nunito,sans-serif;color:var(--green);min-width:2ch;text-align:right}
+.speed .opt.ok{border-color:var(--green);background:var(--green2)}.speed .opt.bad{border-color:var(--red);background:var(--red2)}
+.contrib{display:grid;gap:14px;padding-bottom:20px}.chero{display:flex;align-items:flex-end;gap:10px}.chero .mascot{flex:none;width:110px}.chero .bubble{flex:1}
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ccard{display:grid;gap:4px;text-align:left;padding:16px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.ccard i{width:36px;height:36px;display:block}.ccard i svg{width:100%;height:100%}.ccard b{font:900 19px Nunito,Mukta,sans-serif}.ccard span{color:var(--soft);font-size:15px}
+.ccard:hover{border-color:var(--green)}
+.foot .fixb{margin-left:6px}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -742,7 +764,7 @@ const save=()=>{S.t=Date.now();const j=JSON.stringify(S);try{localStorage.setIte
 /* Jhorle logo ("Magar Language & Culture" badge supplied by the project owner), 160px WebP */
 const LOGO="data:image/webp;base64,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";
 let L=null; // lesson in progress
-window.__jt=()=>({L,S,COURSE,startLesson}); // peek used by the automated tests
+window.__jt=()=>({L,S,COURSE,startLesson,DHUT,DICT,SENTS,ADV}); // peek used by the automated tests
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const G=()=>S.gloss||"both";
@@ -759,6 +781,10 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[
 const allWords=()=>COURSE.flatMap(u=>u.words);
 const unlocked=i=>i===0||!!S.done[COURSE[i-1].id];
 const rollDay=()=>{if(S.day!==today()){S.day=today();S.dayXp=0}};
+const qRoll=()=>{if(S.qd!==today()){S.qd=today();S.qc=0;S.ql=0}};
+const QUESTS=()=>{rollDay();qRoll();return [[T("Earn 40 XP","४० XP कमाउनुहोस्"),S.dayXp,40],[T("Get 5 right in a row","लगातार ५ सही"),S.qc||0,5],[T("Finish 2 lessons","२ पाठ सक्नुहोस्"),S.ql||0,2]]};
+const questCard=()=>{const q=QUESTS(),all=q.every(x=>x[1]>=x[2]);return `<div class="scard squest"><div class="sh"><h3>${T("Daily quests","दैनिक चुनौती")}</h3><span>${all?T("Done! +15 XP","पूरा! +१५ XP"):T("+15 XP bonus","+१५ XP बोनस")}</span></div>
+ ${q.map(([t,v,n])=>`<div class="qline ${v>=n?"ok":""}"><span>${t}</span><div class="gbar"><i style="width:${Math.min(100,Math.round(v/n*100))}%"></i></div><small>${Math.min(v,n)} / ${n}</small></div>`).join("")}</div>`};
 
 /* ---------- pronunciation ----------
    AUDIO maps a word (Devanagari or English) to a recorded file, e.g. AUDIO["झोर्ले"]="audio/jhorle.mp3".
@@ -803,7 +829,8 @@ const NI={home:'<svg viewBox="0 0 24 24"><path fill="#0e8f5d" d="M3 11 12 3l9 8v
  abc:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ffb020"/><path d="M15 6v12M15 12 8 6M15 12l-7 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
  adv:'<svg viewBox="0 0 24 24"><path fill="#8a4fd6" d="M12 2 22 7 12 12 2 7z"/><path fill="#b48ae8" d="M6 10v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z"/></svg>',
  cards:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="14" height="18" rx="3" fill="#e8641e"/><rect x="3" y="5" width="14" height="17" rx="3" fill="#ff9a5c" stroke="#fff" stroke-width="1.5"/></svg>',
- list:'<svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4" fill="#0e8f5d"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+ list:'<svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4" fill="#0e8f5d"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+ help:'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="5" fill="#e8641e"/><path d="M8 18l-2 4 6-4" fill="#e8641e"/><path d="M12 6.5v7M8.5 10h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 
 /* ---------- Jhorle mascots: an original Magar couple, drawn by Claude (inspired by traditional dress:
    he wears a topi, white daura and black vest with a crossed patuki; she wears a red cholo, gold sirbandi,
@@ -890,9 +917,11 @@ function home(){
  const pct=Math.min(1,S.dayXp/DAILY_GOAL),C=2*Math.PI*34;
  const learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
  const ci0=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k)),ci=ci0;
+ const SECT=[[T("Section 1 · First words","खण्ड १ · पहिला शब्द"),T("Units 1 to 10","एकाइ १ देखि १०")],[T("Section 2 · Everyday Magar","खण्ड २ · दैनिक मगर"),T("Units 11 to 20","एकाइ ११ देखि २०")],[T("Section 3 · Going further","खण्ड ३ · अझ अगाडि"),T("Units 21 to 30 · harder lessons","एकाइ २१ देखि ३० · कडा पाठ")]];
  const stops=COURSE.map((u,i)=>{
   const done=!!S.done[u.id],open=unlocked(i),o=[0,1,1.6,1,0,-1,-1.6,-1][i%8];
-  return `<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">
+  const sec=COURSE.length>10&&i%10===0&&SECT[i/10]?`<div class="sect"><b>${SECT[i/10][0]}</b><span>${SECT[i/10][1]}</span></div>`:"";
+  return `${sec}<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  const cu=COURSE[ci<0?COURSE.length-1:ci];
@@ -928,12 +957,13 @@ ${GREET()}
   <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${S.streak} <small>${T("days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${S.xp} XP</span><span class="pill" title="Words learned">${I.star}${learned}</span></div>
   <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${S.dayXp} / ${DAILY_GOAL} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
    <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
+ ${questCard()}
  ${PUBLIC&&!installed()?`<div class="nudge inst"><span>${T("Get Jhorle on your phone: it works offline too.","Jhorle फोनमा राख्नुहोस्: इन्टरनेटबिना पनि चल्छ।")}</span><button class="btn" id="inst">${T("Install","इन्स्टल")}</button></div>`:""}
   <div class="scard"><h3 class="ah">${T("Practice & more","अभ्यास र अरू")}</h3>
  <div class="hub">${(()=>{const due=dueList().length;return [["adv",T("Advanced grammar","उच्च तह व्याकरण"),T("Sentences, tenses, endings","वाक्य, काल, प्रत्यय")],["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
   ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
-  ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
+  ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")],["speed",T("Speed round","छिटो खेल"),T(`60 seconds · best ${S.best||0}`,`६० सेकेन्ड · उत्कृष्ट ${NUM(S.best||0)}`)],["help",T("Help the dictionary","शब्दकोशमा सहयोग"),T("Add, correct, record","थप्ने, सच्याउने, रेकर्ड")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
   </div>
   <div class="scard sset"><h3>${T("Settings","सेटिङ")}</h3>
  <div class="setrow"><span>${T("App language","एपको भाषा")}</span><div class="dia" role="group" aria-label="App language">
@@ -955,7 +985,7 @@ ${GREET()}
  $("trn").onclick=translator;
  $("addw").onclick=()=>openForm({kind:"new"});
  if($("inst"))$("inst").onclick=()=>{if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;home()})}else reminder()};
- document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>({adv:advanced,daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder})[b.dataset.hub]());
+ document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>({adv:advanced,daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder,speed:speedRound,help:contrib})[b.dataset.hub]());
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.dialect=b.dataset.d;setCourse();save();home()});
  if($("rev"))$("rev").onclick=review;
  document.querySelectorAll("[data-ui]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.ui;save();home()});
@@ -1187,6 +1217,23 @@ DHUT.push(
  {id:"u13",title:"Talk & learn",np:"बोल्ने र सिक्ने",desc:"Speak, hear, say, read, write",npd:"बोल्नु, सुन्नु, भन्नु, पढ्नु, लेख्नु",words:pickW("ngacha","se","te","pakhi","paddiski","rikki","lhing")},
  {id:"u14",title:"How it feels",np:"कस्तो लाग्छ",desc:"Hot, cold, tasty, spicy, sick",npd:"तातो, चिसो, मीठो, पिरो, बिरामी",words:pickW("khanchyo","jumhchyo","jyapchyo","thukchyo","chha","bika","rekki")},
  {id:"u15",title:"Village & market",np:"गाउँ र बजार",desc:"Cow, goat, chicken, buy, sell",npd:"गाई, बाख्रा, कुखुरा, किन्नु, बेच्नु",words:pickW("nghet","rhako","gwako","loki","arlaki","mirang","dherai")});
+/* Units 16-30 (added 2026-12-07): more everyday words; 21-30 are "hard" lessons with extra typing and spelling. Same draft status. */
+DHUT.push(
+ {id:"u16",title:"We, they, this, that",np:"हामी, उनीहरू, यो, त्यो",desc:"Pointing and talking about others",npd:"अरूबारे कुरा गर्ने",words:pickW("kanukurik","kanung","hokurik","ashe","ise","hose","bharmi")},
+ {id:"u17",title:"More family",np:"थप परिवार",desc:"Sister, brother, aunt, eldest",npd:"दिदी, भाइ, फुपू, जेठा",words:pickW("dai","bhaya","nini","mijhar","arnam","e daje daiko")},
+ {id:"u18",title:"Forest animals",np:"वनका जनावर",desc:"Bear, deer, monkey, owl, bird",npd:"भालु, मृग, बाँदर, लाटोकोसेरो, चरा",words:pickW("rangsila","kisya","bankar","lukurdham","gwa","mim","rhang")},
+ {id:"u19",title:"Little creatures",np:"साना जीव",desc:"Frog, butterfly, fly, crab, louse",npd:"भ्यागुतो, पुतली, झिँगा, गँगटो, जुम्रा",words:pickW("rogotyak","mapilap","jimha","ray","gheras")},
+ {id:"u20",title:"Body, part 2",np:"शरीर, भाग २",desc:"Hair, tongue, stomach, blood, bone",npd:"कपाल, जिब्रो, पेट, रगत, हड्डी",words:pickW("michham","melek","mituk","mihyu","rus","ghunda","sin")},
+ {id:"u21",title:"On the move",np:"हिँडडुल",desc:"Walk, run, climb, carry, arrive",npd:"हिँड्नु, दगुर्नु, चढ्नु, बोक्नु, आइपुग्नु",hard:true,words:pickW("hwani","kherni","kalni","buki","bhog","tahrah","khyoh")},
+ {id:"u22",title:"Doing things",np:"काम गर्ने",desc:"Do, wash, sew, build, give, help",npd:"गर्नु, धुनु, सिउनु, बनाउनु, दिनु, सहयोग",hard:true,words:pickW("jatki","hurki","rup","khas","yah","dus","loh")},
+ {id:"u23",title:"Looking & finding",np:"हेर्ने र खोज्ने",desc:"Look, search, meet, gaze, stare",npd:"हेर्नु, खोज्नु, भेट्नु, टोलाउनु",hard:true,words:pickW("oski","paki","lenki","lotna oski","kat takei oski","aarchyuhwar oski")},
+ {id:"u24",title:"Mind & feelings",np:"मन र भावना",desc:"Cry, forget, know, try, can",npd:"रुनु, बिर्सनु, ज्ञान, प्रयास, सक्नु",hard:true,words:pickW("rapki","mhyak","mamyakni","miwharh","langghan","hyok","ganh")},
+ {id:"u25",title:"Describing, part 2",np:"वर्णन, भाग २",desc:"Long, deep, fat, thin, sharp, dirty",npd:"लामो, गहिरो, मोटो, पातलो, धारिलो, फोहोर",hard:true,words:pickW("lhotchyo","lupchyo","deschyo","rutchyo","retchyo","nhamchyo","rischyo","mhinhchyo")},
+ {id:"u26",title:"Nature",np:"प्रकृति",desc:"Leaf, rainbow, night, ground, bud",npd:"पात, इन्द्रेणी, रात, जमिन, कोपिला",hard:true,words:pickW("lha","yanbhu","nambi","jha","bir","lisara","dunchyo")},
+ {id:"u27",title:"Time & amount",np:"समय र मात्रा",desc:"Month, hour, fifty, a little, full",npd:"महिना, घण्टा, पचास, अलिअलि, भरिएको",hard:true,words:pickW("sahak","ghanta","parchhas","chesches","bhori","mekher")},
+ {id:"u28",title:"Magar culture",np:"मगर संस्कृति",desc:"Kaura dance, custom, necklace, skirt",npd:"कौरा नाच, चलन, कण्ठमाला, गुन्यू",hard:true,words:pickW("karuha","syah","rewas","kanthmala","gunya","mhan","bil","goh")},
+ {id:"u29",title:"Stories & writing",np:"कथा र लेखन",desc:"Story, folk tale, poem, pen, name",npd:"कथा, लोककथा, कविता, कलम, नाम",hard:true,words:pickW("ahan","ngerahan","rilhing","mirik","rikma","myarmin","kura")},
+ {id:"u30",title:"Home & daily life",np:"घर र दैनिक जीवन",desc:"Meat, medicine, drink, play, outside",npd:"मासु, औषधि, पिउनु, खेल्नु, बाहिर",hard:true,words:pickW("sya","usa","ga","geski","bahire","chyak","lis")});
 const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2].filter((w,i,a)=>a.indexOf(w)===i);
 const isVerb=w=>/नु$/.test(w[2].split(" / ")[0]);
 const vars=t=>t.split(/\s*\/\s*|,\s*/).map(x=>x.replace(/\(.*?\)/g,"").replace(/^to /,"").trim().toLowerCase()).filter(Boolean);
@@ -1338,7 +1385,8 @@ function openForm(o){
   if(!item.roman&&!item.dev){err.textContent=T("Write the Magar word first.","पहिले मगर शब्द लेख्नुहोस्।");return}
   if(!item.ne&&!item.en){err.textContent=T("Add a Nepali or English meaning.","नेपाली वा अङ्ग्रेजी अर्थ थप्नुहोस्।");return}
   if(fix&&item.roman===w[0]&&item.dev===w[3]&&item.ne===w[2]&&item.en===w[1]&&!item.note){err.textContent=T("Nothing was changed.","केही बदलिएन।");return}
-  if(!DB||!UID){err.textContent=T("Suggestions can be sent only from the shared app while signed in.","सुझाव साझा एपबाट साइन इन गरेर मात्र पठाउन सकिन्छ।");return}
+  if(!DB||!UID){$("fsend").disabled=true;err.textContent=T("Sending…","पठाउँदै…");const how=await sendPublic(item);
+   box.querySelector(".sheetp").innerHTML=`<h2 style="font-size:26px">${T("Thank you!","धन्यवाद!")}</h2><p>${thanksMsg(how)}</p><button class="btn" id="fdone">${T("Done","ठीक छ")}</button>`;$("fdone").onclick=close;return}
   $("fsend").disabled=true;
   try{const ref=DB.doc("suggestions/"+UID);const cur=await ref.get();const items=(cur.exists&&Array.isArray((cur.data()||{}).items))?cur.data().items.slice():[];
    items.push(item);await ref.set({items});
@@ -1385,7 +1433,7 @@ function wordList(){
 }
 
 /* ---------- lesson builder ---------- */
-function buildSteps(words,pool,review){
+function buildSteps(words,pool,review,hard){
  const steps=[],mc=(w,dir)=>{const ok=o=>o!==w&&o[0]!==w[0]&&o[3]!==w[3];const others=[...shuffle(words.filter(ok)),...shuffle(pool.filter(o=>ok(o)&&!words.includes(o)))].filter((o,i,a)=>a.findIndex(x=>x[0]===o[0])===i).slice(0,3);
   return{t:"mc",w,dir,opts:shuffle([w,...others])}};
  if(!review){
@@ -1397,14 +1445,15 @@ function buildSteps(words,pool,review){
  steps.push({t:"match",ws:shuffle(words).slice(0,5)});
  shuffle(words).slice(0,2).forEach(w=>{const m=mc(w,"m2e");steps.push({t:"lis",w,opts:m.opts})});
  shuffle(words).slice(0,2).forEach((w,i)=>{const o=i?shuffle(words.filter(x=>x!==w&&x[1]!==w[1]))[0]||w:w;steps.push({t:"tf",w,shown:o,truth:o===w})});
- shuffle(words).slice(0,2).forEach(w=>steps.push({t:"type",w}));
+ shuffle(words).slice(0,hard?3:2).forEach(w=>steps.push({t:"type",w}));
+ shuffle(words.filter(w=>/^[a-z]{3,9}$/.test(w[0]))).slice(0,hard?2:1).forEach(w=>steps.push({t:"scr",w,tiles:shuffle(w[0].split(""))}));
  shuffle(words).slice(0,review?6:3).forEach((w,i)=>steps.push(mc(w,i%2?"m2e":"e2m")));
  return steps;
 }
 function startLesson(i){
  const review=i<0,pool=allWords();
  const words=review?shuffle(COURSE.filter(u=>S.done[u.id]).flatMap(u=>u.words)).slice(0,8):COURSE[i].words;
- L={i,steps:buildSteps(words,pool,review),k:0,right:0,wrong:0,ans:null,checked:false,title:review?T("Practice","अभ्यास"):T(COURSE[i].title,COURSE[i].np)};
+ L={i,steps:buildSteps(words,pool,review,!review&&COURSE[i].hard),k:0,right:0,wrong:0,ans:null,checked:false,title:review?T("Practice","अभ्यास"):T(COURSE[i].title,COURSE[i].np)};
  step();
 }
 function shell(inner){
@@ -1426,6 +1475,16 @@ function step(){
  if(L.k>=L.steps.length)return finish();
  const s=L.steps[L.k];L.ans=null;L.checked=false;
  if(s.t==="akq")return akStep(s);
+ if(s.t==="scr"){
+  const pick=[];
+  shell(`<h2 class="q">${T("Spell the Magar word for","यसको मगर शब्द बनाउनुहोस्")}: ${esc(meanTxt(s.w))}</h2><div class="scr-ans" id="sa" aria-live="polite"></div><div class="scr-tiles" id="st">${s.tiles.map((c,j)=>`<button class="tile scr-t" data-j="${j}">${esc(c)}</button>`).join("")}</div>`);
+  const draw=()=>{$("sa").innerHTML=pick.length?pick.map((j,n)=>`<button class="tile scr-t" data-n="${n}">${esc(s.tiles[j])}</button>`).join(""):`<span class="small">${T("Tap the letters in order","अक्षर क्रमैसँग थिच्नुहोस्")}</span>`;
+   document.querySelectorAll("#st .scr-t").forEach(b=>b.disabled=pick.includes(+b.dataset.j));
+   foot("","","",T("Check","जाँच्नुहोस्"),check,pick.length<s.tiles.length)};
+  const check=()=>{if(L.checked)return;L.checked=true;const ok=pick.map(j=>s.tiles[j]).join("")===s.w[0];result(ok,s.w)};
+  $("st").onclick=e=>{const b=e.target.closest(".scr-t");if(!b||L.checked||b.disabled)return;pick.push(+b.dataset.j);draw()};
+  $("sa").onclick=e=>{const b=e.target.closest(".scr-t");if(!b||L.checked)return;pick.splice(+b.dataset.n,1);draw()};
+  draw();return}
  if(s.t==="lis"){
   shell(`<h2 class="q">${T("Listen and choose the meaning","सुन्नुहोस् र अर्थ छान्नुहोस्")}</h2><div class="lisq"><button class="lisbtn" id="lisp" aria-label="${T("Play again","फेरि सुन्नुहोस्")}">${I.spk}</button><span class="small">${T("Tap to hear it again","फेरि सुन्न थिच्नुहोस्")}</span></div>
    <div class="opts" id="opts">${s.opts.map((o,j)=>`<button class="opt" data-j="${j}">${mean(o)}</button>`).join("")}</div>`);
@@ -1507,9 +1566,9 @@ function result(ok,w,txt){
  if(w){L.seen=L.seen||new Set();if(!L.seen.has(w)){L.seen.add(w);srsMark(w,ok)}}
  ok?L.right++:(L.wrong++,L.steps.push(L.steps[L.k]));
  {const qm=document.querySelector(".qrow .mascot");if(qm){qm.classList.remove("talk");qm.classList.add(ok?"happy":"sad")}}
- L.combo=ok?(L.combo||0)+1:0;
+ L.combo=ok?(L.combo||0)+1:0;qRoll();if(L.combo>(S.qc||0))S.qc=L.combo;
  foot(ok?"good":"wrong",(L.combo>=3?`<span class="combo">${T(`${L.combo} in a row!`,`लगातार ${NUM(L.combo)} सही!`)}</span>`:"")+(ok?T(["Nice!","Correct!","Secha! (good)"],["राम्रो!","सही!","सेचा! (राम्रो)"])[Math.floor(Math.random()*3)]:T("Not quite","मिलेन")),
-  (txt??`${esc(w[0])} (${esc(w[3])}) = ${meanTxt(w)}`)+(w?spk(w[3],"mg","sm"):""),T("Continue","अगाडि बढ्नुहोस्"),next);
+  (txt??`${esc(w[0])} (${esc(w[3])}) = ${meanTxt(w)}`)+(w?spk(w[3],"mg","sm")+(w[3]?fixBtn(w):""):""),T("Continue","अगाडि बढ्नुहोस्"),next);
 }
 function next(){L.k++;step()}
 function finish(){
@@ -1518,12 +1577,14 @@ function finish(){
  const gained=XP_PER+L.right*2;S.xp+=gained;S.dayXp+=gained;
  const t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
  if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
+ qRoll();S.ql=(S.ql||0)+1;let qbonus=0;if(S.qr!==t&&QUESTS().every(x=>x[1]>=x[2])){qbonus=15;S.qr=t;S.xp+=15;S.dayXp+=15}
  if(L.i>=0){S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv,fromAk=!!L.akk;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
  $("app").innerHTML=`${confetti()}<div class="done pop">
   <div class="burst"></div>${MASCOT("dance","big")}
   <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
   <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
+  ${qbonus?`<p class="qdone">${T("Daily quests complete! +15 bonus XP","दैनिक चुनौती पूरा! +१५ बोनस XP")}</p>`:""}
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
   <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
  document.querySelectorAll(".countup").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent="+"+Math.round(n*k*(2-k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
@@ -1539,7 +1600,73 @@ let INSTALL=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if($("cont"))home()});
 addEventListener("appinstalled",()=>{INSTALL=null;if($("cont"))home()});
 const installed=()=>{if(window.JhorleNative)return true;try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
-if(PUBLIC){const st=document.createElement("style");st.textContent=".fixb,#addw{display:none!important}";document.head.appendChild(st)}
+/* Public website: suggestions go to CONTRIB_URL (owner's inbox) when set; otherwise they wait in this browser's outbox. */
+const CONTRIB_URL="";
+const OUTBOX_KEY="jhorle-outbox";
+const outbox=()=>{try{return JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]")}catch(e){return[]}};
+const setOutbox=a=>{try{localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-30)))}catch(e){}};
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
+async function postContrib(rec){const r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});if(!r.ok)throw new Error("send "+r.status);return true}
+async function sendPublic(item,blob){
+ const rec={...item,app:"jhorle-web",ui:S.ui||"en"};
+ if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
+ if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){}}
+ const ob=outbox();ob.push(rec);setOutbox(ob);return "saved"}
+async function flushOutbox(){if(!CONTRIB_URL)return;const ob=outbox();if(!ob.length)return;const left=[];for(const r of ob){try{await postContrib(r)}catch(e){left.push(r)}}setOutbox(left)}
+addEventListener("online",()=>flushOutbox());
+function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
+const thanksMsg=(how,voice)=>how==="saved"?T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!"):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
+
+/* ---------- Contribute screen ---------- */
+function contrib(){
+ top0();
+ const list=q=>{q=(q||"").trim().toLowerCase();const hits=q?DICT.filter(w=>[w[0],w[1],w[2],w[3]].some(x=>(x||"").toLowerCase().includes(q))).slice(0,30):[];
+  return q&&!hits.length?`<p class="small">${T("Not found. Add it as a new word:","भेटिएन। नयाँ शब्दको रूपमा थप्नुहोस्:")} <button class="btn sm" id="cnew2">${T("Add a new word","नयाँ शब्द थप्नुहोस्")}</button></p>`:
+  hits.map(w=>`<div class="w crow"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3]||"")}</span></b>${spk(w[3],"mg","sm")}</div><div class="wl2"><span>${esc(meanTxt(w))}</span>${fixBtn(w)}${audBtn(w)}</div></div>`).join("")};
+ $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Help the dictionary","शब्दकोशमा सहयोग")}</span>${NAV("help")}</header>
+ <div class="contrib">
+ <div class="chero">${MASCOT("talk","sm")}<div class="bubble"><b>${T("Do you speak Magar?","तपाईं मगर बोल्नुहुन्छ?")}</b><span>${T("Add words, correct mistakes and record your voice. Every suggestion is checked before it goes live.","शब्द थप्नुहोस्, गल्ती सच्याउनुहोस् र आफ्नो आवाज रेकर्ड गर्नुहोस्। हरेक सुझाव जाँचेर मात्र राखिन्छ।")}</span></div></div>
+ <div class="cgrid">
+  <button class="ccard" id="cnew"><i>${NI.help}</i><b>${T("Add a new word","नयाँ शब्द थप्नुहोस्")}</b><span>${T("A Magar word the app doesn't have yet","एपमा नभएको मगर शब्द")}</span></button>
+  <button class="ccard" id="cfix"><i>${NI.list}</i><b>${T("Correct a word","शब्द सच्याउनुहोस्")}</b><span>${T("Fix the spelling, meaning or Devanagari","हिज्जे, अर्थ वा देवनागरी सच्याउनुहोस्")}</span></button>
+  <button class="ccard" id="cvoice"><i>${I.spk}</i><b>${T("Record your voice","आफ्नो आवाज रेकर्ड गर्नुहोस्")}</b><span>${T("Say a word the way your family says it","परिवारले भनेजस्तै शब्द भन्नुहोस्")}</span></button>
+ </div>
+ <label class="fl" id="csearchl"><span>${T("Find a word to correct or record","सच्याउने वा रेकर्ड गर्ने शब्द खोज्नुहोस्")}</span><input id="csearch" class="inp" placeholder="${T("Type Magar, Nepali or English, e.g. water / पानी / di","मगर, नेपाली वा अङ्ग्रेजी लेख्नुहोस्, जस्तै पानी / di")}" autocomplete="off"></label>
+ <div class="words" id="cres"></div>
+ ${outbox().length?`<p class="small">${T(`${outbox().length} suggestion(s) saved on this device, waiting to be sent.`,`${NUM(outbox().length)} सुझाव यो उपकरणमा पठाउन बाँकी।`)}</p>`:""}
+ <p class="small" style="margin-bottom:40px">${T("By sending, you agree that your words and recordings may be used in Jhorle so others can learn Magar.","पठाएर, तपाईंका शब्द र रेकर्डिङ अरूलाई मगर सिकाउन Jhorle मा प्रयोग गर्न सहमत हुनुहुन्छ।")}</p></div>`;
+ $("back").onclick=home;
+ const go=()=>{$("cres").innerHTML=list($("csearch").value);const n2=$("cnew2");if(n2)n2.onclick=()=>openForm({kind:"new",en:$("csearch").value})};
+ $("csearch").oninput=go;
+ $("cnew").onclick=()=>openForm({kind:"new"});
+ $("cfix").onclick=$("cvoice").onclick=()=>{$("csearch").focus();$("csearchl").scrollIntoView({block:"center",behavior:"smooth"})};
+}
+
+/* ---------- Speed round: 60 seconds of quick choices ---------- */
+function speedRound(){
+ top0();$("foot").innerHTML="";
+ const learned=COURSE.filter(u=>S.done[u.id]).flatMap(u=>u.words),pool=learned.length>=6?learned:COURSE.slice(0,2).flatMap(u=>u.words),all=allWords();
+ let score=0,miss=0,end=0,timer=null,cur=null;
+ const q=()=>{const w=pool[Math.floor(Math.random()*pool.length)];const others=shuffle(all.filter(o=>o[0]!==w[0]&&o[1]!==w[1])).slice(0,3);cur={w,opts:shuffle([w,...others])};
+  $("sq").innerHTML=`<div class="big">${esc(w[0])}</div><div lang="ne" class="devw">${esc(w[3]||"")}</div>`;
+  $("so").innerHTML=cur.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(meanTxt(o))}</button>`).join("")};
+ const done=()=>{clearInterval(timer);const best=score>(S.best||0);if(best)S.best=score;rollDay();S.xp+=score;S.dayXp+=score;save();
+  $("app").innerHTML=`<div class="done pop">${score>=5?confetti():""}${MASCOT(score>=5?"dance":"happy","big")}<h1 style="font-size:40px">${T(`${score} right!`,`${NUM(score)} सही!`)}</h1>
+  <div class="stats"><div class="stat"><b>+${score}</b>XP</div><div class="stat"><b>${S.best||0}</b>${T("best","उत्कृष्ट")}</div></div>${best&&score?`<p class="qdone">${T("New best score!","नयाँ उत्कृष्ट अङ्क!")}</p>`:""}
+  <div class="row-btns" style="justify-content:center"><button class="btn" id="again">${T("Play again","फेरि खेल्नुहोस्")}</button><button class="btn ghost" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div></div>`;
+  $("again").onclick=speedRound;$("home").onclick=home};
+ $("app").innerHTML=`<div class="lesson speed"><div class="lhead"><button class="x" id="quit" aria-label="Quit">${I.x}</button><div class="tbar"><i id="st" style="animation-duration:60s"></i></div><b class="sscore" id="ss">0</b></div>
+  <div class="qrow">${MASCOT("talk","q","man","enter")}<div class="qbub"><h2 class="q">${T("What does it mean? Be quick!","यसको अर्थ के हो? छिटो!")}</h2></div></div>
+  <div class="tfq" id="sq"></div><div class="opts" id="so"></div></div>`;
+ $("quit").onclick=()=>{clearInterval(timer);home()};
+ q();end=performance.now()+60000;
+ timer=setInterval(()=>{if(performance.now()>=end)done()},250);
+ $("so").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const ok=cur.opts[+b.dataset.j]===cur.w;
+  document.querySelectorAll("#so .opt").forEach(x=>x.disabled=true);b.classList.add(ok?"ok":"bad");
+  if(!ok){miss++;const r=[...document.querySelectorAll("#so .opt")][cur.opts.indexOf(cur.w)];if(r)r.classList.add("ok")}else{score++;$("ss").textContent=score}
+  const m=document.querySelector(".qrow .mascot");if(m){m.classList.remove("talk","happy","sad","enter");void m.offsetWidth;m.classList.add(ok?"happy":"sad")}
+  setTimeout(()=>{if(performance.now()<end)q()},ok?280:900)};
+}
 
 /* ---------- Kham course (second variety) ----------
    From the ASJP Database and Chan's numeral database via Lexibank (CC BY 4.0) and English Wikipedia (CC BY-SA 4.0).
@@ -1694,7 +1821,7 @@ function advanced(){
  document.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>startAdv(+b.dataset.adv));
 }
 /* ---------- shared screen bits ---------- */
-const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["adv",T("Advanced","उच्च तह"),()=>advanced()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()]];
+const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["adv",T("Advanced","उच्च तह"),()=>advanced()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()],["help",T("Contribute","योगदान"),()=>contrib()]];
 const NAV=on=>`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
@@ -1903,14 +2030,17 @@ function openAudio(w){
  const close=()=>{stopRec();if(url)URL.revokeObjectURL(url);box.remove()};
  box.onclick=e=>{if(e.target===box)close()};$("fcancel").onclick=close;
  const got=async b=>{const err=$("ferr");err.textContent=T("Preparing…","तयार गर्दै…");
-  try{blob=await toWebm(b);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("aprev").innerHTML=`<audio controls src="${url}"></audio>`;err.textContent="";$("asend").disabled=false}
+  try{if(window.claude?.use)blob=await toWebm(b);else{if(b.size>1000000)throw new Error("long");blob=b}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("aprev").innerHTML=`<audio controls src="${url}"></audio>`;err.textContent="";$("asend").disabled=false}
   catch(e){err.textContent=e&&e.message==="long"?T("Please keep it under 30 seconds.","३० सेकेन्डभन्दा छोटो राख्नुहोस्।"):T("This file couldn't be read. Try another recording.","यो फाइल पढ्न सकिएन। अर्को रेकर्डिङ प्रयास गर्नुहोस्।")}};
  $("afile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)got(f)};
  $("arec").onclick=async e=>{const b=e.currentTarget;if(REC){stopRec();b.textContent=T("Record","रेकर्ड");return}
   try{await startRec(got);b.textContent=T("Stop","रोक्नुहोस्");setTimeout(()=>{if(REC){stopRec();b.textContent=T("Record","रेकर्ड")}},6000)}
   catch(_){$("ferr").textContent=T("Recording isn't allowed here. Record with your phone's voice recorder and choose the file instead.","यहाँ रेकर्ड गर्न मिलेन। फोनको भ्वाइस रेकर्डरले रेकर्ड गरेर फाइल छान्नुहोस्।");b.disabled=true}};
  $("asend").onclick=async()=>{const err=$("ferr");
-  if(!DB||!UID){err.textContent=T("Recordings can be sent only from the shared app while signed in.","रेकर्डिङ साझा एपबाट साइन इन गरेर मात्र पठाउन सकिन्छ।");return}
+  if(!DB||!UID){$("asend").disabled=true;err.textContent=T("Sending…","पठाउँदै…");
+   const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind:"audio",target:wkey(w),roman:w[0],dev:w[3],en:w[1],ne:w[2],variety:KHAMW.has(w)?"kham":"dhut",note:$("anote").value.trim(),at:new Date().toISOString(),status:"pending"};
+   const how=await sendPublic(item,blob);
+   box.querySelector(".sheetp").innerHTML=`<h2 style="font-size:26px">${T("Thank you!","धन्यवाद!")}</h2><p>${thanksMsg(how,true)}</p><button class="btn" id="fdone">${T("Done","ठीक छ")}</button>`;$("fdone").onclick=close;return}
   const assets=await window.claude.use("assets").catch(()=>null);
   if(!assets){err.textContent=T("Your access to this app doesn't allow uploads. Ask the owner for Contributor access.","यो एपमा अपलोड गर्ने अनुमति छैन। मालिकसँग Contributor पहुँच माग्नुहोस्।");return}
   $("asend").disabled=true;err.textContent=T("Sending…","पठाउँदै…");
@@ -1922,7 +2052,7 @@ function openAudio(w){
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-aud]");if(!b)return;e.stopPropagation();e.preventDefault();openAudio(findW(b.dataset.aud))},true);
 
-load();if(!["dhut","kham"].includes(S.dialect))S.dialect="dhut";setCourse();seedSrs();fit();home();initShared();
+load();if(!["dhut","kham"].includes(S.dialect))S.dialect="dhut";setCourse();seedSrs();fit();home();initShared();initInbox();
 window.claude?.hot?.snapshot?.(()=>S);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
