@@ -4,13 +4,14 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p site
-HEAD='<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle">'
+HEAD='<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle"><meta property="og:type" content="website"><meta property="og:site_name" content="Jhorle"><meta property="og:title" content="Jhorle: Learn Magar"><meta property="og:description" content="Speak Magar. Keep it alive. Free lessons, the Magar Akkha alphabet, a translator and practice games."><meta property="og:url" content="https://saroj010.github.io/jhorle/"><meta property="og:image" content="https://saroj010.github.io/jhorle/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="icon.svg" type="image/svg+xml">'
 { echo "$HEAD"; sed -n '1,/<\/style>/p' index.html; echo '</head><body>'; sed -n '/<\/style>/,$p' index.html | tail -n +2; echo '</body></html>'; } \
   | sed 's/^const PUBLIC=false;/const PUBLIC=true;/' | sed 's/^@media (min-width:720px),(min-width:430px) and (pointer:fine){$/@media (min-width:100000px){/' | sed "s/^const APPV=\"dev\";/const APPV=\"$(date +%Y.%m.%d-%H%M)\";/" > site/index.html
 grep -q '^const PUBLIC=true;' site/index.html
 cp icon.svg site/icon.svg
+cp og.jpg site/og.jpg
 cat > site/manifest.webmanifest <<'EOF'
-{"id":"./","name":"Jhorle: Learn Magar","short_name":"Jhorle","description":"Speak Magar. Keep it alive. Free Magar lessons.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f6f4ef","theme_color":"#0b6e4f",
+{"id":"./","name":"Jhorle: Learn Magar","short_name":"Jhorle","description":"Speak Magar. Keep it alive. Free Magar lessons.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f6f4ef","theme_color":"#0a7a4f",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
 EOF
 V=$(date +%Y%m%d%H%M)

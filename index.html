@@ -1,7 +1,7 @@
-<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle">
+<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle"><meta property="og:type" content="website"><meta property="og:site_name" content="Jhorle"><meta property="og:title" content="Jhorle: Learn Magar"><meta property="og:description" content="Speak Magar. Keep it alive. Free lessons, the Magar Akkha alphabet, a translator and practice games."><meta property="og:url" content="https://saroj010.github.io/jhorle/"><meta property="og:image" content="https://saroj010.github.io/jhorle/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Jhorle: Learn Magar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0e8f5d">
+<meta name="theme-color" content="#0a7a4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -454,10 +454,10 @@ h1,h2,h3,.disp{font-family:Nunito,Mukta,system-ui,sans-serif;letter-spacing:-.02
 .tfopts{grid-template-columns:1fr 1fr}.tfopts .opt{text-align:center;font-size:20px}
 
 /* ================= Theme 3: bright, rounded, game-like (original palette: emerald, marigold, sunset orange, sky) ================= */
-:root{--bg:#ffffff;--card:#ffffff;--ink:#26302b;--soft:#6b7570;--line:#e3e6e4;--green:#0e8f5d;--greend:#0a6b45;--green2:#e3f6ec;--gold:#ffb020;--gold2:#fff3d6;
+:root{--bg:#ffffff;--card:#ffffff;--ink:#26302b;--soft:#5c6661;--line:#e3e6e4;--green:#0a7a4f;--greend:#075a3a;--green2:#e3f6ec;--gold:#ffb020;--gold2:#fff3d6;
  --red:#e5483d;--red2:#ffe7e4;--t1:#eef8f2;--t2:#dff1e7;--t3:#c6e6d3;--brand:#e8641e;--sky:#2b9fe0;--sh:none}
-@supports (color:light-dark(red,red)){:root{--bg:light-dark(#ffffff,#121a16);--card:light-dark(#ffffff,#18231e);--ink:light-dark(#26302b,#eef3f0);--soft:light-dark(#6b7570,#a3b0a9);
- --line:light-dark(#e3e6e4,#2c3a33);--green:light-dark(#0e8f5d,#3fcf8e);--greend:light-dark(#0a6b45,#1f9a62);--green2:light-dark(#e3f6ec,#173a2a);--gold2:light-dark(#fff3d6,#3a2f12);
+@supports (color:light-dark(red,red)){:root{--bg:light-dark(#ffffff,#121a16);--card:light-dark(#ffffff,#18231e);--ink:light-dark(#26302b,#eef3f0);--soft:light-dark(#5c6661,#a3b0a9);
+ --line:light-dark(#e3e6e4,#2c3a33);--green:light-dark(#0a7a4f,#3fcf8e);--greend:light-dark(#075a3a,#1f9a62);--green2:light-dark(#e3f6ec,#173a2a);--gold2:light-dark(#fff3d6,#3a2f12);
  --red:light-dark(#e5483d,#ff8a80);--red2:light-dark(#ffe7e4,#3f1d1a);--t1:light-dark(#eef8f2,#14251d);--t2:light-dark(#dff1e7,#183024);--t3:light-dark(#c6e6d3,#1d3a2c);--brand:light-dark(#e8641e,#ff9a5c)}}
 body{font:600 17px/1.5 Nunito,Mukta,system-ui,sans-serif}
 h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:900;letter-spacing:-.015em}
@@ -698,6 +698,15 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .ccard i{width:36px;height:36px;display:block}.ccard i svg{width:100%;height:100%}.ccard b{font:900 19px Nunito,Mukta,sans-serif}.ccard span{color:var(--soft);font-size:15px}
 .ccard:hover{border-color:var(--green)}
 .foot .fixb{margin-left:6px}
+
+/* ===== polish pass 2026-12-07: contrast, focus, consistency ===== */
+.site .dl-nav button[aria-current=page]{color:#1a6fa6;color:light-dark(#1a6fa6,#8ccbf2)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
+.btn:focus-visible,.opt:focus-visible,.stone:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (min-width:820px){.site .stop[style*="--o:1"] .lab{left:auto;right:calc(50% + 52px);text-align:right}}
+@media (min-width:820px){.toast{left:50%;right:auto;width:min(560px,calc(100% - 32px));transform:translateX(-50%);text-align:center}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.ghost):not(:disabled),:root:not([data-theme=light]) .foot .btn{color:#06261a}:root:not([data-theme=light]) .foot.wrong .btn{color:#3a0d0a}:root:not([data-theme=light]) .ubanner{background:#13684a;box-shadow:0 4px 0 #0b4732}:root:not([data-theme=light]) .ubanner .btn{color:#13684a}:root:not([data-theme=light]) .wl-band{background-color:#13684a}}
+:root[data-theme=dark] .btn:not(.ghost):not(:disabled),:root[data-theme=dark] .foot .btn{color:#06261a}:root[data-theme=dark] .foot.wrong .btn{color:#3a0d0a}:root[data-theme=dark] .ubanner{background:#13684a;box-shadow:0 4px 0 #0b4732}:root[data-theme=dark] .ubanner .btn{color:#13684a}:root[data-theme=dark] .wl-band{background-color:#13684a}
 </style>
 </head><body>
 
@@ -911,7 +920,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.07-0407";
+const APPV="2026.12.07-0636";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -960,7 +969,7 @@ ${GREET()}
   <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${S.dayXp} / ${DAILY_GOAL} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
    <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
  ${questCard()}
- ${PUBLIC&&!installed()?`<div class="nudge inst"><span>${T("Get Jhorle on your phone: it works offline too.","Jhorle फोनमा राख्नुहोस्: इन्टरनेटबिना पनि चल्छ।")}</span><button class="btn" id="inst">${T("Install","इन्स्टल")}</button></div>`:""}
+ ${PUBLIC&&!installed()?`<div class="nudge inst"><span>${T("Get Jhorle on your phone: it works offline too.","Jhorle फोनमा राख्नुहोस्: इन्टरनेटबिना पनि चल्छ।")}</span><button class="btn" id="inst">${T("Install","इन्स्टल गर्नुहोस्")}</button></div>`:""}
   <div class="scard"><h3 class="ah">${T("Practice & more","अभ्यास र अरू")}</h3>
  <div class="hub">${(()=>{const due=dueList().length;return [["adv",T("Advanced grammar","उच्च तह व्याकरण"),T("Sentences, tenses, endings","वाक्य, काल, प्रत्यय")],["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
@@ -1394,7 +1403,7 @@ function openForm(o){
    items.push(item);await ref.set({items});
    box.querySelector(".sheetp").innerHTML=`<h2 style="font-size:26px">${T("Thank you!","धन्यवाद!")}</h2><p>${T("Your suggestion was sent for review. Once it is approved, everyone using the app will see it.","तपाईंको सुझाव जाँचका लागि पठाइयो। स्वीकृत भएपछि सबैले देख्नेछन्।")}</p><button class="btn" id="fok">${T("Done","ठीक छ")}</button>`;$("fok").onclick=close;
   }catch(e){$("fsend").disabled=false;
-   err.textContent=e&&e.code==="invalid_argument"?T("Your access to this app doesn't allow sending suggestions. Ask the owner for Contributor access.","यो एपमा सुझाव पठाउने अनुमति छैन। मालिकसँग Contributor पहुँच माग्नुहोस्।"):e&&e.code==="quota_exceeded"?T("The suggestion box is full right now.","सुझाव पेटी अहिले भरिएको छ।"):T("Couldn't send. Check your connection and try again.","पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।")}
+   err.textContent=e&&e.code==="invalid_argument"?T("Your access to this app doesn't allow sending suggestions. Ask the owner for Contributor access.","यो एपमा सुझाव पठाउने अनुमति छैन। मालिकसँग Contributor पहुँच माग्नुहोस्।"):e&&e.code==="quota_exceeded"?T("The suggestion box is full right now.","सुझाव-बाकस अहिले भरिएको छ।"):T("Couldn't send. Check your connection and try again.","पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।")}
  };
  $("from").focus();
 }
@@ -1464,7 +1473,7 @@ function shell(inner){
  if(qm)inner=`<div class="qrow">${MASCOT("talk","q",L.k%2?"wom":"man",L.k?"":"enter")}<div class="qbub"><h2 class="q">${qm[1]}</h2></div></div>`+inner.slice(qm[0].length);
  const p=L.k/L.steps.length*100;
  $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="quit" aria-label="Quit lesson">${I.x}</button>
-  <div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>${inner}</div>`;
+  <div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="${T("Lesson progress","पाठको प्रगति")}"><i style="width:${p}%"></i></div></div>${inner}</div>`;
  $("quit").onclick=e=>{const b=e.currentTarget;if(b.dataset.c)home();else{b.dataset.c=1;b.title="Tap again to quit";b.style.color="var(--red)"}};
 }
 function foot(state,title,msg,label,fn,disabled){
@@ -1479,7 +1488,7 @@ function step(){
  if(s.t==="akq")return akStep(s);
  if(s.t==="scr"){
   const pick=[];
-  shell(`<h2 class="q">${T("Spell the Magar word for","यसको मगर शब्द बनाउनुहोस्")}: ${esc(meanTxt(s.w))}</h2><div class="scr-ans" id="sa" aria-live="polite"></div><div class="scr-tiles" id="st">${s.tiles.map((c,j)=>`<button class="tile scr-t" data-j="${j}">${esc(c)}</button>`).join("")}</div>`);
+  shell(`<h2 class="q">${T("Spell the Magar word for","यसको मगर शब्द बनाउनुहोस्")}: ${meanTxt(s.w)}</h2><div class="scr-ans" id="sa" aria-live="polite"></div><div class="scr-tiles" id="st">${s.tiles.map((c,j)=>`<button class="tile scr-t" data-j="${j}">${esc(c)}</button>`).join("")}</div>`);
   const draw=()=>{$("sa").innerHTML=pick.length?pick.map((j,n)=>`<button class="tile scr-t" data-n="${n}">${esc(s.tiles[j])}</button>`).join(""):`<span class="small">${T("Tap the letters in order","अक्षर क्रमैसँग थिच्नुहोस्")}</span>`;
    document.querySelectorAll("#st .scr-t").forEach(b=>b.disabled=pick.includes(+b.dataset.j));
    foot("","","",T("Check","जाँच्नुहोस्"),check,pick.length<s.tiles.length)};
@@ -1619,12 +1628,21 @@ addEventListener("online",()=>flushOutbox());
 function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
 const thanksMsg=(how,voice)=>how==="saved"?T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!"):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
 
+
+/* keyboard shortcuts on lessons: Enter = Check/Continue, 1-9 = pick an answer */
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById("sheet"))return;
+ const tg=e.target,tn=tg&&tg.tagName;if(tn==="TEXTAREA"||tn==="SELECT"||tn==="INPUT"||tn==="A")return;
+ const go=document.getElementById("go");
+ if(e.key==="Enter"&&go&&!go.disabled&&tn!=="BUTTON"){e.preventDefault();go.click();return}
+ if(/^[1-9]$/.test(e.key)){const o=[...document.querySelectorAll("#opts .opt, #so .opt")].filter(b=>!b.disabled);const b=o[+e.key-1];if(b){e.preventDefault();b.click()}}
+});
 /* ---------- Contribute screen ---------- */
 function contrib(){
  top0();
  const list=q=>{q=(q||"").trim().toLowerCase();const hits=q?DICT.filter(w=>[w[0],w[1],w[2],w[3]].some(x=>(x||"").toLowerCase().includes(q))).slice(0,30):[];
   return q&&!hits.length?`<p class="small">${T("Not found. Add it as a new word:","भेटिएन। नयाँ शब्दको रूपमा थप्नुहोस्:")} <button class="btn sm" id="cnew2">${T("Add a new word","नयाँ शब्द थप्नुहोस्")}</button></p>`:
-  hits.map(w=>`<div class="w crow"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3]||"")}</span></b>${spk(w[3],"mg","sm")}</div><div class="wl2"><span>${esc(meanTxt(w))}</span>${fixBtn(w)}${audBtn(w)}</div></div>`).join("")};
+  hits.map(w=>`<div class="w crow"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3]||"")}</span></b>${spk(w[3],"mg","sm")}</div><div class="wl2"><span>${meanTxt(w)}</span>${fixBtn(w)}${audBtn(w)}</div></div>`).join("")};
  $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Help the dictionary","शब्दकोशमा सहयोग")}</span>${NAV("help")}</header>
  <div class="contrib">
  <div class="chero">${MASCOT("talk","sm")}<div class="bubble"><b>${T("Do you speak Magar?","तपाईं मगर बोल्नुहुन्छ?")}</b><span>${T("Add words, correct mistakes and record your voice. Every suggestion is checked before it goes live.","शब्द थप्नुहोस्, गल्ती सच्याउनुहोस् र आफ्नो आवाज रेकर्ड गर्नुहोस्। हरेक सुझाव जाँचेर मात्र राखिन्छ।")}</span></div></div>
@@ -1651,7 +1669,7 @@ function speedRound(){
  let score=0,miss=0,end=0,timer=null,cur=null;
  const q=()=>{const w=pool[Math.floor(Math.random()*pool.length)];const others=shuffle(all.filter(o=>o[0]!==w[0]&&o[1]!==w[1])).slice(0,3);cur={w,opts:shuffle([w,...others])};
   $("sq").innerHTML=`<div class="big">${esc(w[0])}</div><div lang="ne" class="devw">${esc(w[3]||"")}</div>`;
-  $("so").innerHTML=cur.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(meanTxt(o))}</button>`).join("")};
+  $("so").innerHTML=cur.opts.map((o,j)=>`<button class="opt" data-j="${j}">${meanTxt(o)}</button>`).join("")};
  const done=()=>{clearInterval(timer);const best=score>(S.best||0);if(best)S.best=score;rollDay();S.xp+=score;S.dayXp+=score;save();
   $("app").innerHTML=`<div class="done pop">${score>=5?confetti():""}${MASCOT(score>=5?"dance":"happy","big")}<h1 style="font-size:40px">${T(`${score} right!`,`${NUM(score)} सही!`)}</h1>
   <div class="stats"><div class="stat"><b>+${score}</b>XP</div><div class="stat"><b>${S.best||0}</b>${T("best","उत्कृष्ट")}</div></div>${best&&score?`<p class="qdone">${T("New best score!","नयाँ उत्कृष्ट अङ्क!")}</p>`:""}
@@ -1780,7 +1798,7 @@ function startBuilder(){const all=shuffle([...SENTS.map(x=>[x[0],x[1],x[2],x[3],
 const sentMean=x=>S.ui==="np"?x[2]:x[1];
 function advStep(s){
  if(s.t==="rule"){const u=s.u;
-  shell(`<h2 class="q">${T(u.title,u.np)}</h2><div class="rulec pop"><span class="chip">${T("draft · needs native review","मस्यौदा · मातृभाषीको जाँच बाकी")}</span>
+  shell(`<h2 class="q">${T(u.title,u.np)}</h2><div class="rulec pop"><span class="chip">${T("draft · needs native review","मस्यौदा · मातृभाषीको जाँच बाँकी")}</span>
    <ul>${(S.ui==="np"?u.rnp:u.rule).map(r=>`<li>${r}</li>`).join("")}</ul>
    <div class="rex">${u.s.slice(0,3).map(x=>`<div><b>${esc(x[0])}</b>${spk(x[3],"mg","sm")}<span lang="ne">${esc(x[3])}</span><small>${esc(x[1])} · ${esc(x[2])}</small></div>`).join("")}</div></div>`);
   foot("","","",T("Start practice","अभ्यास सुरु"),next);return}
@@ -1854,7 +1872,7 @@ function cards(words,title){
    $("again").onclick=()=>cards(shuffle(words.filter((w,i,a)=>a.indexOf(w)===i)),title);$("bk").onclick=decks;return}
   const w=words[k];
   $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button>
-   <div class="bar" role="progressbar" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="${words.length}"><i style="width:${k/words.length*100}%"></i></div></div>
+   <div class="bar" role="progressbar" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="${words.length}" aria-label="${T("Progress","प्रगति")}"><i style="width:${k/words.length*100}%"></i></div></div>
    <div class="fc pop ${flipped?"flip":""}" id="fc" role="button" tabindex="0" aria-label="${T("Flip card","कार्ड पल्टाउनुहोस्")}">
     <span class="chip">${T("needs native review","मातृभाषीको जाँच बाँकी")}</span>
     <div class="bigrow"><div class="big">${esc(w[0])}</div>${spk(w[3],"mg","lg")}</div><div class="devw" lang="ne">${esc(w[3])}</div>
