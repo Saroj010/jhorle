@@ -1895,7 +1895,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if($("co
 addEventListener("appinstalled",()=>{INSTALL=null;if($("cont"))home()});
 const installed=()=>{if(window.JhorleNative)return true;try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 /* Public website: suggestions go to CONTRIB_URL (owner's inbox) when set; otherwise they wait in this browser's outbox. */
-const CONTRIB_URL="https://script.google.com/macros/s/AKfycby6TgMjIJuEallJIAIyaNAZ4lGsfWOHxA3_qbV1apAVzoSc8G560naOOTyvrkowAaMVQQ/exec";
+const CONTRIB_URL="https://script.google.com/macros/s/AKfycbzsiDxl0LByK7du9yOrOQhMxe0PnRr8k_Aiohsy7s_xpiw9oSe7kUF8GvU6Sh9LLNg7Aw/exec";
 const OUTBOX_KEY="jhorle-outbox";
 const outbox=()=>{try{return JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]")}catch(e){return[]}};
 const setOutbox=a=>{try{localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-30)))}catch(e){}};
