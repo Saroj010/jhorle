@@ -1906,7 +1906,8 @@ async function sendPublic(item,blob){
  if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
  if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){}}
  const ob=outbox();ob.push(rec);setOutbox(ob);return "saved"}
-async function flushOutbox(){if(!CONTRIB_URL)return;const ob=outbox();if(!ob.length)return;const left=[];for(const r of ob){try{await postContrib(r)}catch(e){left.push(r)}}setOutbox(left)}
+let FLUSHING=null;
+function flushOutbox(){if(!CONTRIB_URL)return Promise.resolve(0);if(FLUSHING)return FLUSHING;FLUSHING=(async()=>{const ob=outbox();if(!ob.length)return 0;const left=[];for(const r of ob){try{await postContrib(r)}catch(e){left.push(r)}}const now=outbox().filter(x=>!ob.includes(x)&&!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
 addEventListener("online",()=>flushOutbox());
 function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
 const thanksMsg=(how,voice)=>how==="saved"?T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!"):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
@@ -1936,9 +1937,12 @@ function contrib(){
  </div>
  <label class="fl" id="csearchl"><span>${T("Find a word to correct or record","सच्याउने वा रेकर्ड गर्ने शब्द खोज्नुहोस्")}</span><input id="csearch" class="inp" placeholder="${T("Type Magar, Nepali or English, e.g. water / पानी / di","मगर, नेपाली वा अङ्ग्रेजी लेख्नुहोस्, जस्तै पानी / di")}" autocomplete="off"></label>
  <div class="words" id="cres"></div>
- ${outbox().length?`<p class="small">${T(`${outbox().length} suggestion(s) saved on this device, waiting to be sent.`,`${NUM(outbox().length)} सुझाव यो उपकरणमा पठाउन बाँकी।`)}</p>`:""}
+ ${outbox().length?`<p class="small" id="obox">${T(`${outbox().length} suggestion(s) saved on this device, waiting to be sent.`,`${NUM(outbox().length)} सुझाव यो उपकरणमा पठाउन बाँकी।`)} ${CONTRIB_URL?`<button class="btn sm" id="obsend">${T("Send now","अहिले पठाउनुहोस्")}</button>`:""}</p>`:""}
  <p class="small" style="margin-bottom:40px">${T("By sending, you agree that your words and recordings may be used in Jhorle so others can learn Magar.","पठाएर, तपाईंका शब्द र रेकर्डिङ अरूलाई मगर सिकाउन Jhorle मा प्रयोग गर्न सहमत हुनुहुन्छ।")}</p></div>`;
  $("back").onclick=home;
+ const obs=$("obsend");if(obs)obs.onclick=async()=>{obs.disabled=true;obs.textContent=T("Sending…","पठाउँदै…");const sent=await flushOutbox();const left=outbox().length;
+  $("obox").textContent=left?T(`${sent} sent. ${left} could not be sent yet: check your internet and try again.`,`${NUM(sent)} पठाइयो। ${NUM(left)} पठाउन सकिएन: इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।`):T(`All ${sent} suggestion(s) were sent. Thank you!`,`सबै ${NUM(sent)} सुझाव पठाइयो। धन्यवाद!`);
+  if(left){const b=document.createElement("button");b.className="btn sm";b.id="obsend";b.textContent=T("Try again","फेरि प्रयास");$("obox").append(" ",b);b.onclick=()=>contrib()}};
  const go=()=>{$("cres").innerHTML=list($("csearch").value);const n2=$("cnew2");if(n2)n2.onclick=()=>openForm({kind:"new",en:$("csearch").value})};
  $("csearch").oninput=go;
  $("cnew").onclick=()=>openForm({kind:"new"});
