@@ -1917,13 +1917,15 @@ let SEND_ERR="";
 async function sendPublic(item,blob){
  const rec={...item,app:"jhorle-web",ui:S.ui||"en"};
  if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
+ // A new recording for a word replaces any older take of the same word still waiting on this device.
+ if(rec.kind==="audio"&&rec.target){const ob0=outbox(),keep=ob0.filter(o=>!(o.kind==="audio"&&o.target===rec.target));if(keep.length!==ob0.length)setOutbox(keep)}
  SEND_ERR="";if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){SEND_ERR=e.message||"error"}}
  const ob=outbox();ob.push(rec);setOutbox(ob);return "saved"}
 let FLUSHING=null;
 let FLUSH_ERR="";
 function flushOutbox(onStep){if(!CONTRIB_URL)return Promise.resolve(0);if(FLUSHING)return FLUSHING;FLUSHING=(async()=>{const ob=outbox();if(!ob.length)return 0;const left=[];FLUSH_ERR="";let i=0;
  for(const r of ob){i++;if(onStep)onStep(i,ob.length);if(left.length>=3&&left.length===i-1){left.push(r);continue}try{await postContrib(r)}catch(e){left.push(r);FLUSH_ERR=e.message}}
- const now=outbox().filter(x=>!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
+ const cur=outbox(),now=cur.filter(x=>!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.filter(x=>cur.some(c=>c.id===x.id)).concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
 addEventListener("online",()=>flushOutbox());
 function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
 const errWhy=e=>!e?"":e==="timeout"?T("The inbox took too long to answer.","सुझाव-बाकसले जवाफ दिन धेरै समय लगायो।"):e==="network"?T("The inbox could not be reached.","सुझाव-बाकसमा पुग्न सकिएन।"):e==="not-json"?T("The inbox answered with an error page.","सुझाव-बाकसले त्रुटि पेज देखायो।"):T(`The inbox said: ${e}.`,`सुझाव-बाकस: ${e}।`);
@@ -2360,7 +2362,7 @@ function openAudio(w){
  ($("phone")&&getComputedStyle($("phone")).display!=="contents"?$("phone"):document.body).appendChild(box);
  const close=()=>{stopRec();if(url)URL.revokeObjectURL(url);box.remove()};
  box.onclick=e=>{if(e.target===box)close()};$("fcancel").onclick=close;
- const got=async b=>{const err=$("ferr");err.textContent=T("Preparing…","तयार गर्दै…");
+ const got=async b=>{const err=$("ferr");if(!err||!box.isConnected)return;err.textContent=T("Preparing…","तयार गर्दै…");
   try{if(window.claude?.use)blob=await toWebm(b);else{if(b.size>1000000)throw new Error("long");blob=b}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("aprev").innerHTML=`<audio controls src="${url}"></audio>`;err.textContent="";$("asend").disabled=false}
   catch(e){err.textContent=e&&e.message==="long"?T("Please keep it under 30 seconds.","३० सेकेन्डभन्दा छोटो राख्नुहोस्।"):T("This file couldn't be read. Try another recording.","यो फाइल पढ्न सकिएन। अर्को रेकर्डिङ प्रयास गर्नुहोस्।")}};
  $("afile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)got(f)};
