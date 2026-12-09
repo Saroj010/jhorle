@@ -28,6 +28,8 @@ function folder_() {
   return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);
 }
 const clip_ = (v, n) => String(v == null ? '' : v).slice(0, n || 300);
+/** Run this once from the editor (select "authorize" and press Run) to grant Sheet + Drive access. */
+function authorize() { sheet_(); folder_(); }
 const out_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 function doPost(e) {
@@ -44,11 +46,16 @@ function doPost(e) {
       if (!d.audio || d.audio.length > MAX_AUDIO_B64) return out_({ ok: false, error: 'audio too large' });
       const type = /^(audio|video)\/[a-z0-9.+-]+$/.test(d.audioType || '') ? d.audioType : 'audio/webm';
       const name = (clip_(d.roman, 40) || 'word') + '-' + id + (/mp4|m4a|aac/.test(type) ? '.m4a' : /ogg/.test(type) ? '.ogg' : '.webm');
-      const blob = Utilities.newBlob(Utilities.base64Decode(d.audio), type, name);
-      const f = folder_().createFile(blob);
-      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      fileId = f.getId();
-      link = f.getUrl();
+      try {
+        const blob = Utilities.newBlob(Utilities.base64Decode(d.audio), type, name);
+        const f = folder_().createFile(blob);
+        fileId = f.getId();
+        link = f.getUrl();
+        try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (shareErr) { link += ' (not shared: ' + shareErr + ')'; }
+      } catch (driveErr) {
+        // Keep the suggestion even if Drive fails, and show why in the Voice file column.
+        link = 'Drive error: ' + clip_(driveErr, 200);
+      }
     }
     sh.appendRow([new Date(), id, d.kind, 'pending', clip_(d.roman, 80), clip_(d.dev, 80), clip_(d.en, 200), clip_(d.ne, 200),
       clip_(d.variety, 20), clip_(d.target, 80), d.was ? clip_(JSON.stringify(d.was), 300) : '', clip_(d.note, 500), clip_(d.ui, 5), link, fileId]);
