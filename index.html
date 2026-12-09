@@ -966,7 +966,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0418";
+const APPV="2026.12.09-0434";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1004,7 +1004,7 @@ ${GREET()}
   <button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
  ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
  <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
- ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bajai","tegran")}<div class="tecap"><b>${T("Grandma is waiting at the end of the trail","बाटोको अन्त्यमा हजुरआमा पर्खिरहनुहुन्छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
+ ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
  <div class="row-btns qlinks"><button class="btn ghost" id="trn">${T("Translate","अनुवाद")}</button>
   <button class="btn ghost" id="abc">${T("Alphabet","वर्णमाला")}</button>
   <button class="btn ghost" id="list">${T("Word list","शब्दसूची")}</button>
@@ -1999,7 +1999,7 @@ const CULTURE=[
  {t:"Bara and Athara Magarat",img:"scene-terraces",np:"बारह र अठार मगरात",en:"In history, the Magar homeland was described as two regions: the Bara (12) Magarat in the central hills and the Athara (18) Magarat in the west, home of the Kham Magars. A famous Magar patriot, Lakhan Thapa Magar, is honoured in Nepal as a national hero.",ne:"इतिहासमा मगर भूमिलाई दुई क्षेत्रमा बाँडिन्थ्यो: मध्य पहाडको बारह मगरात र पश्चिमको अठार मगरात, जहाँ खाम मगरहरू बस्छन्। मगर देशभक्त लखन थापा मगरलाई नेपालमा राष्ट्रिय विभूतिका रूपमा सम्मान गरिन्छ।",words:["lis"]},
  {t:"Clans",img:"scene-gathering",np:"थर",en:"Magars are often grouped into seven main clans: Ale, Budha, Gharti, Pun, Rana, Roka and Thapa. Each has many sub-clans, and elders in each village know the local ones best.",ne:"मगरहरूलाई प्रायः सात मुख्य थरमा राखिन्छ: आले, बुढा, घर्ती, पुन, राना, रोका र थापा। हरेक थरका धेरै उपथर छन्, र गाउँका पाका मानिसलाई स्थानीय उपथर राम्रोसँग थाहा हुन्छ।",words:[]},
  {t:"Songs and dances",img:"scene-festival",np:"गीत र नाच",en:"Kaura (karuha) is a lively Magar dance with the madal drum. Sorathi is a dance-drama performed in Magar villages, and Salaijo is a call-and-answer folk song. Ask elders which ones your village knows: the words and tunes vary from place to place.",ne:"कौरा (कारुहा) मादलसँग नाचिने रमाइलो मगर नाच हो। सोरठी मगर गाउँमा देखाइने नाच-नाटक हो, र सलैजो दोहोरी शैलीको लोकगीत हो। तपाईंको गाउँमा कुन चल्छ, पाका मानिसलाई सोध्नुहोस्: शब्द र लय ठाउँअनुसार फरक हुन्छ।",words:["karuha","syah","bahat"]},
- {t:"Family words",img:"bajai",np:"नाताका शब्द",en:"Magar has its own words for family. Older and younger relatives often have different words, like in Nepali.",ne:"मगर भाषामा नाताका आफ्नै शब्द छन्। नेपालीमा जस्तै जेठा र कान्छा नातेदारका लागि बेग्लै शब्द हुन्छन्।",words:["mai","boi","dajeko","dai","bhaya","nani","nini","baje","mija"]},
+ {t:"Family words",img:"scene-home",np:"नाताका शब्द",en:"Magar has its own words for family. Older and younger relatives often have different words, like in Nepali.",ne:"मगर भाषामा नाताका आफ्नै शब्द छन्। नेपालीमा जस्तै जेठा र कान्छा नातेदारका लागि बेग्लै शब्द हुन्छन्।",words:["mai","boi","dajeko","dai","bhaya","nani","nini","baje","mija"]},
  {t:"Dress and jewellery",img:"maya",np:"पहिरन र गहना",en:"Traditional dress differs by area. Women's jewellery often includes gold or silver earrings, nose rings and coin or bead necklaces. Men may wear a wrap-around kachhad with a vest. Ask your family for the names they use.",ne:"परम्परागत पहिरन ठाउँअनुसार फरक हुन्छ। महिलाका गहनामा प्रायः सुन वा चाँदीका कानका गहना, नाकको गहना र असर्फी वा पोतेको माला हुन्छ। पुरुषले कछाड र भोटो लगाउन सक्छन्। तपाईंको परिवारले के भन्छ, सोध्नुहोस्।",words:["kanthmala"]}
 ];
 function culture(){

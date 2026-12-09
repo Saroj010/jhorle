@@ -1,5 +1,5 @@
 // Offline cache for the Jhorle website. The version changes on every build.
-const CACHE = "jhorle-site-202612090418";
+const CACHE = "jhorle-site-202612090434";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-180.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(
