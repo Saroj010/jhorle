@@ -1900,14 +1900,21 @@ const OUTBOX_KEY="jhorle-outbox";
 const outbox=()=>{try{return JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]")}catch(e){return[]}};
 const setOutbox=a=>{try{localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-30)))}catch(e){}};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
-async function postContrib(rec){const r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});if(!r.ok)throw new Error("send "+r.status);let j=null;try{j=await r.json()}catch(e){}if(j&&j.ok===false&&!/bad request|too large/.test(j.error||""))throw new Error(j.error||"inbox error");return true}
+async function postContrib(rec){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);let r,txt;
+ try{r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec),signal:ac.signal,redirect:"follow"});txt=await r.text()}
+ catch(e){throw new Error(e&&e.name==="AbortError"?"timeout":"network")}finally{clearTimeout(tm)}
+ if(!r.ok)throw new Error("http "+r.status);let j=null;try{j=JSON.parse(txt)}catch(e){throw new Error("not-json")}
+ if(j&&j.ok)return true;if(j&&/bad request|too large/.test(j.error||""))return true;throw new Error("inbox: "+((j&&j.error)||"error"))}
 async function sendPublic(item,blob){
  const rec={...item,app:"jhorle-web",ui:S.ui||"en"};
  if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
  if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){}}
  const ob=outbox();ob.push(rec);setOutbox(ob);return "saved"}
 let FLUSHING=null;
-function flushOutbox(){if(!CONTRIB_URL)return Promise.resolve(0);if(FLUSHING)return FLUSHING;FLUSHING=(async()=>{const ob=outbox();if(!ob.length)return 0;const left=[];for(const r of ob){try{await postContrib(r)}catch(e){left.push(r)}}const now=outbox().filter(x=>!ob.includes(x)&&!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
+let FLUSH_ERR="";
+function flushOutbox(onStep){if(!CONTRIB_URL)return Promise.resolve(0);if(FLUSHING)return FLUSHING;FLUSHING=(async()=>{const ob=outbox();if(!ob.length)return 0;const left=[];FLUSH_ERR="";let i=0;
+ for(const r of ob){i++;if(onStep)onStep(i,ob.length);if(left.length>=3&&left.length===i-1){left.push(r);continue}try{await postContrib(r)}catch(e){left.push(r);FLUSH_ERR=e.message}}
+ const now=outbox().filter(x=>!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
 addEventListener("online",()=>flushOutbox());
 function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
 const thanksMsg=(how,voice)=>how==="saved"?T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!"):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
@@ -1940,8 +1947,10 @@ function contrib(){
  ${outbox().length?`<p class="small" id="obox">${T(`${outbox().length} suggestion(s) saved on this device, waiting to be sent.`,`${NUM(outbox().length)} सुझाव यो उपकरणमा पठाउन बाँकी।`)} ${CONTRIB_URL?`<button class="btn sm" id="obsend">${T("Send now","अहिले पठाउनुहोस्")}</button>`:""}</p>`:""}
  <p class="small" style="margin-bottom:40px">${T("By sending, you agree that your words and recordings may be used in Jhorle so others can learn Magar.","पठाएर, तपाईंका शब्द र रेकर्डिङ अरूलाई मगर सिकाउन Jhorle मा प्रयोग गर्न सहमत हुनुहुन्छ।")}</p></div>`;
  $("back").onclick=home;
- const obs=$("obsend");if(obs)obs.onclick=async()=>{obs.disabled=true;obs.textContent=T("Sending…","पठाउँदै…");const sent=await flushOutbox();const left=outbox().length;
-  $("obox").textContent=left?T(`${sent} sent. ${left} could not be sent yet: check your internet and try again.`,`${NUM(sent)} पठाइयो। ${NUM(left)} पठाउन सकिएन: इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।`):T(`All ${sent} suggestion(s) were sent. Thank you!`,`सबै ${NUM(sent)} सुझाव पठाइयो। धन्यवाद!`);
+ const obs=$("obsend");if(obs)obs.onclick=async()=>{obs.disabled=true;obs.textContent=T("Sending…","पठाउँदै…");const step=(i,n)=>{obs.textContent=T(`Sending ${i} of ${n}…`,`${NUM(n)} मध्ये ${NUM(i)} पठाउँदै…`)};
+  const busy=!!FLUSHING;const sent=busy?(await FLUSHING,await flushOutbox(step)):await flushOutbox(step);const left=outbox().length;
+  const why=!left?"":FLUSH_ERR==="timeout"?T(" The inbox took too long to answer."," सुझाव-बाकसले जवाफ दिन धेरै समय लगायो।"):FLUSH_ERR==="network"?T(" The inbox could not be reached: check your internet. If the internet works, the inbox's access may be wrong."," सुझाव-बाकसमा पुग्न सकिएन: इन्टरनेट जाँच्नुहोस्।"):FLUSH_ERR==="not-json"?T(" The inbox answered with a sign-in page: its access must be set to Anyone."," सुझाव-बाकसले साइन-इन पेज देखायो: पहुँच Anyone हुनुपर्छ।"):FLUSH_ERR?T(` The inbox said: ${FLUSH_ERR}.`,` सुझाव-बाकस: ${FLUSH_ERR}।`):"";
+  $("obox").textContent=left?T(`${sent} sent. ${left} could not be sent yet.`,`${NUM(sent)} पठाइयो। ${NUM(left)} पठाउन सकिएन।`)+why:T(`All ${sent} suggestion(s) were sent. Thank you!`,`सबै ${NUM(sent)} सुझाव पठाइयो। धन्यवाद!`);
   if(left){const b=document.createElement("button");b.className="btn sm";b.id="obsend";b.textContent=T("Try again","फेरि प्रयास");$("obox").append(" ",b);b.onclick=()=>contrib()}};
  const go=()=>{$("cres").innerHTML=list($("csearch").value);const n2=$("cnew2");if(n2)n2.onclick=()=>openForm({kind:"new",en:$("csearch").value})};
  $("csearch").oninput=go;
