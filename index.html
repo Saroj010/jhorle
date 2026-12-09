@@ -911,6 +911,17 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}}
 :root[data-theme=dark] .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}
 .wl-cta.inv .btn.alt:not(.ghost):not(:disabled){color:#fff}
+/* ---------- Theme 9: unit pictures on the home banner, progress ring, background fallback ---------- */
+.ubanner::before{display:none}
+.ubanner{isolation:isolate;min-height:128px}
+.ubanner>.uart{position:absolute;right:0;top:0;height:100%;width:min(62%,460px);object-fit:cover;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%)}
+.ubanner>.uart+div{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ubanner .uring{flex:none;width:58px;height:58px;margin-left:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.ubanner #cont{position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 18px -6px rgba(0,0,0,.45)}
+@media (max-width:480px){.ubanner>.uart{width:70%;opacity:.75}.ubanner .uring{width:48px;height:48px}}
+/* the scene also sits on the page itself, so it shows even if a browser skips the parallax layer */
+.site body{background:var(--veil),var(--bgimg,none) 50% 60%/cover no-repeat fixed,var(--bg)}
+.site .dl-main>.hero{position:relative;z-index:1}
 </style>
 </head><body>
 
@@ -1107,6 +1118,9 @@ const PALS=[["maya","wave"],["scene","scene-courtyard","A Magar home","मगर
 const PAL=(i,o,u)=>{if(i%2!==1||!u.words||!u.words.length)return"";const k=PALS[((i-1)/2)%PALS.length],side=o>0?"pr":"pl";
  const pic=k[0]==="scene"?`<span class="pmed">${PIC(k[1],"","")}</span><span class="pcap">${esc(T(k[2],k[3]))}</span>`:k[0]==="bhim"?PIC("bhim","pchar"):PIC("maya-"+k[1],"pchar");
  return `<button class="pal ${side} ${k[0]==="scene"?"psc":""}" data-pal="${i}" aria-label="${k[0]==="scene"?esc(T(k[2],k[3]))+": ":""}${T(`hear a word from unit ${i+1}`,`एकाइ ${NUM(i+1)} को एउटा शब्द सुन्नुहोस्`)}">${pic}<span class="pbub" aria-live="polite"></span></button>`};
+/* a picture for each unit's topic on the home banner */
+const UART={u1:"hello",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals"};
+const URING=(done,total)=>{const C=2*Math.PI*22,p=total?done/total:0;return `<svg class="uring" viewBox="0 0 56 56" role="img" aria-label="${T(`${done} of ${total} units done in this section`,`यो खण्डमा ${NUM(total)} मध्ये ${NUM(done)} एकाइ सकियो`)}"><circle cx="28" cy="28" r="22" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="#ffc24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">${NUM(done)}/${NUM(total)}</text></svg>`};
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
  return `<div class="greet"><button class="gmaya" id="gmaya" aria-label="${T("Say hello to Maya","मायालाई नमस्ते भन्नुहोस्")}">${ANIM(S.dayXp>=DAILY_GOAL?"maya-goal":"maya-idle")}</button><div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
@@ -1114,7 +1128,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0543";
+const APPV="2026.12.09-0556";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1148,8 +1162,8 @@ function home(){
    <text x="42" y="56" text-anchor="middle" font-size="11" fill="var(--soft)">${T(`of ${DAILY_GOAL} XP`,`${NUM(DAILY_GOAL)} XP मध्ये`)}</text></svg>
  </section>
 ${GREET()}
- <div class="ubanner"><div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
-  <button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
+ <div class="ubanner">${(()=>{const k=cu&&UART[cu.id]||"village";return `<img class="uart" src="${ART}u-${k}.webp" alt="" aria-hidden="true" decoding="async">`})()}<div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
+  ${(()=>{const ix=ci<0?COURSE.length-1:ci,s0=Math.floor(ix/10)*10,sec=COURSE.slice(s0,s0+10);return URING(sec.filter(u=>S.done[u.id]).length,sec.length)})()}<button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
  ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
  <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
  ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
