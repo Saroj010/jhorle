@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -35,9 +36,12 @@ public class MainActivity extends Activity {
     private boolean warned = false;
     private PermissionRequest pendingMic = null;
     private static final int MIC = 7;
+    private static final int PICK = 8;
+    private ValueCallback<Uri[]> pendingFile = null;
     static final String LIVE = "https://saroj010.github.io/jhorle/";
     static final String LOCAL = "file:///android_asset/index.html";
     private boolean fellBack = false;
+    private boolean skipResume = false; // returning from the file picker or mic prompt: don't reload
 
     @Override
     protected void onCreate(Bundle state) {
@@ -74,6 +78,19 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            /** Lets "Choose a file" open the phone's file picker (a plain WebView ignores file inputs). */
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (pendingFile != null) pendingFile.onReceiveValue(null);
+                pendingFile = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("audio/*");
+                skipResume = true;
+                try { startActivityForResult(Intent.createChooser(i, "Choose a recording"), PICK); }
+                catch (Exception e) { pendingFile = null; cb.onReceiveValue(null); return false; }
+                return true;
+            }
             @Override
             public void onPermissionRequest(PermissionRequest req) {
                 runOnUiThread(() -> {
@@ -84,6 +101,7 @@ public class MainActivity extends Activity {
                         req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                     } else {
                         pendingMic = req;
+                        skipResume = true;
                         requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
                     }
                 });
@@ -102,6 +120,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        if (code == PICK && pendingFile != null) {
+            Uri u = (result == RESULT_OK && data != null) ? data.getData() : null;
+            pendingFile.onReceiveValue(u != null ? new Uri[]{u} : null);
+            pendingFile = null;
+        }
+    }
+
+    @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         if (code == MIC && pendingMic != null) {
             if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED)
@@ -115,6 +143,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (skipResume) { skipResume = false; return; }
         if (fellBack && web != null) { fellBack = false; web.loadUrl(LIVE); }
     }
 

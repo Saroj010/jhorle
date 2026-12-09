@@ -1182,7 +1182,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-1424";
+const APPV="2026.12.09-1449";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1906,11 +1906,12 @@ async function postContrib(rec){const ac=new AbortController(),tm=setTimeout(()=
  try{r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec),signal:ac.signal,redirect:"follow"});txt=await r.text()}
  catch(e){throw new Error(e&&e.name==="AbortError"?"timeout":"network")}finally{clearTimeout(tm)}
  if(!r.ok)throw new Error("http "+r.status);let j=null;try{j=JSON.parse(txt)}catch(e){throw new Error("not-json")}
- if(j&&j.ok)return true;if(j&&/bad request|too large/.test(j.error||""))return true;throw new Error("inbox: "+((j&&j.error)||"error"))}
+ if(j&&j.ok)return true;if(j&&/bad request|too large/.test(j.error||""))return true;throw new Error((j&&j.error)||"error")}
+let SEND_ERR="";
 async function sendPublic(item,blob){
  const rec={...item,app:"jhorle-web",ui:S.ui||"en"};
  if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
- if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){}}
+ SEND_ERR="";if(CONTRIB_URL&&navigator.onLine!==false){try{await postContrib(rec);return "sent"}catch(e){SEND_ERR=e.message||"error"}}
  const ob=outbox();ob.push(rec);setOutbox(ob);return "saved"}
 let FLUSHING=null;
 let FLUSH_ERR="";
@@ -1919,7 +1920,8 @@ function flushOutbox(onStep){if(!CONTRIB_URL)return Promise.resolve(0);if(FLUSHI
  const now=outbox().filter(x=>!ob.some(o=>o.id&&o.id===x.id));setOutbox(left.concat(now));return ob.length-left.length})().finally(()=>{FLUSHING=null});return FLUSHING}
 addEventListener("online",()=>flushOutbox());
 function initInbox(){if(!CONTRIB_URL||window.claude?.use)return;fetch(CONTRIB_URL).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.words)){applyLive(j.words);if($("cont"))home()}}).catch(()=>{})}setTimeout(()=>flushOutbox(),4000);
-const thanksMsg=(how,voice)=>how==="saved"?T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!"):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
+const errWhy=e=>!e?"":e==="timeout"?T("The inbox took too long to answer.","सुझाव-बाकसले जवाफ दिन धेरै समय लगायो।"):e==="network"?T("The inbox could not be reached.","सुझाव-बाकसमा पुग्न सकिएन।"):e==="not-json"?T("The inbox answered with an error page.","सुझाव-बाकसले त्रुटि पेज देखायो।"):T(`The inbox said: ${e}.`,`सुझाव-बाकस: ${e}।`);
+const thanksMsg=(how,voice)=>how==="saved"?(CONTRIB_URL?T("It couldn't be sent right now, so it is saved on this device. Press Send now on the Contribute page to try again.","अहिले पठाउन सकिएन, त्यसैले यो उपकरणमा सुरक्षित छ। फेरि प्रयास गर्न योगदान पेजमा 'अहिले पठाउनुहोस्' थिच्नुहोस्।")+" "+errWhy(SEND_ERR):T("Saved on this device. It will be sent automatically as soon as the suggestion inbox is connected. Thank you for helping!","यो उपकरणमा सुरक्षित भयो। सुझाव-बाकस जोडिनेबित्तिकै आफैँ पठाइनेछ। सहयोगका लागि धन्यवाद!")):voice?T("Your recording was sent. A reviewer will listen to it, and once approved everyone will hear your voice for this word.","तपाईंको रेकर्डिङ पठाइयो। जाँचपछि सबैले यो शब्दमा तपाईंको आवाज सुन्नेछन्।"):T("Your suggestion was sent. A reviewer checks it, and once approved everyone using Jhorle will see it.","तपाईंको सुझाव पठाइयो। जाँचपछि Jhorle प्रयोग गर्ने सबैले देख्नेछन्।");
 
 
 /* keyboard shortcuts on lessons: Enter = Check/Continue, 1-9 = pick an answer */
@@ -1951,7 +1953,7 @@ function contrib(){
  $("back").onclick=home;
  const obs=$("obsend");if(obs)obs.onclick=async()=>{obs.disabled=true;obs.textContent=T("Sending…","पठाउँदै…");const step=(i,n)=>{obs.textContent=T(`Sending ${i} of ${n}…`,`${NUM(n)} मध्ये ${NUM(i)} पठाउँदै…`)};
   const busy=!!FLUSHING;const sent=busy?(await FLUSHING,await flushOutbox(step)):await flushOutbox(step);const left=outbox().length;
-  const why=!left?"":FLUSH_ERR==="timeout"?T(" The inbox took too long to answer."," सुझाव-बाकसले जवाफ दिन धेरै समय लगायो।"):FLUSH_ERR==="network"?T(" The inbox could not be reached: check your internet. If the internet works, the inbox's access may be wrong."," सुझाव-बाकसमा पुग्न सकिएन: इन्टरनेट जाँच्नुहोस्।"):FLUSH_ERR==="not-json"?T(" The inbox answered with a sign-in page: its access must be set to Anyone."," सुझाव-बाकसले साइन-इन पेज देखायो: पहुँच Anyone हुनुपर्छ।"):FLUSH_ERR?T(` The inbox said: ${FLUSH_ERR}.`,` सुझाव-बाकस: ${FLUSH_ERR}।`):"";
+  const why=!left?"":" "+(FLUSH_ERR==="not-json"?T("The inbox answered with an error page: check the script and that access is set to Anyone.","सुझाव-बाकसले त्रुटि पेज देखायो: स्क्रिप्ट र Anyone पहुँच जाँच्नुहोस्।"):errWhy(FLUSH_ERR));
   $("obox").textContent=left?T(`${sent} sent. ${left} could not be sent yet.`,`${NUM(sent)} पठाइयो। ${NUM(left)} पठाउन सकिएन।`)+why:T(`All ${sent} suggestion(s) were sent. Thank you!`,`सबै ${NUM(sent)} सुझाव पठाइयो। धन्यवाद!`);
   if(left){const b=document.createElement("button");b.className="btn sm";b.id="obsend";b.textContent=T("Try again","फेरि प्रयास");$("obox").append(" ",b);b.onclick=()=>contrib()}};
  const go=()=>{$("cres").innerHTML=list($("csearch").value);const n2=$("cnew2");if(n2)n2.onclick=()=>openForm({kind:"new",en:$("csearch").value})};

@@ -32,4 +32,6 @@ Paste the `/exec` URL into the thread. Claude adds it to the website and app. Su
 - Voice files are stored in the Drive folder **Jhorle voices**. Approved voices are played from there, so don't delete them.
 
 ## If you change the script later
-Go to **Deploy → Manage deployments**, click the pencil icon, choose **Version: New version**, then click **Deploy**. This keeps the same URL.
+1. Paste the new **Code.gs** over the old one and click **Save**.
+2. In the toolbar's function menu pick **authorize** and click **Run**. If Google asks for permissions, allow them (this is what lets voice recordings be saved to Drive).
+3. Go to **Deploy → Manage deployments**, click the pencil icon, choose **Version: New version**, then click **Deploy**. This keeps the same URL.
