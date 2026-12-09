@@ -857,6 +857,40 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (min-width:820px) and (max-width:1099px){.site .dl{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}.site .dl-nav{grid-row:1 / span 2}.site .dl-side{grid-column:2}}
 .site .dl-nav{margin-left:calc(-1 * clamp(20px,3.5vw,64px));padding:22px 16px 22px clamp(14px,1.6vw,26px);height:calc(100svh / var(--z,1));min-height:0;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;border-radius:0;scrollbar-width:thin}
 @media (prefers-reduced-motion:reduce){.site body:before{transform:none}.fr-bg,.fr-row{transform:none}.stop.justdone .stone,.stone .ring i,.stop.unlocked .stone{animation:none}}
+/* ---------- Theme 7: smooth (no backdrop blur, one composited scene layer) and polished ---------- */
+.site body:before,.site body:after{content:none}
+#scene{display:none}
+.site #scene{display:block;position:fixed;inset:-70px 0;z-index:-1;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform;contain:strict;transform:translateZ(0)}
+.site #scene:after{content:"";position:absolute;inset:0;background:var(--veil)}
+/* no live blur: it had to be recomputed every frame over the moving scene; solid-ish glass instead */
+.site *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--glass:rgba(255,255,255,.86);--glass2:rgba(255,255,255,.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(20,28,24,.88);--glass2:rgba(20,28,24,.84)}}
+:root[data-theme=dark]{--glass:rgba(20,28,24,.88);--glass2:rgba(20,28,24,.84)}
+.fr-bg,.fr-row{transition:transform .3s ease-out;will-change:transform}
+.mascot .mp{will-change:transform}
+/* polish: cards */
+.site :is(.scard,.hubc,.lab,.sect,.cc,.deck,.ccard,.wl-f,.wsec,.note,.tecap,.fr-say,.bubble,.qbub){box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 10px 28px -16px rgba(20,40,30,.45)}
+.site :is(.scard,.hubc,.cc,.deck,.ccard,.wl-f){border-color:color-mix(in srgb,var(--line) 75%,transparent)}
+/* polish: side menu */
+.site .dl-nav{box-shadow:6px 0 30px -18px rgba(0,0,0,.35)}
+.site .dl-nav .brand{font-size:30px;letter-spacing:-.01em}
+.site .dl-nav .logo{box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+.site .dl-nav button{position:relative;transition:background .15s,color .15s}
+.site .dl-nav button svg{padding:5px;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--green) 11%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.5) inset;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.site .dl-nav button:hover svg{transform:translateY(-2px) rotate(-6deg) scale(1.06)}
+.site .dl-nav button[aria-current=page]:before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:5px;border-radius:0 5px 5px 0;background:var(--green)}
+/* polish: soft moving light over the scene (opacity only, runs on the compositor) */
+.site #scene:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 12%,rgba(255,226,160,.55),transparent 70%);animation:sunGlow 9s ease-in-out infinite alternate;z-index:1;pointer-events:none}
+@keyframes sunGlow{from{opacity:.35}to{opacity:.85}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .site #scene:before,:root:not([data-theme=light]) #scene:before{opacity:.25;animation:none}}
+/* polish: headings */
+.site :is(.fr-head h2,.life>h2,.wsec h2){letter-spacing:-.015em}
+/* fewer things moving at once: only the friends on the stage breathe; the rest move on hover */
+.site .mascot.peek .mp,.site .mascot.band .mp,.site .mascot.get .mp,.site .mascot.cb .mp{animation:none;filter:none;will-change:auto}
+.site .wsec:hover .mascot.peek .mp,.site .wl-band:hover .mascot.band .mp{animation:mJump .62s cubic-bezier(.3,1.3,.6,1)}
+.site #scene:before{animation:none;opacity:.6}
+@media (prefers-reduced-motion:reduce){.site #scene:before{animation:none}.fr-bg,.fr-row{transition:none}}
 </style>
 </head><body>
 
@@ -933,14 +967,18 @@ const T=(en,np)=>S.ui==="np"?np:en;
 const NUM=n=>S.ui==="np"?String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]):String(n);
 const mean=w=>G()==="en"?esc(w[1]):G()==="np"?`<span lang="ne">${esc(w[2])}</span>`:`${esc(w[1])}<span class="np" lang="ne">${esc(w[2])}</span>`;
 const meanTxt=w=>esc(G()==="en"?w[1]:G()==="np"?w[2]:`${w[1]} / ${w[2]}`);
-const setBg=n=>{document.documentElement.dataset.bg=n};
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let tk=0,px=0,py=0;const R=document.documentElement;
- const upd=()=>{tk=0;R.style.setProperty("--py",(Math.max(-70,-scrollY*.05)+py).toFixed(1)+"px");R.style.setProperty("--px",px.toFixed(1)+"px")};
+/* Scene background: one fixed layer. Parallax moves only this layer's transform (compositor only, no style recalc). */
+const SCENE=(()=>{const d=document.createElement("div");d.id="scene";d.setAttribute("aria-hidden","true");(document.body||document.documentElement).prepend(d);return d})();
+const setBg=n=>{const R=document.documentElement;if(R.dataset.bg===n)return;R.dataset.bg=n;if(!RM0&&SCENE.animate)SCENE.animate([{opacity:.35},{opacity:1}],{duration:450,easing:"ease-out"})};
+const RM0=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!RM0){let tk=0,fs=null,fx=0,fy=0;
+ const upd=()=>{tk=0;SCENE.style.transform=`translate3d(0,${Math.max(-60,-scrollY*.04).toFixed(1)}px,0)`;
+  if(fs){const bg=fs.querySelector(".fr-bg"),row=fs.querySelector(".fr-row");if(bg)bg.style.transform=`translate3d(${(fx*-16).toFixed(1)}px,${(fy*-8).toFixed(1)}px,0) scale(1.06)`;if(row)row.style.transform=`translate3d(${(fx*9).toFixed(1)}px,0,0)`}};
  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
- if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{px=(e.clientX/innerWidth-.5)*-16;py=(e.clientY/innerHeight-.5)*-10;
-  const st=e.target.closest&&e.target.closest(".fr-stage");if(st){const r=st.getBoundingClientRect();st.style.setProperty("--fx",((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty("--fy",((e.clientY-r.top)/r.height-.5).toFixed(3))}
+ if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{const st=e.target.closest&&e.target.closest(".fr-stage");if(!st&&!fs)return;fs=st;
+  if(st){const r=st.getBoundingClientRect();fx=(e.clientX-r.left)/r.width-.5;fy=(e.clientY-r.top)/r.height-.5}else{fx=fy=0;upd();fs=null;return}
   if(!tk)tk=requestAnimationFrame(upd)},{passive:true})}
-const top0=()=>{setBg("hillside");const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
+const top0=()=>{setBg("hillside");{const a=$("app");if(a&&a.animate&&!RM0)a.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})}const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
 const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
 addEventListener("resize",fit);
 setInterval(fit,30000);
@@ -1037,7 +1075,7 @@ const mSet=(m,mood)=>{if(!m)return;m.classList.remove("idle","talk","happy","sad
 let PRELOADED=0;const preloadArt=()=>{if(PRELOADED++)return;["cheer","thumbs","yay","think","listen","talk","oh","wave"].forEach(p=>{const i=new Image();i.src=ART+"maya-"+p+".webp"})};
 /* play videos only while they are on screen */
 const VIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const r=v.play();if(r&&r.catch)r.catch(()=>{})}else v.pause()}),{threshold:.15}):null;
-const wireVids=root=>{(root||document).querySelectorAll("video.vid:not([data-w])").forEach(v=>{v.dataset.w=1;v.muted=true;if(VIO)VIO.observe(v)})};
+const wireVids=root=>{(root||document).querySelectorAll("video.vid:not([data-w])").forEach(v=>{v.dataset.w=1;v.muted=true;const hp=v.classList.contains("hoverplay")&&matchMedia("(hover:hover)").matches&&v.closest("figure");if(hp){hp.onmouseenter=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})};hp.onmouseleave=()=>v.pause()}else if(VIO)VIO.observe(v)})};
 /* if a picture or video can't load (e.g. a copy of the page without the media folder), hide it */
 document.addEventListener("error",e=>{const t=e.target;if(t&&(t.tagName==="IMG"||t.tagName==="VIDEO")&&(t.getAttribute("src")||"").startsWith(ART)){const box=t.closest(".mascot,.artbox");(box||t).style.display="none"}},true);
 const FRIENDS=[
@@ -1051,7 +1089,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0501";
+const APPV="2026.12.09-0511";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1194,7 +1232,7 @@ function welcome(){
   <div class="life-grid"><figure class="lg-a artbox">${VID("festival","","Villagers dancing at a festival ground")}<figcaption>Dancing at the festival ground</figcaption></figure>
   <figure class="artbox">${PIC("scene-maghe","","A village gathering with food and flags")}<figcaption>Maghe Sankranti gathering</figcaption></figure>
   <figure class="artbox">${PIC("scene-courtyard","","A red and white Magar house with a courtyard")}<figcaption>A Magar home and courtyard</figcaption></figure>
-  <figure class="artbox">${VID("maya-namaste","","Maya greets you with namaste")}<figcaption>Maya says namaste</figcaption></figure></div></section>
+  <figure class="artbox">${VID("maya-namaste","hoverplay","Maya greets you with namaste")}<figcaption>Maya says namaste</figcaption></figure></div></section>
  <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f rv" style="--i:${i}"><i>${i+1}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
  <section class="wl-band rv">${AKW(["ma","ga"],"band")}${MASCOT("idle","band")}<h2>Learn Magar with Jhorle</h2><p lang="ne">जोर्लेसँग मगर भाषा सिकौं</p>${start("inv")}</section>
  ${PUBLIC&&!window.JhorleNative?`<section class="wl-get">${MASCOT("idle","get","man")}<div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
