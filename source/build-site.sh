@@ -10,6 +10,8 @@ HEAD='<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><m
 grep -q '^const PUBLIC=true;' site/index.html
 cp icon.svg site/icon.svg
 cp og.jpg site/og.jpg
+# characters, scenes and animations (made by the person; optimised copies)
+rm -rf site/media && cp -r media site/media
 cat > site/manifest.webmanifest <<'EOF'
 {"id":"./","name":"Jhorle: Learn Magar","short_name":"Jhorle","description":"Speak Magar. Keep it alive. Free Magar lessons.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f6f4ef","theme_color":"#0a7a4f",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
@@ -34,11 +36,11 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
-    if (res.ok && /fonts\.(googleapis|gstatic)\.com/.test(e.request.url)) { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }
+    if (res.ok && (/fonts\.(googleapis|gstatic)\.com/.test(e.request.url) || /\/media\/[^/]+\.webp$/.test(e.request.url))) { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }
     return res;
   })));
 });
 EOF
 touch site/.nojekyll
 echo "built site/ ($V)"
-mkdir -p android/app/src/main/assets && cp site/index.html android/app/src/main/assets/index.html && echo "copied to android assets"
+mkdir -p android/app/src/main/assets && cp site/index.html android/app/src/main/assets/index.html && rm -rf android/app/src/main/assets/media && cp -r media android/app/src/main/assets/media && echo "copied to android assets"
