@@ -782,6 +782,34 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .ccimg{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#f2ede2}
 .ccimg[src*="bajai"],.ccimg[src*="maya"]{object-fit:cover;object-position:50% 8%}
 @media (prefers-reduced-motion:reduce){.friend,.life-grid img,.life-grid .vid{transition:none}}
+/* ---------- Theme 5: the person's scenes as page backgrounds, frosted cards on top ---------- */
+.site body{background:var(--bg)}
+.site body:before,.site body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+.site body:before{background:var(--bgimg,none) 50% 60%/cover no-repeat;transition:opacity .4s}
+.site body:after{z-index:-1;background:var(--veil)}
+:root{--veil:linear-gradient(180deg,rgba(251,249,243,.30) 0,rgba(251,249,243,.52) 55%,rgba(251,249,243,.72) 100%);--glass:rgba(255,255,255,.80);--glass2:rgba(255,255,255,.66)}
+html[data-bg=village]{--bgimg:url("media/bg-village.webp")}
+html[data-bg=hillside],html[data-bg=landing]{--bgimg:url("media/bg-hillside.webp")}
+html[data-bg=terraces]{--bgimg:url("media/bg-terraces.webp");--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251,249,243,.78))}
+html[data-bg=festival]{--bgimg:url("media/bg-festival.webp")}
+html[data-bg=gathering]{--bgimg:url("media/bg-gathering.webp")}
+html[data-bg=maghe]{--bgimg:url("media/bg-maghe.webp");--veil:linear-gradient(180deg,rgba(251,249,243,.45),rgba(251,249,243,.70))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--veil:linear-gradient(180deg,rgba(12,18,15,.48),rgba(12,18,15,.74));--glass:rgba(22,30,26,.84);--glass2:rgba(22,30,26,.72)}}
+:root[data-theme=dark]{--veil:linear-gradient(180deg,rgba(12,18,15,.48),rgba(12,18,15,.74));--glass:rgba(22,30,26,.84);--glass2:rgba(22,30,26,.72)}
+/* frosted glass surfaces so every word stays easy to read */
+.site .glass,.site .dl-main>.hero,.site .wsec,.site .fr-head,.site .life>h2,.site .life>p,.site .wl-draft,.site .cc,.site .deck,.site .scard,.site .note,.site .wl-f,.site .hubc,.site .lab,.site .sect,.site .opt,.site .w,.site .card,.site .qbub,.site .bubble,.site .wl-get,.site .ccard,.site .tile,.site .stat,.site .bub,.site .tecap{background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
+.site .dl-nav,.site .top,.site .wl-top{background:var(--glass2);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.site .dl-main>.hero{border-radius:24px;padding:16px 20px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent);margin-top:8px}
+.site .wsec{border-radius:28px;padding:clamp(18px,3vw,36px);border:2px solid color-mix(in srgb,var(--line) 70%,transparent);border-bottom-width:4px;margin:6px 0}
+.site .fr-head,.site .wl-draft{display:table;margin-left:auto;margin-right:auto;border-radius:20px;padding:10px 22px 4px}
+.site .wl-draft{padding:10px 16px}
+.site .life>h2{display:inline-block;border-radius:20px 20px 0 0;padding:10px 22px 0}.site .life>p{display:table;margin:0 auto;border-radius:0 0 16px 16px;padding:2px 22px 10px}
+.site .foot:not(.good):not(.wrong){background:var(--glass2);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.site .hero-bg{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+@media (max-width:819px){.site .wl-copy{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:24px;padding:16px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent)}}
+.site #app :is(h1,h2,h3,p,label,small,.small,.lab b,.lab span):not(.wl-band *):not(.ubanner *):not(.btn):not(.btn *){text-shadow:0 0 10px var(--bg),0 0 3px var(--bg),0 0 1px var(--bg)}
+html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251,249,243,.78))}
+@media (prefers-reduced-motion:reduce){.site body:before{transition:none}}
 </style>
 </head><body>
 
@@ -858,7 +886,8 @@ const T=(en,np)=>S.ui==="np"?np:en;
 const NUM=n=>S.ui==="np"?String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]):String(n);
 const mean=w=>G()==="en"?esc(w[1]):G()==="np"?`<span lang="ne">${esc(w[2])}</span>`:`${esc(w[1])}<span class="np" lang="ne">${esc(w[2])}</span>`;
 const meanTxt=w=>esc(G()==="en"?w[1]:G()==="np"?w[2]:`${w[1]} / ${w[2]}`);
-const top0=()=>{const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
+const setBg=n=>{document.documentElement.dataset.bg=n};
+const top0=()=>{setBg("hillside");const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
 const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
 addEventListener("resize",fit);
 setInterval(fit,30000);
@@ -966,11 +995,11 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0434";
+const APPV="2026.12.09-0441";
 function home(){
  top0();
  if(!S.ui)return welcome();
- L=null;rollDay();$("foot").innerHTML="";
+ setBg("village");L=null;rollDay();$("foot").innerHTML="";
  const pct=Math.min(1,S.dayXp/DAILY_GOAL),C=2*Math.PI*34;
  const learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
  const ci0=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k)),ci=ci0;
@@ -1078,7 +1107,7 @@ const WSEC=[["path","bite-size. playful. free.","Short lessons on a trail of 15 
  ["chat","translate as you type","Type Nepali (Devanagari or Roman) or English and see the Magar words appear, each with a speaker button.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजी टाइप गर्नुहोस्, मगर शब्द तुरुन्तै देखिन्छ।"],
  ["streak","stay motivated","Daily goals, streaks and reviews that bring words back before you forget them. Works offline too.","दैनिक लक्ष्य, लय र दोहोर्याइ। इन्टरनेटबिना पनि चल्छ।"]];
 function welcome(){
- top0();
+ top0();setBg("landing");
  $("foot").innerHTML="";
  const start=(cls="")=>`<div class="wl-cta ${cls}"><button class="btn big" data-l="en">Start in English</button><button class="btn big alt" data-l="np" lang="ne">नेपालीमा सुरु गर्नुहोस्</button></div>`;
  $("app").innerHTML=`<div class="welcome pop">
@@ -1524,7 +1553,7 @@ function startLesson(i){
  step();
 }
 function shell(inner){
- top0();
+ top0();setBg("terraces");
  const qm=inner.match(/^\s*<h2 class="q">([\s\S]*?)<\/h2>/);
  preloadArt();if(qm)inner=`<div class="qrow">${MASCOT(/class="lisq"/.test(inner)?"listen":"talk","q","wom",L.k?"":"enter")}<div class="qbub"><h2 class="q">${qm[1]}</h2></div></div>`+inner.slice(qm[0].length);
  const p=L.k/L.steps.length*100;
@@ -1639,7 +1668,7 @@ function result(ok,w,txt){
 }
 function next(){L.k++;step()}
 function finish(){
- top0();
+ top0();setBg("maghe");
  rollDay();
  const gained=XP_PER+L.right*2;S.xp+=gained;S.dayXp+=gained;
  const t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
@@ -2003,7 +2032,7 @@ const CULTURE=[
  {t:"Dress and jewellery",img:"maya",np:"पहिरन र गहना",en:"Traditional dress differs by area. Women's jewellery often includes gold or silver earrings, nose rings and coin or bead necklaces. Men may wear a wrap-around kachhad with a vest. Ask your family for the names they use.",ne:"परम्परागत पहिरन ठाउँअनुसार फरक हुन्छ। महिलाका गहनामा प्रायः सुन वा चाँदीका कानका गहना, नाकको गहना र असर्फी वा पोतेको माला हुन्छ। पुरुषले कछाड र भोटो लगाउन सक्छन्। तपाईंको परिवारले के भन्छ, सोध्नुहोस्।",words:["kanthmala"]}
 ];
 function culture(){
- top0();$("foot").innerHTML="";
+ top0();setBg("gathering");$("foot").innerHTML="";
  $("app").innerHTML=`${subTop(T("Culture","संस्कृति"))}
  <div class="cbanner artbox">${VID("festival")}<div><b>${T("Magar culture","मगर संस्कृति")}</b><span>${T("Festivals, clans, songs and family words","चाड, थर, गीत र नाताका शब्द")}</span></div></div>
  <div class="note"><b>${T("General notes.","सामान्य जानकारी।")}</b><span>${T("Written as a starting point. Please check with elders before sharing.","सुरुवातका लागि लेखिएको। बाँड्नुअघि पाका मानिसलाई सोध्नुहोस्।")}</span></div>
