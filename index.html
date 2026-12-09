@@ -963,6 +963,19 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 /* landing: the hero picture meets the top bar (no grey strip); sticky bars are nearly solid so text under them doesn't show through */
 .site .wl-hero>.hero-bg{top:-14px}
 .site .wl-top,.site .top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+/* ---------- Theme 8: see-through side panels (desktop), right panel scrolls on its own ---------- */
+:root{--pane:rgba(255,255,255,.46);--paneline:rgba(255,255,255,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(18,26,22,.52);--paneline:rgba(255,255,255,.10)}}
+:root[data-theme=dark]{--pane:rgba(18,26,22,.52);--paneline:rgba(255,255,255,.10)}
+@media (min-width:820px){.site .dl-nav{background:var(--pane);border-right:1px solid var(--paneline)}}
+@media (min-width:1100px){
+ .site .dl-side{margin-right:calc(-1 * clamp(20px,3.5vw,64px));padding:22px clamp(14px,1.6vw,26px) 22px 18px;height:calc(100svh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;scrollbar-width:thin;background:var(--pane);border-left:1px solid var(--paneline);box-shadow:-6px 0 30px -18px rgba(0,0,0,.35)}
+}
+/* a light blur only on the two side panels, only with a mouse (phones and touch stay blur-free for speed) */
+@media (min-width:820px) and (pointer:fine){.site .dl-nav{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
+@media (min-width:1100px) and (pointer:fine){.site .dl-side{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
+@media (min-width:1100px) and (pointer:fine){.site .dl-side :is(.scard,.hubc,.lab,.note,.stat,.card){background:color-mix(in srgb,var(--glass) 84%,transparent)}}
+@media (prefers-reduced-transparency:reduce){:root{--pane:var(--glass2)}}
 </style>
 </head><body>
 
@@ -1169,7 +1182,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0647";
+const APPV="2026.12.09-1247";
 function home(){
  top0();
  if(!S.ui)return welcome();
