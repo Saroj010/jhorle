@@ -852,6 +852,9 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 }
 @media ((max-width:819px),(pointer:coarse)) and (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(22,30,26,.9);--glass2:rgba(22,30,26,.86)}}
 .site .wsec,.site .life,.site .wl-feats,.site .wl-band,.site .wl-get{content-visibility:auto;contain-intrinsic-size:auto 520px}
+/* desktop menu: flush to the left edge, full height */
+@media (min-width:820px) and (max-width:1099px){.site .dl{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}.site .dl-nav{grid-row:1 / span 2}.site .dl-side{grid-column:2}}
+.site .dl-nav{margin-left:calc(-1 * clamp(20px,3.5vw,64px));padding:22px 16px 22px clamp(14px,1.6vw,26px);height:calc(100svh / var(--z,1));min-height:0;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;border-radius:0;scrollbar-width:thin}
 @media (prefers-reduced-motion:reduce){.site body:before{transform:none}.fr-bg,.fr-row{transform:none}.stop.justdone .stone,.stone .ring i,.stop.unlocked .stone{animation:none}}
 </style>
 
