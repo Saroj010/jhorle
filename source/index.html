@@ -859,7 +859,8 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 /* ---------- Theme 7: smooth (no backdrop blur, one composited scene layer) and polished ---------- */
 .site body:before,.site body:after{content:none}
 #scene{display:none}
-.site #scene{display:block;position:fixed;inset:-70px 0;z-index:-1;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform;contain:strict;transform:translateZ(0)}
+.site #scene{display:block;position:fixed;top:-70px;right:0;bottom:-70px;left:0;z-index:0;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform}
+.site .stage{position:relative;z-index:1}
 .site #scene:after{content:"";position:absolute;inset:0;background:var(--veil)}
 /* no live blur: it had to be recomputed every frame over the moving scene; solid-ish glass instead */
 .site *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -890,6 +891,25 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 .site .wsec:hover .mascot.peek .mp,.site .wl-band:hover .mascot.band .mp{animation:mJump .62s cubic-bezier(.3,1.3,.6,1)}
 .site #scene:before{animation:none;opacity:.6}
 @media (prefers-reduced-motion:reduce){.site #scene:before{animation:none}.fr-bg,.fr-row{transition:none}}
+/* ---------- Theme 8: trail friends beside the stops ---------- */
+.pal{position:absolute;top:50%;z-index:2;background:none;border:0;padding:0;margin:0;cursor:pointer;display:grid;justify-items:center;transform:translateY(-58%);font:inherit;color:inherit;border-radius:16px}
+.pal.pl{right:calc(50% + 70px)}.pal.pr{left:calc(50% + 70px)}
+.pal .pchar{height:clamp(96px,9vw,128px);width:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pal .pmed{display:block;width:clamp(74px,7vw,92px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--card);box-shadow:0 8px 18px -8px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--gold) 70%,transparent);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pal .pmed img{width:100%;height:100%;object-fit:cover;display:block}
+.pal .pcap{margin-top:6px;font-size:12px;font-weight:800;color:var(--ink);background:var(--glass);border-radius:999px;padding:2px 10px;white-space:nowrap}
+@media (hover:hover){.pal:hover .pchar,.pal:hover .pmed{transform:translateY(-6px) rotate(-3deg) scale(1.06)}}
+.pal:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pal.hop .pchar,.pal.hop .pmed{animation:mJump .6s cubic-bezier(.3,1.3,.6,1)}
+.pbub{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,6px) scale(.9);opacity:0;pointer-events:none;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:6px 12px;font-size:14px;line-height:1.3;width:max-content;max-width:200px;text-align:center;transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.pbub b{color:var(--green);display:block;font-size:16px}
+.pal.on .pbub{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (max-width:819px){.pal{display:none}}
+@media (prefers-reduced-motion:reduce){.pal .pchar,.pal .pmed,.pbub{transition:none}.pal.hop .pchar,.pal.hop .pmed{animation:none}}
+/* dark mode: Nepali start button text was dark-on-dark */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}}
+:root[data-theme=dark] .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}
+.wl-cta.inv .btn.alt:not(.ghost):not(:disabled){color:#fff}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -1080,6 +1100,11 @@ const FRIENDS=[
  ["wom","Maya","माया","wave","Jhorle! I'm Maya. Let's learn Magar together, one word a day.","झोर्ले! म माया। दिनको एक शब्द, सँगै मगर सिकौं।","jhorle"],
  ["man","Bhim","भीम","","I'm Bhim! Finish lessons, win XP and keep your streak going.","म भीम! पाठ सक्नुहोस्, XP जित्नुहोस् र लय जोगाउनुहोस्।",""],
  ["gran","Grandma","हजुरआमा","","In Magar, grandmother is baje. Ask your elders for their words too!","मगरमा हजुरआमालाई बाजे भनिन्छ। आफ्ना पाका मानिसलाई पनि सोध्नुहोस्!","baje"]];
+/* trail friends: a character or a village picture beside every other stop. Tap: they say a word from that unit. */
+const PALS=[["maya","wave"],["scene","scene-courtyard","A Magar home","मगर घर"],["bhim"],["maya","thumbs"],["scene","scene-festival","Festival ground","चाड मनाउने ठाउँ"],["maya","listen"],["bhim"],["scene","scene-terraces","Terraced fields","गह्रा खेत"],["maya","oh"],["scene","scene-maghe","Maghe Sankranti","माघे सङ्क्रान्ति"],["maya","yay"],["scene","scene-home","Courtyard","आँगन"]];
+const PAL=(i,o,u)=>{if(i%2!==1||!u.words||!u.words.length)return"";const k=PALS[((i-1)/2)%PALS.length],side=o>0?"pr":"pl";
+ const pic=k[0]==="scene"?`<span class="pmed">${PIC(k[1],"","")}</span><span class="pcap">${esc(T(k[2],k[3]))}</span>`:k[0]==="bhim"?PIC("bhim","pchar"):PIC("maya-"+k[1],"pchar");
+ return `<button class="pal ${side} ${k[0]==="scene"?"psc":""}" data-pal="${i}" aria-label="${k[0]==="scene"?esc(T(k[2],k[3]))+": ":""}${T(`hear a word from unit ${i+1}`,`एकाइ ${NUM(i+1)} को एउटा शब्द सुन्नुहोस्`)}">${pic}<span class="pbub" aria-live="polite"></span></button>`};
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
  return `<div class="greet"><button class="gmaya" id="gmaya" aria-label="${T("Say hello to Maya","मायालाई नमस्ते भन्नुहोस्")}">${ANIM(S.dayXp>=DAILY_GOAL?"maya-goal":"maya-idle")}</button><div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
@@ -1099,7 +1124,7 @@ function home(){
  const stops=COURSE.map((u,i)=>{
   const done=!!S.done[u.id],open=unlocked(i),o=[0,1,1.6,1,0,-1,-1.6,-1][i%8];
   const sec=COURSE.length>10&&i%10===0&&SECT[i/10]?`<div class="sect"><b>${SECT[i/10][0]}</b><span>${SECT[i/10][1]}</span></div>`:"";
-  return `${sec}<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">
+  return `${sec}<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">${PAL(i,o,u)}
    <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
    <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  const cu=COURSE[ci<0?COURSE.length-1:ci];
@@ -1164,7 +1189,11 @@ ${GREET()}
   if(st){const stop=st.closest(".stop");stop.classList.add("justdone");st.insertAdjacentHTML("beforeend",`<span class="ring" aria-hidden="true">${Array.from({length:12},(_,k)=>`<i style="--a:${k*30}deg"></i>`).join("")}</span>`);
    const nx=stop.nextElementSibling&&(stop.nextElementSibling.classList.contains("stop")?stop.nextElementSibling:stop.nextElementSibling.nextElementSibling);if(nx)nx.classList.add("unlocked");
    if(!RM)setTimeout(()=>st.scrollIntoView({block:"center",behavior:"smooth"}),250)}}
- $("hill").onclick=e=>{const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
+ $("hill").onclick=e=>{const pb=e.target.closest(".pal");if(pb){const u=COURSE[+pb.dataset.pal],w=u.words[Math.floor(Math.random()*u.words.length)];
+   document.querySelectorAll(".pal.on").forEach(x=>x!==pb&&x.classList.remove("on"));const bub=pb.querySelector(".pbub");bub.innerHTML=`<b>${esc(w[0])}</b> ${esc(T(w[1],w[2]))}`;
+   pb.classList.remove("on","hop");void pb.offsetWidth;pb.classList.add("on","hop");const im=pb.querySelector(".pchar[src*='maya-']");if(im)im.src=ART+"maya-"+mPose("happy")+".webp";
+   if(w[3])say(w[3],"mg");clearTimeout(pb._t);pb._t=setTimeout(()=>pb.classList.remove("on"),4000);return}
+  const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
  $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
  $("list").onclick=wordList;
  $("abc").onclick=()=>alpha();
