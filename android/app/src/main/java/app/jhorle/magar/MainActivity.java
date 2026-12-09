@@ -111,6 +111,13 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** If the app fell back to its built-in copy (no internet at launch), try the live site again when it is reopened. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (fellBack && web != null) { fellBack = false; web.loadUrl(LIVE); }
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
 
