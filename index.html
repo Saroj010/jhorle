@@ -1087,10 +1087,18 @@ const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
 try{loadV();speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
 const pickV=l=>{const by=p=>VOICES.find(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(p));return l==="en"?by("en"):by("ne")||by("hi")||by("mr")};
 function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),4200)}
-function say(t,l,btn){
+/* Approved voices from the public inbox are stored as "gas:<Drive file id>" and fetched through the inbox script
+   (Drive links don't play reliably in an audio player). A recording that fails to play falls back to text-to-speech. */
+const AUD_CACHE={};
+async function recUrl(t){const u=AUDIO[t];if(!u)throw new Error("none");if(!u.startsWith("gas:"))return u;if(AUD_CACHE[u])return AUD_CACHE[u];
+ const r=await fetch(CONTRIB_URL+"?a="+encodeURIComponent(u.slice(4)));const j=await r.json();if(!j||!j.ok||!j.data)throw new Error("audio");
+ const bin=atob(j.data),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+ return AUD_CACHE[u]=URL.createObjectURL(new Blob([buf],{type:j.type||"audio/webm"}))}
+const playRec=t=>recUrl(t).then(u=>new Promise((ok,no)=>{const a=new Audio(u);a.onended=ok;a.onerror=no;a.play().catch(no)}));
+function say(t,l,btn,noRec){
  if(!t)return;
  const on=()=>btn&&btn.classList.add("playing"),off=()=>btn&&btn.classList.remove("playing");
- if(AUDIO[t]){try{const a=new Audio(AUDIO[t]);on();a.onended=off;a.play().catch(off)}catch(e){off()}return}
+ if(AUDIO[t]&&!noRec){on();playRec(t).then(off,()=>{off();say(t,l,btn,true)});return}
  if(window.JhorleNative){try{const x=t.replace(/\s*\/\s*/g,", ");on();JhorleNative.speak(x,l==="en"?"en":"ne");clearTimeout(say.h);say.h=setTimeout(off,Math.min(6000,700+x.length*110))}catch(e){off()}return}
  if(!("speechSynthesis" in window)){toast(T("Sound isn't available in this browser.","यो ब्राउजरमा आवाज उपलब्ध छैन।"));return}
  try{
@@ -1182,7 +1190,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-1449";
+const APPV="2026.12.09-1503";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1630,7 +1638,7 @@ let DB=null,USER=null,UID=null,ADMIN=false,QUEUE=[],LIVE_IDS=new Set();
 const findW=r=>{if(!r)return;if(r.startsWith("k:")){r=r.slice(2);return KHAM.flatMap(u=>u.words).find(w=>w[0]===r)}return DICT.find(w=>w[0]===r)};
 function applyLive(list){
  list.forEach(e=>{if(!e)return;
-  if(e.kind==="audio"){const u=safeUrl(e.audio);if(u&&typeof e.dev==="string"&&e.dev)AUDIO[e.dev]=u;LIVE_IDS.add(e.id);return}
+  if(e.kind==="audio"){const u=typeof e.file==="string"&&/^[\w-]{10,}$/.test(e.file)&&CONTRIB_URL?"gas:"+e.file:safeUrl(e.audio);if(u&&typeof e.dev==="string"&&e.dev)AUDIO[e.dev]=u;LIVE_IDS.add(e.id);return}
   if(typeof e.roman!=="string"||!e.roman)return;
   const vals=[String(e.roman).toLowerCase().trim(),String(e.en||""),String(e.ne||""),String(e.dev||"")];
   const t=e.kind==="fix"&&e.target?(String(e.target).startsWith("k:")?findW(e.target):DICT.find(w=>w[0]===e.target||w[0]===vals[0])):null;
@@ -2233,7 +2241,7 @@ function playLines(list){
   setTimeout(()=>document.querySelectorAll(".bub.on").forEach(b=>b.classList.remove("on")),at);return}
  try{speechSynthesis.cancel()}catch(e){}
  let j=0;const nx=()=>{document.querySelectorAll(".bub.on").forEach(b=>b.classList.remove("on"));if(j>=list.length)return;const[t,id]=list[j++];const b=$(id);if(!b)return;b.classList.add("on");
-  if(AUDIO[t]){const a=new Audio(AUDIO[t]);a.onended=nx;a.onerror=nx;a.play().catch(nx);return}
+  if(AUDIO[t]){playRec(t).then(nx,nx);return}
   if(!("speechSynthesis" in window)){toast(T("Sound isn't available in this browser.","यो ब्राउजरमा आवाज उपलब्ध छैन।"));return}
   const u=new SpeechSynthesisUtterance(t),v=pickV("mg");u.lang=v?v.lang:"ne-NP";if(v)u.voice=v;u.rate=.8;u.onend=u.onerror=()=>setTimeout(nx,350);speechSynthesis.speak(u)};
  nx();
