@@ -67,13 +67,25 @@ function doPost(e) {
   }
 }
 
-/** Approved suggestions, read by the app (no personal data is published). */
-function doGet() {
+/** Approved suggestions, read by the app (no personal data is published).
+ *  With ?a=<file id> it returns that approved voice file as base64, so the app can play it. */
+function doGet(e) {
   const rows = sheet_().getDataRange().getValues().slice(1);
+  const want = e && e.parameter && e.parameter.a;
+  if (want) {
+    const ok = rows.some(r => String(r[3]).toLowerCase() === 'approved' && String(r[14]) === want);
+    if (!ok) return out_({ ok: false, error: 'not approved' });
+    try {
+      const blob = DriveApp.getFileById(want).getBlob();
+      return out_({ ok: true, type: blob.getContentType() || 'audio/webm', data: Utilities.base64Encode(blob.getBytes()) });
+    } catch (err) {
+      return out_({ ok: false, error: String(err) });
+    }
+  }
   const list = rows.filter(r => String(r[3]).toLowerCase() === 'approved').map(r => ({
     id: String(r[1]), kind: String(r[2]), roman: String(r[4]), dev: String(r[5]), en: String(r[6]), ne: String(r[7]),
     variety: String(r[8]), target: String(r[9]),
-    audio: r[14] ? 'https://drive.google.com/uc?export=download&id=' + r[14] : ''
+    audio: r[14] ? 'https://drive.google.com/uc?export=download&id=' + r[14] : '', file: String(r[14] || '')
   }));
   return out_({ ok: true, words: list });
 }
