@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jhorle"><meta property="og:type" content="website"><meta property="og:site_name" content="Jhorle"><meta property="og:title" content="Jhorle: Learn Magar"><meta property="og:description" content="Speak Magar. Keep it alive. Free lessons, the Magar Akkha alphabet, a translator and practice games."><meta property="og:url" content="https://saroj010.github.io/jhorle/"><meta property="og:image" content="https://saroj010.github.io/jhorle/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="icon.svg" type="image/svg+xml">
+<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Speak Magar. Keep it alive. Free Magar Dhut and Kham lessons, grammar, alphabet, translator and practice games."><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="color-scheme" content="light dark"><meta name="darkreader-lock"><meta name="apple-mobile-web-app-title" content="Jhorle"><meta property="og:type" content="website"><meta property="og:site_name" content="Jhorle"><meta property="og:title" content="Jhorle: Learn Magar"><meta property="og:description" content="Speak Magar. Keep it alive. Free lessons, the Magar Akkha alphabet, a translator and practice games."><meta property="og:url" content="https://saroj010.github.io/jhorle/"><meta property="og:image" content="https://saroj010.github.io/jhorle/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Jhorle: Learn Magar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0a7a4f">
@@ -860,7 +860,7 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 /* ---------- Theme 7: smooth (no backdrop blur, one composited scene layer) and polished ---------- */
 .site body:before,.site body:after{content:none}
 #scene{display:none}
-.site #scene{display:block;position:fixed;top:-70px;right:0;bottom:-70px;left:0;z-index:0;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform}
+.site #scene{display:block;position:fixed;top:-70px;right:0;bottom:-70px;left:0;z-index:-1;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform}
 .site .stage{position:relative;z-index:1}
 .site #scene:after{content:"";position:absolute;inset:0;background:var(--veil)}
 /* no live blur: it had to be recomputed every frame over the moving scene; solid-ish glass instead */
@@ -911,6 +911,71 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}}
 :root[data-theme=dark] .btn.alt:not(.ghost):not(:disabled){color:#8ccbf2}
 .wl-cta.inv .btn.alt:not(.ghost):not(:disabled){color:#fff}
+/* ---------- Theme 9: unit pictures on the home banner, progress ring, background fallback ---------- */
+.ubanner::before{display:none}
+.ubanner{isolation:isolate;min-height:128px}
+.ubanner>.uart{position:absolute;right:0;top:0;height:100%;width:min(62%,460px);object-fit:cover;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%)}
+.ubanner>.uart+div{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ubanner .uring{flex:none;width:58px;height:58px;margin-left:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.ubanner #cont{position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 18px -6px rgba(0,0,0,.45)}
+@media (max-width:480px){.ubanner>.uart{width:70%;opacity:.75}.ubanner .uring{width:48px;height:48px}}
+/* the scene also sits on the page itself, so it shows even if a browser skips the parallax layer */
+.site .dl-main>.hero{position:relative;z-index:1}
+/* ---------- Theme 10: bug-fix and polish pass (2026-12-09) ---------- */
+/* the scene sits BEHIND the page (z-index -1). It used to be z-index 0, which painted it over every
+   unpositioned block (lesson cards, answers, top bars) on laptops and desktops. No second copy on body. */
+.site body{background:var(--bg)}
+/* lighter dark-mode veil so the scene reads as a picture, not a dark wall */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--veil:linear-gradient(180deg,rgba(12,18,15,.30),rgba(12,18,15,.60))}}
+:root[data-theme=dark]{--veil:linear-gradient(180deg,rgba(12,18,15,.30),rgba(12,18,15,.60))}
+/* top bars run edge to edge on every screen size */
+.site .top,.site .wl-top{width:calc(100vw / var(--z,1));max-width:none;margin-left:calc(50% - 50vw / var(--z,1));margin-right:0;justify-self:start;align-self:start;padding-left:max(16px,calc(50vw / var(--z,1) - 50%));padding-right:max(16px,calc(50vw / var(--z,1) - 50%));border-radius:0;box-sizing:border-box}
+.site .wl-top{position:sticky;top:0;z-index:5}
+/* translator: the word cards on the right no longer stretch the left column */
+@media (min-width:820px){.site #app:has(.trbox){grid-template-rows:auto auto auto auto 1fr}.site #app:has(.trbox)>.tchips{grid-row:2/span 4}.site #app:has(.trbox)>.trd button{align-self:start}}
+/* small helper lines that sit straight on the scene get a soft plate so they stay readable */
+.site #app>p.small,.site .contrib>p.small,.site .contrib>label.fl,.site .lesson>p.small,.site .scr-ans>.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
+.site .lesson>p.small{margin-top:10px}
+/* dark mode: outline buttons in the bottom bar had dark text on a dark bar */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot .btn.ghost{color:var(--green);background:transparent}}
+:root[data-theme=dark] .foot .btn.ghost{color:var(--green);background:transparent}
+/* notices drop in at the top so they never cover answers or the Check bar */
+.site .toast{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;transform:translateY(-8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.site .toast.show{transform:none}
+@media (min-width:820px){.site .toast{transform:translate(-50%,-8px)}.site .toast.show{transform:translateX(-50%)}}
+/* phones: bottom tab bar so every main screen is one tap away (shown only on screens with the menu) */
+.tabbar{display:none}
+@media (max-width:819px){
+ .site body:has(#app .snav):not(:has(#foot .foot)):not(:has(.sheet)) .tabbar{display:flex}
+ .site .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;justify-content:space-around;gap:2px;padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:var(--glass2);border-top:2px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 -10px 26px -18px rgba(0,0,0,.45)}
+ .site .tabbar button{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:1px;border:0;background:none;padding:4px 0 2px;border-radius:12px;color:var(--soft);font:800 10.5px/1.2 Nunito,Mukta,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+ .site .tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+ .site .tabbar svg{width:26px;height:26px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+ .site .tabbar button[aria-current=page]{color:var(--green);background:var(--green2)}
+ .site .tabbar button[aria-current=page] svg{transform:translateY(-1px) scale(1.08)}
+ .site .tabbar button:active svg{transform:scale(.9)}
+ .site .tabbar button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+ .site body:has(.tabbar) #app:has(.snav){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+/* light mode: white text on the red Continue button needs a deeper red (WCAG AA) */
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .foot.wrong .btn{background:#c4302b}}
+:root[data-theme=light] .foot.wrong .btn{background:#c4302b}
+/* landing: the hero picture meets the top bar (no grey strip); sticky bars are nearly solid so text under them doesn't show through */
+.site .wl-hero>.hero-bg{top:-14px}
+.site .wl-top,.site .top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+/* ---------- Theme 8: see-through side panels (desktop), right panel scrolls on its own ---------- */
+:root{--pane:rgba(255,255,255,.46);--paneline:rgba(255,255,255,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(18,26,22,.52);--paneline:rgba(255,255,255,.10)}}
+:root[data-theme=dark]{--pane:rgba(18,26,22,.52);--paneline:rgba(255,255,255,.10)}
+@media (min-width:820px){.site .dl-nav{background:var(--pane);border-right:1px solid var(--paneline)}}
+@media (min-width:1100px){
+ .site .dl-side{margin-right:calc(-1 * clamp(20px,3.5vw,64px));padding:22px clamp(14px,1.6vw,26px) 22px 18px;height:calc(100svh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;scrollbar-width:thin;background:var(--pane);border-left:1px solid var(--paneline);box-shadow:-6px 0 30px -18px rgba(0,0,0,.35)}
+}
+/* a light blur only on the two side panels, only with a mouse (phones and touch stay blur-free for speed) */
+@media (min-width:820px) and (pointer:fine){.site .dl-nav{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
+@media (min-width:1100px) and (pointer:fine){.site .dl-side{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
+@media (min-width:1100px) and (pointer:fine){.site .dl-side :is(.scard,.hubc,.lab,.note,.stat,.card){background:color-mix(in srgb,var(--glass) 84%,transparent)}}
+@media (prefers-reduced-transparency:reduce){:root{--pane:var(--glass2)}}
 </style>
 </head><body>
 
@@ -998,7 +1063,7 @@ if(!RM0){let tk=0,fs=null,fx=0,fy=0;
  if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{const st=e.target.closest&&e.target.closest(".fr-stage");if(!st&&!fs)return;fs=st;
   if(st){const r=st.getBoundingClientRect();fx=(e.clientX-r.left)/r.width-.5;fy=(e.clientY-r.top)/r.height-.5}else{fx=fy=0;upd();fs=null;return}
   if(!tk)tk=requestAnimationFrame(upd)},{passive:true})}
-const top0=()=>{setBg("hillside");{const a=$("app");if(a&&a.animate&&!RM0)a.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})}const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
+const top0=()=>{document.querySelectorAll(".sheet").forEach(x=>x.remove());setBg("hillside");{const a=$("app");if(a&&a.animate&&!RM0)a.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})}const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
 const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
 addEventListener("resize",fit);
 setInterval(fit,30000);
@@ -1107,6 +1172,9 @@ const PALS=[["maya","wave"],["scene","scene-courtyard","A Magar home","मगर
 const PAL=(i,o,u)=>{if(i%2!==1||!u.words||!u.words.length)return"";const k=PALS[((i-1)/2)%PALS.length],side=o>0?"pr":"pl";
  const pic=k[0]==="scene"?`<span class="pmed">${PIC(k[1],"","")}</span><span class="pcap">${esc(T(k[2],k[3]))}</span>`:k[0]==="bhim"?PIC("bhim","pchar"):PIC("maya-"+k[1],"pchar");
  return `<button class="pal ${side} ${k[0]==="scene"?"psc":""}" data-pal="${i}" aria-label="${k[0]==="scene"?esc(T(k[2],k[3]))+": ":""}${T(`hear a word from unit ${i+1}`,`एकाइ ${NUM(i+1)} को एउटा शब्द सुन्नुहोस्`)}">${pic}<span class="pbub" aria-live="polite"></span></button>`};
+/* a picture for each unit's topic on the home banner */
+const UART={u1:"hello",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals"};
+const URING=(done,total)=>{const C=2*Math.PI*22,p=total?done/total:0;return `<svg class="uring" viewBox="0 0 56 56" role="img" aria-label="${T(`${done} of ${total} units done in this section`,`यो खण्डमा ${NUM(total)} मध्ये ${NUM(done)} एकाइ सकियो`)}"><circle cx="28" cy="28" r="22" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="#ffc24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">${NUM(done)}/${NUM(total)}</text></svg>`};
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
  return `<div class="greet"><button class="gmaya" id="gmaya" aria-label="${T("Say hello to Maya","मायालाई नमस्ते भन्नुहोस्")}">${ANIM(S.dayXp>=DAILY_GOAL?"maya-goal":"maya-idle")}</button><div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
@@ -1114,7 +1182,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-0543";
+const APPV="2026.12.09-1307";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1132,8 +1200,8 @@ function home(){
  const cu=COURSE[ci<0?COURSE.length-1:ci];
  $("app").innerHTML=`
  <header class="top homet"><span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span>${NAV("home")}
-  <span class="pill" title="Day streak">${I.fire}${S.streak}</span>
-  <span class="pill" title="Total XP">${I.gem}${S.xp} XP</span></header>
+  <span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span>
+  <span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span></header>
  <div class="dl">
  <aside class="dl-nav"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
   <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k==="home"?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
@@ -1144,12 +1212,12 @@ function home(){
   <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Daily goal ${Math.round(pct*100)} percent">
    <circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/>
    <circle cx="42" cy="42" r="34" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 42 42)"/>
-   <text x="42" y="40" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="var(--ink)">${S.dayXp}</text>
+   <text x="42" y="40" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="var(--ink)">${NUM(S.dayXp)}</text>
    <text x="42" y="56" text-anchor="middle" font-size="11" fill="var(--soft)">${T(`of ${DAILY_GOAL} XP`,`${NUM(DAILY_GOAL)} XP मध्ये`)}</text></svg>
  </section>
 ${GREET()}
- <div class="ubanner"><div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
-  <button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
+ <div class="ubanner">${(()=>{const k=cu&&UART[cu.id]||"village";return `<img class="uart" src="${ART}u-${k}.webp" alt="" aria-hidden="true" decoding="async">`})()}<div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
+  ${(()=>{const ix=ci<0?COURSE.length-1:ci,s0=Math.floor(ix/10)*10,sec=COURSE.slice(s0,s0+10);return URING(sec.filter(u=>S.done[u.id]).length,sec.length)})()}<button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
  ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
  <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
  ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
@@ -1159,8 +1227,8 @@ ${GREET()}
   <button class="btn ghost" id="addw">${T("Add a word","शब्द थप्नुहोस्")}</button>${ADMIN?`<button class="btn" id="rev">${revLabel()}</button>`:""}</div>
  </main>
  <aside class="dl-side">
-  <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${S.streak} <small>${T("days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${S.xp} XP</span><span class="pill" title="Words learned">${I.star}${learned}</span></div>
-  <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${S.dayXp} / ${DAILY_GOAL} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
+  <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
+  <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(DAILY_GOAL)} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
    <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
  ${questCard()}
  ${PUBLIC&&!installed()?`<div class="nudge inst"><span>${T("Get Jhorle on your phone: it works offline too.","Jhorle फोनमा राख्नुहोस्: इन्टरनेटबिना पनि चल्छ।")}</span><button class="btn" id="inst">${T("Install","इन्स्टल गर्नुहोस्")}</button></div>`:""}
@@ -1233,10 +1301,10 @@ const ILL={
   <rect x="90" y="132" width="190" height="64" rx="22" fill="var(--green)"/><path d="M250 196l12 22-34-22z" fill="var(--green)"/><text x="185" y="172" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Mukta">ङा ज्यात् ज्याकी</text></svg>`,
  streak:()=>`<svg viewBox="0 0 300 240" class="ill" aria-hidden="true"><path d="M150 20c10 40 70 60 70 120a70 70 0 0 1-140 0c0-40 30-50 30-80 20 10 30 30 30 50 10-20 20-50 10-90z" fill="#ffb020"/><path d="M150 120c5 20 35 30 35 60a35 35 0 0 1-70 0c0-20 15-25 15-40 10 5 15 15 15 25 5-10 10-25 5-45z" fill="#e8641e"/>
   <rect x="190" y="30" width="96" height="44" rx="22" fill="#fff" stroke="var(--line)" stroke-width="3"/><text x="238" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="var(--green)" font-family="Nunito">+15 XP</text></svg>`};
-const WSEC=[["path","bite-size. playful. free.","Short lessons on a trail of 15 units. Earn XP, keep your streak and unlock the next stop. No sign-up, no fees.","छोटा पाठ, १५ एकाइको बाटो। XP कमाउनुहोस्, लय जोगाउनुहोस् र अर्को पाइला खोल्नुहोस्।"],
- ["akkha","read magar's own script","Learn the Magar Akkha alphabet letter by letter, with sounds and quizzes, plus Devanagari spelling for every word.","मगर अक्खा लिपि अक्षर-अक्षर सिक्नुहोस्, ध्वनि र प्रश्नोत्तरसहित।"],
- ["chat","translate as you type","Type Nepali (Devanagari or Roman) or English and see the Magar words appear, each with a speaker button.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजी टाइप गर्नुहोस्, मगर शब्द तुरुन्तै देखिन्छ।"],
- ["streak","stay motivated","Daily goals, streaks and reviews that bring words back before you forget them. Works offline too.","दैनिक लक्ष्य, लय र दोहोर्याइ। इन्टरनेटबिना पनि चल्छ।"]];
+const WSEC=[["path","Bite-size. Playful. Free.","Short lessons on a trail of 30 units. Earn XP, keep your streak and unlock the next stop. No sign-up, no fees.","छोटा पाठ, ३० एकाइको बाटो। XP कमाउनुहोस्, लय जोगाउनुहोस् र अर्को पाइला खोल्नुहोस्।"],
+ ["akkha","Read Magar's own script","Learn the Magar Akkha alphabet letter by letter, with sounds and quizzes, plus Devanagari spelling for every word.","मगर अक्खा लिपि अक्षर-अक्षर सिक्नुहोस्, ध्वनि र प्रश्नोत्तरसहित।"],
+ ["chat","Translate as you type","Type Nepali (Devanagari or Roman) or English and see the Magar words appear, each with a speaker button.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजी टाइप गर्नुहोस्, मगर शब्द तुरुन्तै देखिन्छ।"],
+ ["streak","Stay motivated","Daily goals, streaks and reviews that bring words back before you forget them. Works offline too.","दैनिक लक्ष्य, लय र दोहोर्याइ। इन्टरनेटबिना पनि चल्छ।"]];
 function welcome(){
  top0();setBg("landing");
  $("foot").innerHTML="";
@@ -1811,7 +1879,7 @@ function finish(){
  $("app").innerHTML=`${confetti()}<div class="done pop">
   <div class="burst"></div><div class="finart">${acc>=60?`<div class="artbox fvid">${VID("bhim-jump","","Bhim jumps for joy")}</div>${MASCOT("dance","fmaya","wom")}`:ANIM("maya-goal","fanim")}</div>
   <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
-  <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${acc}%</b>${T("accuracy","शुद्धता")}</div></div>
+  <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${NUM(acc)}%</b>${T("accuracy","शुद्धता")}</div></div>
   ${qbonus?`<p class="qdone">${T("Daily quests complete! +15 bonus XP","दैनिक चुनौती पूरा! +१५ बोनस XP")}</p>`:""}
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${DAILY_GOAL} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(DAILY_GOAL)} मध्ये ${NUM(S.dayXp)} XP`)}</p>
   <button class="btn" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>`;
@@ -1821,20 +1889,20 @@ function finish(){
 
 
 /* ---------- public build ----------
-   build-site.sh flips PUBLIC to true for the public website copy: contribution buttons are hidden there
-   (they need the shared database inside Claude) and an install prompt is shown. */
+   build-site.sh flips PUBLIC to true for the public website copy: an install prompt and APK links are shown.
+   Contributions work everywhere: inside Claude they use the shared database, elsewhere they go to CONTRIB_URL. */
 const PUBLIC=true;
 let INSTALL=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if($("cont"))home()});
 addEventListener("appinstalled",()=>{INSTALL=null;if($("cont"))home()});
 const installed=()=>{if(window.JhorleNative)return true;try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 /* Public website: suggestions go to CONTRIB_URL (owner's inbox) when set; otherwise they wait in this browser's outbox. */
-const CONTRIB_URL="";
+const CONTRIB_URL="https://script.google.com/macros/s/AKfycby6TgMjIJuEallJIAIyaNAZ4lGsfWOHxA3_qbV1apAVzoSc8G560naOOTyvrkowAaMVQQ/exec";
 const OUTBOX_KEY="jhorle-outbox";
 const outbox=()=>{try{return JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]")}catch(e){return[]}};
 const setOutbox=a=>{try{localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-30)))}catch(e){}};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(blob)});
-async function postContrib(rec){const r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});if(!r.ok)throw new Error("send "+r.status);return true}
+async function postContrib(rec){const r=await fetch(CONTRIB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});if(!r.ok)throw new Error("send "+r.status);let j=null;try{j=await r.json()}catch(e){}if(j&&j.ok===false&&!/bad request|too large/.test(j.error||""))throw new Error(j.error||"inbox error");return true}
 async function sendPublic(item,blob){
  const rec={...item,app:"jhorle-web",ui:S.ui||"en"};
  if(blob){rec.audioType=blob.type||"audio/webm";rec.audio=await b64(blob)}
@@ -1884,7 +1952,7 @@ function speedRound(){
  top0();$("foot").innerHTML="";
  const learned=COURSE.filter(u=>S.done[u.id]).flatMap(u=>u.words),pool=learned.length>=6?learned:COURSE.slice(0,2).flatMap(u=>u.words),all=allWords();
  let score=0,miss=0,end=0,timer=null,cur=null;
- const q=()=>{const w=pool[Math.floor(Math.random()*pool.length)];const others=shuffle(all.filter(o=>o[0]!==w[0]&&o[1]!==w[1])).slice(0,3);cur={w,opts:shuffle([w,...others])};
+ const q=()=>{if(!$("sq")){clearInterval(timer);return}const w=pool[Math.floor(Math.random()*pool.length)];const others=shuffle(all.filter(o=>o[0]!==w[0]&&o[1]!==w[1])).slice(0,3);cur={w,opts:shuffle([w,...others])};
   $("sq").innerHTML=`<div class="big">${esc(w[0])}</div><div lang="ne" class="devw">${esc(w[3]||"")}</div>`;
   $("so").innerHTML=cur.opts.map((o,j)=>`<button class="opt" data-j="${j}">${meanTxt(o)}</button>`).join("")};
  const done=()=>{clearInterval(timer);const best=score>(S.best||0);if(best)S.best=score;rollDay();S.xp+=score;S.dayXp+=score;save();
@@ -1897,7 +1965,7 @@ function speedRound(){
   <div class="tfq" id="sq"></div><div class="opts" id="so"></div></div>`;
  $("quit").onclick=()=>{clearInterval(timer);home()};
  q();end=performance.now()+60000;
- timer=setInterval(()=>{if(performance.now()>=end)done()},250);
+ timer=setInterval(()=>{if(!$("so")){clearInterval(timer);return}if(performance.now()>=end)done()},250);
  $("so").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const ok=cur.opts[+b.dataset.j]===cur.w;
   document.querySelectorAll("#so .opt").forEach(x=>x.disabled=true);b.classList.add(ok?"ok":"bad");
   if(!ok){miss++;const r=[...document.querySelectorAll("#so .opt")][cur.opts.indexOf(cur.w)];if(r)r.classList.add("ok")}else{score++;$("ss").textContent=score}
@@ -2058,8 +2126,11 @@ function advanced(){
  document.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>startAdv(+b.dataset.adv));
 }
 /* ---------- shared screen bits ---------- */
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const sh=document.querySelector(".sheet");if(sh){sh.remove();e.preventDefault()}}});
 const NAVS=()=>[["home",T("Learn","सिक्नुहोस्"),()=>home()],["tr",T("Translate","अनुवाद"),()=>translator()],["abc",T("Alphabet","वर्णमाला"),()=>alpha()],["adv",T("Advanced","उच्च तह"),()=>advanced()],["cards",T("Flashcards","फ्ल्यासकार्ड"),()=>decks()],["list",T("Word list","शब्दसूची"),()=>wordList()],["help",T("Contribute","योगदान"),()=>contrib()]];
-const NAV=on=>`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`;
+const TABBAR=(()=>{const d=document.createElement("nav");d.id="tabbar";d.className="tabbar";document.body.appendChild(d);return d})();
+const setTabs=on=>{TABBAR.setAttribute("aria-label",T("Main menu","मुख्य मेनु"));TABBAR.innerHTML=NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")};
+const NAV=on=>(setTabs(on),`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
 const draftNote=()=>`<div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${T("Needs checking by a native speaker.","मातृभाषीले जाँच्न बाँकी छ।")}</span></div>`;
