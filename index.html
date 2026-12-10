@@ -331,10 +331,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
  .site .hero h1{font-size:clamp(32px,3.6vw,52px)}
  .site .hub{grid-template-columns:repeat(2,1fr)}
  .site .stop{min-height:100px}
- .site #app:has(.trbox){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start}
- .site #app:has(.trbox)>*{grid-column:1}
- .site #app:has(.trbox)>.top,.site #app:has(.trbox)>.ah,.site #app:has(.trbox)>.sents,.site #app:has(.trbox)>.trnote{grid-column:1/-1}
- .site #app:has(.trbox)>.tchips{grid-column:2;grid-row:2/span 3;margin-top:0;align-content:start}
+ .site #app:has(>.trbox){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start}
+ .site #app:has(>.trbox)>*{grid-column:1}
+ .site #app:has(>.trbox)>.top,.site #app:has(>.trbox)>.ah,.site #app:has(>.trbox)>.sents,.site #app:has(>.trbox)>.trnote{grid-column:1/-1}
+ .site #app:has(>.trbox)>.tchips{grid-column:2;grid-row:2/span 3;margin-top:0;align-content:start}
 }
 @media (min-width:1100px){
  .site .decks,.site .cult,.site .sents{grid-template-columns:repeat(3,1fr)}
@@ -932,7 +932,7 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 .site .top,.site .wl-top{width:calc(100vw / var(--z,1));max-width:none;margin-left:calc(50% - 50vw / var(--z,1));margin-right:0;justify-self:start;align-self:start;padding-left:max(16px,calc(50vw / var(--z,1) - 50%));padding-right:max(16px,calc(50vw / var(--z,1) - 50%));border-radius:0;box-sizing:border-box}
 .site .wl-top{position:sticky;top:0;z-index:5}
 /* translator: the word cards on the right no longer stretch the left column */
-@media (min-width:820px){.site #app:has(.trbox){grid-template-rows:auto auto auto auto 1fr}.site #app:has(.trbox)>.tchips{grid-row:2/span 4}.site #app:has(.trbox)>.trd button{align-self:start}}
+@media (min-width:820px){.site #app:has(>.trbox){grid-template-rows:auto auto auto auto 1fr}.site #app:has(>.trbox)>.tchips{grid-row:2/span 4}.site #app:has(>.trbox)>.trd button{align-self:start}}
 /* small helper lines that sit straight on the scene get a soft plate so they stay readable */
 .site #app>p.small,.site .contrib>p.small,.site .contrib>label.fl,.site .lesson>p.small,.site .scr-ans>.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
 .site .lesson>p.small{margin-top:10px}
@@ -976,6 +976,18 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (min-width:1100px) and (pointer:fine){.site .dl-side{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
 @media (min-width:1100px) and (pointer:fine){.site .dl-side :is(.scard,.hubc,.lab,.note,.stat,.card){background:color-mix(in srgb,var(--glass) 84%,transparent)}}
 @media (prefers-reduced-transparency:reduce){:root{--pane:var(--glass2)}}
+/* ---------- Theme 9: inner pages share the home layout (website) ---------- */
+.site #app>header.subh{display:none}
+.site .dsub .dl-side{display:none}
+.site .pgban{margin-top:8px;margin-bottom:14px}
+.site .pgban b{font-size:24px}
+.site .pgban .pgback{margin-left:auto}
+.site .subm>p.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
+.site .sidego{width:100%}
+@media (max-width:819px){.site .subtop{position:sticky;top:0;z-index:5}.site .pgban{min-height:96px}}
+@media (min-width:820px){.site .dsub{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}.site .dsub .dl-nav{grid-row:auto}.site .dsub .subm{padding-bottom:30px}.site .pgban{margin-top:0}.site .pgban b{font-size:30px}}
+.site .subm :is(.decks,.cult,.sents,.words,.advgrid){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media (min-width:1100px){.site .dsub{grid-template-columns:minmax(200px,240px) minmax(0,1fr) minmax(300px,360px)}.site .dsub .dl-side{display:flex;grid-column:auto}}
 </style>
 </head><body>
 
@@ -1190,7 +1202,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-1515";
+const APPV="2026.12.10-0448";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -2158,6 +2170,35 @@ const setTabs=on=>{TABBAR.setAttribute("aria-label",T("Main menu","मुख्�
 const NAV=on=>(setTabs(on),`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
+/* ---------- website: every inner page uses the home layout (left menu, centre column with a page banner, right progress cards) ---------- */
+const PGMETA=key=>({tr:["u-ask",T("Nepali or English to Magar, word by word","नेपाली वा अङ्ग्रेजीबाट मगर, शब्दैपिच्छे")],abc:["u-stories",T("Magar Akkha and Devanagari letters with their sounds","मगर अक्खा र देवनागरी अक्षर, आवाजसहित")],
+ adv:["u-people",T("Sentences, tenses and word endings","वाक्य, काल र प्रत्यय")],cards:["u-numbers",T("Flip a card and check yourself","कार्ड पल्टाएर आफैं जाँच्नुहोस्")],
+ list:["u-village",T("Every Magar word in the course","कोर्सका सबै मगर शब्द")],help:["u-family",T("Add, correct and record words","शब्द थप्ने, सच्याउने, रेकर्ड गर्ने")]}[key]);
+const PGMETA2=t=>[[T("Conversations","कुराकानी"),"u-hello",T("Short everyday talks","छोटा दैनिक कुरा")],[T("Culture","संस्कृति"),"u-festival",T("Festivals, clans and songs","चाड, थर र गीत")],
+ [T("Daily reminder","दैनिक सम्झना"),"u-home",T("A daily nudge to practise","अभ्यासका लागि दैनिक सम्झना")],[T("Suggestions","सुझावहरू"),"u-ask",T("Words people sent in","मानिसहरूले पठाएका शब्द")]].find(x=>x[0]===t);
+function subFrame(){
+ const a=$("app"),h=a&&a.firstElementChild;
+ if(!h||!h.matches("header.top:not(.homet)")||!h.querySelector("#back"))return;
+ const cur=h.querySelector(".snav [aria-current]"),key=cur?cur.dataset.nav:"",br=h.querySelector(".brand"),title=br?br.innerHTML:"",tt=br?br.textContent:"";
+ const m2=PGMETA2(tt),meta=PGMETA(key)||(m2?[m2[1],m2[2]]:["u-village",""]);
+ const pct=Math.min(1,S.dayXp/DAILY_GOAL),learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
+ h.classList.add("subh");
+ const top=document.createElement("header");top.className="top homet subtop";
+ top.innerHTML=`<span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span>`;
+ const w=document.createElement("div");w.className="dl dsub";
+ w.innerHTML=`<aside class="dl-nav"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
+  <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
+ <main class="dl-main subm"><div class="ubanner pgban"><img class="uart" src="${ART}${meta[0]}.webp" alt="" aria-hidden="true" decoding="async"><div><small>Jhorle</small><b>${title}</b>${meta[1]?`<span>${meta[1]}</span>`:""}</div>${key?"":`<button class="btn pgback">${T("Back","पछाडि")}</button>`}</div></main>
+ <aside class="dl-side"><div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
+  <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(DAILY_GOAL)} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
+   <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
+  ${questCard()}
+  <button class="btn sidego" data-nav="home">${T("Continue learning","सिकाइ जारी राख्नुहोस्")}</button></aside>`;
+ const mn=w.querySelector(".subm");[...a.children].slice(1).forEach(k=>mn.appendChild(k));
+ a.insertBefore(top,h);a.appendChild(w);
+ const pb=w.querySelector(".pgback");if(pb)pb.onclick=()=>$("back").click();
+}
+if(document.documentElement.classList.contains("site")&&$("app"))new MutationObserver(subFrame).observe($("app"),{childList:true});
 const draftNote=()=>`<div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${T("Needs checking by a native speaker.","मातृभाषीले जाँच्न बाँकी छ।")}</span></div>`;
 const wordCard=w=>`<span class="hw"><b>${esc(w[0])}</b> <span lang="ne">${esc(w[3])}</span>${spk(w[3],"mg","sm")} = ${meanTxt(w)}</span>`;
 
