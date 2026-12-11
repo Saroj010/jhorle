@@ -36,7 +36,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
-    if (res.ok && (/fonts\.(googleapis|gstatic)\.com/.test(e.request.url) || /\/media\/[^/]+\.webp$/.test(e.request.url))) { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }
+    if (res.ok && (/fonts\.(googleapis|gstatic)\.com/.test(e.request.url) || /\/media\/[^/]+\.(webp|webm)$/.test(e.request.url))) { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }
     return res;
   })));
 });
