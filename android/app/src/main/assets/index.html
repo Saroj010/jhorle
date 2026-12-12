@@ -331,10 +331,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
  .site .hero h1{font-size:clamp(32px,3.6vw,52px)}
  .site .hub{grid-template-columns:repeat(2,1fr)}
  .site .stop{min-height:100px}
- .site #app:has(.trbox){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start}
- .site #app:has(.trbox)>*{grid-column:1}
- .site #app:has(.trbox)>.top,.site #app:has(.trbox)>.ah,.site #app:has(.trbox)>.sents,.site #app:has(.trbox)>.trnote{grid-column:1/-1}
- .site #app:has(.trbox)>.tchips{grid-column:2;grid-row:2/span 3;margin-top:0;align-content:start}
+ .site #app:has(>.trbox){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start}
+ .site #app:has(>.trbox)>*{grid-column:1}
+ .site #app:has(>.trbox)>.top,.site #app:has(>.trbox)>.ah,.site #app:has(>.trbox)>.sents,.site #app:has(>.trbox)>.trnote{grid-column:1/-1}
+ .site #app:has(>.trbox)>.tchips{grid-column:2;grid-row:2/span 3;margin-top:0;align-content:start}
 }
 @media (min-width:1100px){
  .site .decks,.site .cult,.site .sents{grid-template-columns:repeat(3,1fr)}
@@ -538,7 +538,7 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
  .site .dl-nav button:hover{background:var(--t1)}
  .site .dl-nav button[aria-current=page]{border-color:color-mix(in srgb,var(--sky) 55%,var(--line));background:color-mix(in srgb,var(--sky) 10%,var(--card));color:var(--sky)}
  .site .dl-main{padding-top:22px;min-width:0}
- .site .dl-main .hero{display:none}
+ .site .dl-main .hero{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
  .site .ubanner{padding:20px 24px;margin-top:0}.site .ubanner b{font-size:26px}
  .site .dl-side{padding-top:22px;position:sticky;top:0}
  .site .sstats,.site .sgoal{display:flex}.site .sgoal{display:block}
@@ -703,7 +703,7 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .site .dl-nav button[aria-current=page]{color:#1a6fa6;color:light-dark(#1a6fa6,#8ccbf2)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
 .btn:focus-visible,.opt:focus-visible,.stone:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-@media (min-width:820px){.site .stop[style*="--o:1"] .lab{left:auto;right:calc(50% + 52px);text-align:right}}
+@media (min-width:820px){.site .stop.ll .lab{left:auto;right:calc(50% + 56px)}}
 @media (min-width:820px){.toast{left:50%;right:auto;width:min(560px,calc(100% - 32px));transform:translateX(-50%);text-align:center}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.ghost):not(:disabled),:root:not([data-theme=light]) .foot .btn{color:#06261a}:root:not([data-theme=light]) .foot.wrong .btn{color:#3a0d0a}:root:not([data-theme=light]) .ubanner{background:#13684a;box-shadow:0 4px 0 #0b4732}:root:not([data-theme=light]) .ubanner .btn{color:#13684a}:root:not([data-theme=light]) .wl-band{background-color:#13684a}}
 :root[data-theme=dark] .btn:not(.ghost):not(:disabled),:root[data-theme=dark] .foot .btn{color:#06261a}:root[data-theme=dark] .foot.wrong .btn{color:#3a0d0a}:root[data-theme=dark] .ubanner{background:#13684a;box-shadow:0 4px 0 #0b4732}:root[data-theme=dark] .ubanner .btn{color:#13684a}:root[data-theme=dark] .wl-band{background-color:#13684a}
@@ -807,16 +807,17 @@ html[data-bg=maghe]{--bgimg:url("media/bg-maghe.webp");--veil:linear-gradient(18
 .site .foot:not(.good):not(.wrong){background:var(--glass2);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .site .hero-bg{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 @media (max-width:819px){.site .wl-copy{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:24px;padding:16px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent)}}
-.site #app :is(h1,h2,h3,p,label,small,.small,.lab b,.lab span):not(.wl-band *):not(.ubanner *):not(.btn):not(.btn *){text-shadow:0 0 10px var(--bg),0 0 3px var(--bg),0 0 1px var(--bg)}
+.site #app :is(h1,h2,h3,p,label,small,.small,.lab b,.lab span):not(.wl-band *):not(.ubanner *):not(.chsign *):not(.btn):not(.btn *){text-shadow:0 0 10px var(--bg),0 0 3px var(--bg),0 0 1px var(--bg)}
 html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251,249,243,.78))}
 @media (prefers-reduced-motion:reduce){.site body:before{transition:none}}
 /* ---------- Theme 6: cut-out Maya, speed, parallax and celebrations ---------- */
 /* Maya stands on the scene (no box) */
 .greet .gmaya{flex:none;background:none;border:0;padding:0;margin:0 0 -4px;cursor:pointer;border-radius:16px;line-height:0}
-.greet .gmaya img{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);height:170px;width:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.greet .gmaya .anim{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);height:170px;width:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
 .greet .gmaya:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.greet .gmaya.hop img{animation:mJump .6s cubic-bezier(.3,1.3,.6,1)}
-@media (max-width:480px){.greet .gmaya img{height:140px}}
+.greet .gmaya.hop .anim{animation:mJump .6s cubic-bezier(.3,1.3,.6,1)}
+@media (max-width:480px){.greet .gmaya .anim{height:140px}}
+.finart video.fanim{animation:none}
 .finart .fanim{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);margin-bottom:14px;height:clamp(200px,26vw,260px);width:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25));animation:popIn .6s cubic-bezier(.3,1.6,.5,1) both}
 .ccimg[src*="bajai"],.ccimg[src*="maya"]{background:transparent;object-fit:contain}
 /* parallax scene: slightly larger than the screen so it can drift */
@@ -932,7 +933,7 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 .site .top,.site .wl-top{width:calc(100vw / var(--z,1));max-width:none;margin-left:calc(50% - 50vw / var(--z,1));margin-right:0;justify-self:start;align-self:start;padding-left:max(16px,calc(50vw / var(--z,1) - 50%));padding-right:max(16px,calc(50vw / var(--z,1) - 50%));border-radius:0;box-sizing:border-box}
 .site .wl-top{position:sticky;top:0;z-index:5}
 /* translator: the word cards on the right no longer stretch the left column */
-@media (min-width:820px){.site #app:has(.trbox){grid-template-rows:auto auto auto auto 1fr}.site #app:has(.trbox)>.tchips{grid-row:2/span 4}.site #app:has(.trbox)>.trd button{align-self:start}}
+@media (min-width:820px){.site #app:has(>.trbox){grid-template-rows:auto auto auto auto 1fr}.site #app:has(>.trbox)>.tchips{grid-row:2/span 4}.site #app:has(>.trbox)>.trd button{align-self:start}}
 /* small helper lines that sit straight on the scene get a soft plate so they stay readable */
 .site #app>p.small,.site .contrib>p.small,.site .contrib>label.fl,.site .lesson>p.small,.site .scr-ans>.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
 .site .lesson>p.small{margin-top:10px}
@@ -976,6 +977,100 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (min-width:1100px) and (pointer:fine){.site .dl-side{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}}
 @media (min-width:1100px) and (pointer:fine){.site .dl-side :is(.scard,.hubc,.lab,.note,.stat,.card){background:color-mix(in srgb,var(--glass) 84%,transparent)}}
 @media (prefers-reduced-transparency:reduce){:root{--pane:var(--glass2)}}
+/* ---------- Theme 9: inner pages share the home layout (website) ---------- */
+.site #app>header.subh{display:none}
+.site .dsub .dl-side{display:none}
+.site .pgban{margin-top:8px;margin-bottom:14px}
+.site .pgban b{font-size:24px}
+.site .pgban .pgback{margin-left:auto}
+.site .subm>p.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
+.site .sidego{width:100%}
+@media (max-width:819px){.site .subtop{position:sticky;top:0;z-index:5}.site .pgban{min-height:96px}}
+@media (min-width:820px){.site .dsub{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}.site .dsub .dl-nav{grid-row:auto}.site .dsub .subm{padding-bottom:30px}.site .pgban{margin-top:0}.site .pgban b{font-size:30px}}
+.site .subm :is(.decks,.cult,.sents,.words,.advgrid){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media (min-width:1100px){.site .dsub{grid-template-columns:minmax(200px,240px) minmax(0,1fr) minmax(300px,360px)}.site .dsub .dl-side{display:flex;grid-column:auto}}
+/* ===== Theme 10 (2026-12-12): paved village trail, 3D lesson stones, chapters of 6 with wooden signboards ===== */
+:root{--rd-sh:rgba(50,30,12,.22);--rd-edge:#8f6a3f;--rd-body:#d8bd8c;--rd-pave:#f4e8cc;--rd-glow:rgba(255,196,64,.5);--rd-done:#ffd25e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--rd-sh:rgba(0,0,0,.4);--rd-edge:#2e2316;--rd-body:#584430;--rd-pave:#7d6646;--rd-glow:rgba(240,170,50,.35);--rd-done:#e7ad3c}}
+:root[data-theme=dark]{--rd-sh:rgba(0,0,0,.4);--rd-edge:#2e2316;--rd-body:#584430;--rd-pave:#7d6646;--rd-glow:rgba(240,170,50,.35);--rd-done:#e7ad3c}
+.trail{overflow:visible;z-index:0}
+.trail .r-sh{stroke:var(--rd-sh)}.trail .r-edge{stroke:var(--rd-edge)}.trail .r-body{stroke:var(--rd-body)}
+.trail .r-pave{stroke:var(--rd-pave)}.trail .r-glow{stroke:var(--rd-glow);filter:blur(6px)}.trail .r-done{stroke:var(--rd-done)}
+.hill{position:relative}
+.hill .stop{min-height:124px}
+/* lesson stones */
+.stone{--st:#12935b;--st-hi:#45d48f;--st-side:#075a3a;width:82px;height:82px;border-radius:50%;border:0;color:#fff;cursor:pointer;
+ background:radial-gradient(circle at 50% 30%,var(--st-hi) 0 22%,var(--st) 70%);
+ box-shadow:inset 0 -7px 0 rgba(0,0,0,.16),inset 0 4px 0 rgba(255,255,255,.35),0 8px 0 var(--st-side),0 16px 20px -6px rgba(0,0,0,.4);
+ transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+.stone:before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(255,255,255,.38);border-bottom-color:rgba(255,255,255,.08);pointer-events:none}
+.stone svg{width:36px;height:36px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.22))}
+.stone.done{--st:#f2a516;--st-hi:#ffdd75;--st-side:#a86400;color:#fff;box-shadow:inset 0 -7px 0 rgba(0,0,0,.14),inset 0 4px 0 rgba(255,255,255,.45),0 8px 0 var(--st-side),0 0 0 6px rgba(255,200,70,.22),0 0 26px 4px rgba(255,190,60,.45)}
+.stone.lock{--st:#b3bab1;--st-hi:#d6dbd3;--st-side:#868f84;color:#4f5952;cursor:not-allowed;filter:saturate(.5)}
+:root[data-theme=dark] .stone.lock{--st:#3d4a43;--st-hi:#56645c;--st-side:#232c27;color:#b5c0b9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stone.lock{--st:#3d4a43;--st-hi:#56645c;--st-side:#232c27;color:#b5c0b9}}
+.stone.lock svg{filter:none;opacity:.85}
+@media (hover:hover){.stone:not(.lock):hover{transform:translateY(-5px) scale(1.05);filter:brightness(1.06)}}
+.stone:not(.lock):active,.stone.tap{transform:translateY(6px) scale(.97);box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 2px 0 var(--st-side),0 6px 10px -4px rgba(0,0,0,.4)}
+.stone.nope{animation:nope .4s}
+@keyframes nope{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+/* current stone: bigger, halo pulse, bouncing Start tag */
+.stop.cur .stone{width:96px;height:96px;outline:none;animation:popIn .45s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.stop.cur .stone svg{width:42px;height:42px}
+.stop.cur .stone:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:4px solid color-mix(in srgb,var(--green) 55%,transparent);animation:halo 2.2s ease-out 1s infinite;pointer-events:none}
+@keyframes halo{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.stop .go{position:absolute;left:50%;bottom:calc(50% + 58px);z-index:3;transform:translateX(-50%);padding:5px 14px;border-radius:12px;background:var(--card);color:var(--green);font:900 14px Nunito,Mukta,sans-serif;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--line);box-shadow:0 4px 0 var(--line),0 10px 18px -10px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none;animation:goBob 1.6s ease-in-out infinite}
+.stop .go:after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:var(--card);border:2px solid var(--line);border-top:0;border-left:0;transform:translate(-50%,-6px) rotate(45deg)}
+@keyframes goBob{50%{transform:translate(-50%,-6px)}}
+@media (max-width:819px){.stop .go{left:calc((var(--o) + 1.6) * 7% + 48px)}}
+/* lesson label cards */
+.hill .lab{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:0;align-items:center;text-align:left;padding:8px 14px 8px 8px;border-radius:16px;border:0;border-bottom:0;background:var(--glass,var(--card));box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent),0 12px 26px -14px rgba(20,40,30,.5)}
+.site .hill .stop .lab{padding:8px 14px 8px 8px;border:0}
+.hill .lab .ln{grid-row:1/span 3;align-self:center;min-width:34px;height:34px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font:900 16px Nunito,Mukta,sans-serif;background:#0a7a4f;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);text-shadow:none!important}
+.hill .stone.done~.lab .ln{background:#ffc94a;color:#3a2600}
+.hill .stone.lock~.lab .ln{background:#5c6661;color:#fff}
+.hill .lab b{font-size:17px;line-height:1.15}
+.hill .lab .npt{font-size:14px;line-height:1.25}
+.hill .stop.cur .lab{box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 0 0 2px color-mix(in srgb,var(--green) 60%,transparent),0 14px 28px -14px rgba(10,122,79,.6)}
+.site .stop.cur{min-height:140px}
+@media (min-width:820px){.site .stop.cur .lab{left:calc(50% + 62px)}.site .stop.cur.ll .lab{left:auto;right:calc(50% + 62px)}}
+/* chapter signboard: hand-painted wooden village sign on two posts; the trail passes under it like a gate */
+.chsign{position:relative;z-index:2;width:min(440px,94%);margin:64px auto 56px;padding-bottom:34px;animation:popIn .5s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.hill>.chsign:first-of-type{margin-top:34px}
+.chsign .cpost{position:absolute;left:16%;top:24px;bottom:0;width:16px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#4a2a12,#8a5a2e 45%,#5a3418);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.chsign .cpost.r{left:auto;right:16%}
+.chsign .plank{position:relative;padding:26px 22px 16px;border-radius:14px;text-align:center;color:#fff6e3;
+ background-color:#6e4020;
+ background-image:repeating-linear-gradient(180deg,transparent 0 34px,rgba(0,0,0,.2) 34px 36px,rgba(255,255,255,.06) 36px 37px),
+  repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),
+  linear-gradient(180deg,#8a552a,#6e4020);
+ border:3px solid #43250f;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -5px 0 rgba(0,0,0,.22),0 8px 0 #33190a,0 22px 26px -12px rgba(0,0,0,.55)}
+.chsign .plank:before,.chsign .plank:after{content:"";position:absolute;top:10px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9d7b5,#7d6a4f 60%,#3a2a18);box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.chsign .plank:before{left:10px}.chsign .plank:after{right:10px}
+.chsign .chtag{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:4px 14px;border-radius:9px;background:#ffc24a;color:#3a2200;border:2px solid #7a4a12;font:900 12px Nunito,Mukta,sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;box-shadow:0 3px 0 #7a4a12}
+.chsign h2{margin:0;font:900 clamp(21px,2.2vw,26px)/1.15 Nunito,Mukta,sans-serif;color:#fff6e3;text-shadow:0 2px 0 rgba(0,0,0,.35);letter-spacing:.01em}
+.chsign p{margin:4px 0 10px;font-size:14px;font-weight:700;color:#f6e7c8;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.chsign .chrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px}
+.chsign .pips{display:inline-flex;gap:5px}
+.chsign .pips i{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.32);box-shadow:inset 0 2px 0 rgba(0,0,0,.25),0 0 0 1.5px rgba(255,236,200,.35)}
+.chsign .pips i.on{background:radial-gradient(circle at 40% 35%,#fff0b0,#ffc24a 60%,#d98e00);box-shadow:0 0 8px rgba(255,200,70,.7)}
+.chsign .chn{font:800 13px Nunito,Mukta,sans-serif;color:#fff6e3}
+.chsign .chst{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 12px;border-radius:999px;font:900 13px Nunito,Mukta,sans-serif;background:rgba(0,0,0,.3);color:#fff6e3}
+.chsign .chst svg{width:16px;height:16px}
+.chsign .chst.ok{background:#ffc24a;color:#3a2200}
+.chsign.lock .plank{filter:saturate(.45)}
+.chsign.here .plank{box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -5px 0 rgba(0,0,0,.22),0 8px 0 #33190a,0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent),0 22px 26px -12px rgba(0,0,0,.55)}
+/* chapter reward chest */
+.chest{position:absolute;right:-8px;bottom:-4px;z-index:3;display:grid;justify-items:center;gap:0;padding:4px 6px;border:0;background:none;cursor:pointer;font:inherit;border-radius:14px}
+.chest span{margin-top:-4px;padding:2px 10px;border-radius:999px;background:#0a7a4f;color:#fff;font:900 13px Nunito,Mukta,sans-serif;box-shadow:0 3px 0 #075a3a;white-space:nowrap}
+.chest:not(.open) svg{animation:wig 3.2s ease-in-out 1.5s infinite;transform-origin:50% 90%}
+@keyframes wig{0%,80%,100%{transform:none}84%{transform:rotate(-8deg)}88%{transform:rotate(7deg)}92%{transform:rotate(-5deg)}96%{transform:rotate(3deg)}}
+.chest.open{cursor:default}.chest.open span{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.chest.pop svg{animation:jdPop .7s cubic-bezier(.3,1.7,.5,1)}
+@media (hover:hover){.chest:not(.open):hover svg{transform:translateY(-4px) scale(1.06)}}
+.trailend .chest{right:auto;left:14px;top:14px;bottom:auto}
+@media (max-width:819px){.chsign{margin:54px auto 46px}.chsign .plank{padding:24px 16px 14px}.chest{right:-4px;bottom:-10px}.hill .stop{padding-right:10px;gap:14px}.hill .lab{flex:1 1 auto;max-width:300px}.stone{width:74px;height:74px}.stop.cur .stone{width:86px;height:86px}.stone svg{width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){.stop.cur .stone:after,.stop .go,.chest svg,.chsign{animation:none!important}}
 </style>
 </head><body>
 
@@ -994,7 +1089,7 @@ const DHUT=[
  {id:"u1",title:"Hello & me",np:"नमस्ते र म",desc:"Greet people, say I and you",npd:"अभिवादन गर्नुहोस्, म र तिमी भन्नुहोस्",words:[
   ["jhorle","hello / greetings","नमस्ते"],["nga","I","म"],["nang","you","तिमी / तपाईं"],["ngau","my, mine","मेरो"],["secha","good","राम्रो"],["aley","yes, it is","हो"]]},
  {id:"u2",title:"Family",np:"परिवार",desc:"Mother, father and the household",npd:"आमा, बुबा र घरपरिवार",words:[
-  ["mai","mother","आमा"],["boi","father","बुबा"],["dajeko","older brother","दाजु"],["mija","child (son or daughter)","छोराछोरी"],["lenja","boy","केटा"],["mahaja","girl","केटी"]]},
+  ["mai","mother","आमा"],["boi","father","बुबा"],["dajeko","older brother","दाजु"],["mija","child (son or daughter)","छोराछोरी"],["lenja","boy, young man / husband","केटा / युवक / श्रीमान्"],["mahaja","girl, young woman / wife","केटी / युवती / श्रीमती"]]},
  {id:"u3",title:"Numbers 1 to 5",np:"अङ्क १ देखि ५",desc:"Count with Magar numerals",npd:"मगर अङ्कमा गन्नुहोस्",words:[
   ["kat","one (1)","एक"],["nis","two (2)","दुई"],["som","three (3)","तीन"],["buli","four (4)","चार"],["banga","five (5)","पाँच"]]},
  {id:"u4",title:"Home & food",np:"घर र खाना",desc:"Water, rice, house and village",npd:"पानी, भात, घर र गाउँ",words:[
@@ -1160,9 +1255,22 @@ const MPOSE={idle:"wave",talk:"talk",happy:["cheer","thumbs","yay"],sad:"think",
 const mPose=m=>{let p=MPOSE[m]||"talk";return Array.isArray(p)?p[Math.floor(Math.random()*p.length)]:p};
 const MIMG=(who,mood)=>who==="man"?PIC("bhim","mp mp-man"):who==="gran"?PIC("bajai","mp mp-gran"):PIC("maya-"+mPose(mood),"mp mp-wom");
 const MASCOT=(mood="idle",size="",who="both",cls="")=>`<div class="mascot ${mood} ${size} ${cls} w-${who}" aria-hidden="true">${who==="both"?MIMG("man",mood)+MIMG("wom",mood):MIMG(who,mood)}</div>`;
-/* Maya cut-out animations (animated WebP with transparency); a still shows first */
-const ANIM=(n,cls="")=>`<img class="anim ${cls}" src="${ART}${n}-a-still.webp" ${RM?"":`data-anim="${ART}${n}-a.webp"`} alt="" aria-hidden="true" decoding="async" draggable="false">`;
-const wakeAnims=root=>{if(RM)return;const go=()=>(root||document).querySelectorAll("img.anim[data-anim]").forEach(i=>{const a=new Image();a.onload=()=>{i.src=a.src};a.src=i.dataset.anim;i.removeAttribute("data-anim")});("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600)};
+/* Maya cut-out animations at 24 fps. Transparent WebM video where the browser shows video transparency
+   (Chrome, Edge, Firefox, Android app); animated WebP on Safari/iOS, which can't. A still shows first.
+   "Once" clips (the thumbs-up) play through and hold their last frame instead of looping. */
+const AVID=(()=>{const u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Safari\//.test(u)&&!/Chrom(e|ium)|Android|Firefox|Edg\//.test(u)))return false;try{return !!document.createElement("video").canPlayType('video/webm; codecs="vp9"')}catch(e){return false}})();
+const AONCE={"maya-goal":3500},animSrc=n=>ART+n+"-a."+(AVID?"webm":"webp");
+const ANIM=(n,cls="")=>`<img class="anim ${cls}" src="${ART}${n}-a-still.webp" ${RM?"":`data-anim="${n}"`} alt="" aria-hidden="true" decoding="async" draggable="false">`;
+const ABLOB={};const freshAnim=n=>(ABLOB[n]||(ABLOB[n]=fetch(animSrc(n)).then(r=>{if(!r.ok)throw 0;return r.blob()}))).then(b=>URL.createObjectURL(b));
+/* swap element el (still, video or image) for animation n once it is ready; onEnd runs when a once-clip finishes */
+const swapAnim=(el,n,onEnd)=>{const once=n in AONCE;
+ if(AVID){const v=document.createElement("video");v.className=el.className;v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.disablePictureInPicture=true;v.loop=!once;v.preload="auto";
+  v.addEventListener("loadeddata",()=>{if(!el.isConnected)return;el.replaceWith(v);const r=v.play();if(r&&r.catch)r.catch(()=>{})},{once:true});
+  if(onEnd){v.addEventListener("ended",onEnd,{once:true});v.addEventListener("error",onEnd,{once:true})}
+  v.src=animSrc(n);return}
+ const show=u=>{const a=new Image();a.onload=()=>{if(!el.isConnected)return;if(el.tagName!=="IMG"){const i=new Image();i.className=el.className;i.alt="";el.replaceWith(i);el=i}el.src=u;if(onEnd)setTimeout(onEnd,AONCE[n])};a.onerror=()=>onEnd&&onEnd();a.src=u};
+ once?freshAnim(n).then(show).catch(()=>show(animSrc(n))):show(animSrc(n))};
+const wakeAnims=root=>{if(RM)return;const go=()=>(root||document).querySelectorAll("img.anim[data-anim]").forEach(i=>{const n=i.dataset.anim;i.removeAttribute("data-anim");swapAnim(i,n)});("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600)};
 /* change a character's mood (and Maya's pose) in place */
 const mSet=(m,mood)=>{if(!m)return;m.classList.remove("idle","talk","happy","sad","dance","listen","enter");void m.offsetWidth;m.classList.add(mood);const w=m.querySelector(".mp-wom");if(w)w.src=ART+"maya-"+mPose(mood)+".webp"};
 let PRELOADED=0;const preloadArt=()=>{if(PRELOADED++)return;["cheer","thumbs","yay","think","listen","talk","oh","wave"].forEach(p=>{const i=new Image();i.src=ART+"maya-"+p+".webp"})};
@@ -1181,8 +1289,8 @@ const PAL=(i,o,u)=>{if(i%2!==1||!u.words||!u.words.length)return"";const k=PALS[
  const pic=k[0]==="scene"?`<span class="pmed">${PIC(k[1],"","")}</span><span class="pcap">${esc(T(k[2],k[3]))}</span>`:k[0]==="bhim"?PIC("bhim","pchar"):PIC("maya-"+k[1],"pchar");
  return `<button class="pal ${side} ${k[0]==="scene"?"psc":""}" data-pal="${i}" aria-label="${k[0]==="scene"?esc(T(k[2],k[3]))+": ":""}${T(`hear a word from unit ${i+1}`,`एकाइ ${NUM(i+1)} को एउटा शब्द सुन्नुहोस्`)}">${pic}<span class="pbub" aria-live="polite"></span></button>`};
 /* a picture for each unit's topic on the home banner */
-const UART={u1:"hello",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals"};
-const URING=(done,total)=>{const C=2*Math.PI*22,p=total?done/total:0;return `<svg class="uring" viewBox="0 0 56 56" role="img" aria-label="${T(`${done} of ${total} units done in this section`,`यो खण्डमा ${NUM(total)} मध्ये ${NUM(done)} एकाइ सकियो`)}"><circle cx="28" cy="28" r="22" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="#ffc24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">${NUM(done)}/${NUM(total)}</text></svg>`};
+const UART={u1:"hello",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",u31:"family",u32:"family",u33:"people",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals",k6:"family",k7:"family",k8:"people",k9:"home"};
+const URING=(done,total)=>{const C=2*Math.PI*22,p=total?done/total:0;return `<svg class="uring" viewBox="0 0 56 56" role="img" aria-label="${T(`${done} of ${total} units done in this chapter`,`यो अध्यायमा ${NUM(total)} मध्ये ${NUM(done)} एकाइ सकियो`)}"><circle cx="28" cy="28" r="22" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="#ffc24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">${NUM(done)}/${NUM(total)}</text></svg>`};
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
  return `<div class="greet"><button class="gmaya" id="gmaya" aria-label="${T("Say hello to Maya","मायालाई नमस्ते भन्नुहोस्")}">${ANIM(S.dayXp>=DAILY_GOAL?"maya-goal":"maya-idle")}</button><div class="bubble"><b>${a[0]}</b><span>${a[1]}</span></div></div>`};
@@ -1190,7 +1298,32 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.09-1515";
+/* chapters: the trail is split into groups of CH units, each opened by a wooden village signboard */
+const CH=6;
+const CHN=[["First words","पहिला शब्द","Greetings, family, numbers and food","अभिवादन, परिवार, अङ्क र खाना"],
+ ["Everyday Magar","दैनिक मगर","Questions, the body, people and colours","प्रश्न, शरीर, मान्छे र रङ"],
+ ["Village life","गाउँको जीवन","Feelings, the market, family and the forest","भावना, बजार, परिवार र वन"],
+ ["Doing and feeling","काम र भावना","Little creatures, actions and the mind","साना जीव, काम र मन"],
+ ["Culture and stories","संस्कृति र कथा","Nature, time, Magar culture and stories","प्रकृति, समय, मगर संस्कृति र कथा"],
+ ["Family and relatives","परिवार र नातेदार","Grandparents, in-laws, uncles and aunts","हजुरबा-हजुरआमा, नातेदार, मामा र काका"]];
+const chUnits=c=>COURSE.slice(c*CH,c*CH+CH);
+const chName=c=>COURSE===DHUT&&CHN[c]?T(CHN[c][0],CHN[c][1]):T(COURSE[c*CH].title,COURSE[c*CH].np);
+const chGoal=c=>COURSE===DHUT&&CHN[c]?T(CHN[c][2],CHN[c][3]):chUnits(c).slice(0,3).map(u=>T(u.title,u.np)).join(", ");
+const CHEST_XP=20,chestKey=c=>(S.dialect==="kham"?"k":"d")+c;
+const CHEST_SVG=open=>`<svg viewBox="0 0 64 56" width="52" height="46" aria-hidden="true"><ellipse cx="32" cy="52" rx="26" ry="4" fill="rgba(0,0,0,.25)"/>${open?`<path d="M8 22 L12 4 H52 L56 22Z" fill="#7a4520" stroke="#3d220e" stroke-width="2.5"/><path d="M14 20 l3-12 h30 l3 12z" fill="#2b1608"/><g fill="#ffd34d" stroke="#b77a00" stroke-width="1.5"><circle cx="24" cy="21" r="5"/><circle cx="33" cy="18" r="5"/><circle cx="41" cy="22" r="5"/></g>`:`<path d="M8 26 Q8 8 32 8 Q56 8 56 26Z" fill="#a0612c" stroke="#3d220e" stroke-width="2.5"/><path d="M8 26 Q8 8 32 8 Q56 8 56 26" fill="none" stroke="#ffc24a" stroke-width="0"/>`}<rect x="8" y="24" width="48" height="24" rx="3" fill="#8a5126" stroke="#3d220e" stroke-width="2.5"/><path d="M8 32 H56" stroke="#3d220e" stroke-width="2"/><g fill="#ffc24a" stroke="#7a4a12" stroke-width="1.5"><rect x="13" y="${open?24:8}" width="5" height="${open?24:40}" rx="1"/><rect x="46" y="${open?24:8}" width="5" height="${open?24:40}" rx="1"/><rect x="27" y="27" width="10" height="11" rx="2"/></g><circle cx="32" cy="32" r="1.8" fill="#3d220e"/></svg>`;
+/* reward chest for finishing chapter c: shown once every unit of the chapter is done */
+const CHEST=c=>{const us=chUnits(c);if(!us.length||!us.every(u=>S.done[u.id]))return"";const got=S.chest&&S.chest[chestKey(c)];
+ return `<button class="chest${got?" open":""}" data-chest="${c}" ${got?'aria-disabled="true"':""} aria-label="${got?T(`Chapter ${c+1} reward collected`,`अध्याय ${NUM(c+1)} को पुरस्कार लिइसकियो`):T(`Open the chapter ${c+1} reward: ${CHEST_XP} XP`,`अध्याय ${NUM(c+1)} को पुरस्कार खोल्नुहोस्: ${NUM(CHEST_XP)} XP`)}">${CHEST_SVG(got)}<span>${got?T("Collected","लिइयो"):`+${NUM(CHEST_XP)} XP`}</span></button>`};
+/* the signboard that opens chapter c (ci = index of the current unit) */
+const SIGNB=(c,ci)=>{const us=chUnits(c),n=us.filter(u=>S.done[u.id]).length,open=unlocked(c*CH),full=n===us.length,nch=Math.ceil(COURSE.length/CH),a=c*CH+1,b=c*CH+us.length,here=ci>=c*CH&&ci<c*CH+CH;
+ const st=full?`<span class="chst ok">${I.star}${T("Chapter complete","अध्याय पूरा भयो")}</span>`:!open?`<span class="chst lk">${I.lock}${T(`Finish chapter ${c} to open`,`खोल्न अध्याय ${NUM(c)} सक्नुहोस्`)}</span>`:`<span class="chst">${here&&n?T(`${us.length-n} to go`,`${NUM(us.length-n)} बाँकी`):T("You are here","तपाईं यहाँ हुनुहुन्छ")}</span>`;
+ return `<div class="chsign${open?"":" lock"}${full?" full":""}${here?" here":""}" style="--i:${c*CH}" role="group" aria-labelledby="chs${c}">
+  <span class="cpost" aria-hidden="true"></span><span class="cpost r" aria-hidden="true"></span>
+  <div class="plank"><span class="chtag">${T(`Chapter ${c+1} of ${nch}`,`अध्याय ${NUM(c+1)} / ${NUM(nch)}`)}</span>
+   <h2 id="chs${c}">${esc(chName(c))}</h2><p>${esc(chGoal(c))}</p>
+   <div class="chrow"><span class="pips" aria-hidden="true">${us.map(u=>`<i class="${S.done[u.id]?"on":""}"></i>`).join("")}</span><span class="chn">${T(`Units ${a} to ${b} · ${n}/${us.length} done`,`एकाइ ${NUM(a)} देखि ${NUM(b)} · ${NUM(us.length)} मध्ये ${NUM(n)} सकियो`)}</span></div>
+   ${st}</div>${c>0?CHEST(c-1):""}</div>`};
+const APPV="2026.12.12-0353";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1198,20 +1331,18 @@ function home(){
  const pct=Math.min(1,S.dayXp/DAILY_GOAL),C=2*Math.PI*34;
  const learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
  const ci0=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k)),ci=ci0;
- const SECT=[[T("Section 1 · First words","खण्ड १ · पहिला शब्द"),T("Units 1 to 10","एकाइ १ देखि १०")],[T("Section 2 · Everyday Magar","खण्ड २ · दैनिक मगर"),T("Units 11 to 20","एकाइ ११ देखि २०")],[T("Section 3 · Going further","खण्ड ३ · अझ अगाडि"),T("Units 21 to 30 · harder lessons","एकाइ २१ देखि ३० · कडा पाठ")]];
  const stops=COURSE.map((u,i)=>{
-  const done=!!S.done[u.id],open=unlocked(i),o=[0,1,1.6,1,0,-1,-1.6,-1][i%8];
-  const sec=COURSE.length>10&&i%10===0&&SECT[i/10]?`<div class="sect"><b>${SECT[i/10][0]}</b><span>${SECT[i/10][1]}</span></div>`:"";
-  return `${sec}<div class="stop${i===ci?" cur":""}" style="--o:${o};--i:${i}">${PAL(i,o,u)}
-   <button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${esc(u.title)}${open?"":" (locked)"}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
-   <div class="lab"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span>${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
+  const done=!!S.done[u.id],open=unlocked(i),j=i%CH,c=(i-j)/CH,o=(c%2?-1:1)*[0,.95,1.45,.95,0,-.95][j];
+  return `${j===0?SIGNB(c,ci):""}<div class="stop${i===ci?" cur":""}${o>0?" ll":""}" style="--o:${o};--i:${i}">${PAL(i,o,u)}
+   ${i===ci?`<span class="go" aria-hidden="true">${S.done[COURSE[0].id]?T("Next","अर्को"):T("Start","सुरु")}</span>`:""}<button class="stone ${done?"done":open?"":"lock"}" data-u="${i}" aria-label="${T(`Unit ${i+1}`,`एकाइ ${NUM(i+1)}`)}: ${esc(T(u.title,u.np))}${done?T(" (done)"," (सकियो)"):open?"":T(" (locked)"," (बन्द)")}" ${open?"":"aria-disabled=true"}>${done?I.check:open?I.star:I.lock}</button>
+   <div class="lab"><span class="ln">${NUM(i+1)}</span><b>${esc(T(u.title,u.np))}</b><span class="npt">${esc(T(u.np,u.title))}</span><span class="ld">${esc(T(u.desc,u.npd))}${done?T(" · done"," · सकियो"):""}</span></div></div>`}).join("");
  const cu=COURSE[ci<0?COURSE.length-1:ci];
  $("app").innerHTML=`
  <header class="top homet"><span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span>${NAV("home")}
   <span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span>
   <span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span></header>
  <div class="dl">
- <aside class="dl-nav"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
+ <aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
   <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k==="home"?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
  <main class="dl-main">
  <section class="hero">
@@ -1225,16 +1356,16 @@ function home(){
  </section>
 ${GREET()}
  <div class="ubanner">${(()=>{const k=cu&&UART[cu.id]||"village";return `<img class="uart" src="${ART}u-${k}.webp" alt="" aria-hidden="true" decoding="async">`})()}<div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
-  ${(()=>{const ix=ci<0?COURSE.length-1:ci,s0=Math.floor(ix/10)*10,sec=COURSE.slice(s0,s0+10);return URING(sec.filter(u=>S.done[u.id]).length,sec.length)})()}<button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
+  ${(()=>{const ix=ci<0?COURSE.length-1:ci,s0=Math.floor(ix/CH)*CH,sec=COURSE.slice(s0,s0+CH);return URING(sec.filter(u=>S.done[u.id]).length,sec.length)})()}<button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
  ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
  <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
- ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
+ ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}${CHEST(Math.ceil(COURSE.length/CH)-1)}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
  <div class="row-btns qlinks"><button class="btn ghost" id="trn">${T("Translate","अनुवाद")}</button>
   <button class="btn ghost" id="abc">${T("Alphabet","वर्णमाला")}</button>
   <button class="btn ghost" id="list">${T("Word list","शब्दसूची")}</button>
   <button class="btn ghost" id="addw">${T("Add a word","शब्द थप्नुहोस्")}</button>${ADMIN?`<button class="btn" id="rev">${revLabel()}</button>`:""}</div>
  </main>
- <aside class="dl-side">
+ <aside class="dl-side" aria-label="${T("Your progress","तपाईंको प्रगति")}">
   <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
   <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(DAILY_GOAL)} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
    <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
@@ -1259,8 +1390,8 @@ ${GREET()}
  <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>
  </aside></div>`;
  drawTrail();wireVids();wakeAnims();
- if($("gmaya"))$("gmaya").onclick=e=>{const b=e.currentTarget,i=b.querySelector("img");b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");
-  if(!RM&&!b.dataset.busy){b.dataset.busy=1;const old=i.src,a=new Image();a.onload=()=>{i.src=a.src};a.src=ART+"maya-goal-a.webp";setTimeout(()=>{i.src=old;delete b.dataset.busy},4200)}
+ if($("gmaya"))$("gmaya").onclick=e=>{const b=e.currentTarget;b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");
+  if(!RM&&!b.dataset.busy){b.dataset.busy=1;let done=0;const back=()=>{if(done++)return;b.classList.remove("hop");const c=b.querySelector(".anim");if(c)swapAnim(c,"maya-idle");delete b.dataset.busy};swapAnim(b.querySelector(".anim"),"maya-goal",back);setTimeout(back,6000)}
   const w=findW("jhorle");if(w&&w[3])say(w[3],"mg")};
  {let jd=null;try{jd=sessionStorage.getItem("jhorle-just");sessionStorage.removeItem("jhorle-just")}catch(e){}
   const st=jd&&document.querySelector(`.stone[data-u="${COURSE.findIndex(u=>u.id===jd)}"]`);
@@ -1271,7 +1402,12 @@ ${GREET()}
    document.querySelectorAll(".pal.on").forEach(x=>x!==pb&&x.classList.remove("on"));const bub=pb.querySelector(".pbub");bub.innerHTML=`<b>${esc(w[0])}</b> ${esc(T(w[1],w[2]))}`;
    pb.classList.remove("on","hop");void pb.offsetWidth;pb.classList.add("on","hop");const im=pb.querySelector(".pchar[src*='maya-']");if(im)im.src=ART+"maya-"+mPose("happy")+".webp";
    if(w[3])say(w[3],"mg");clearTimeout(pb._t);pb._t=setTimeout(()=>pb.classList.remove("on"),4000);return}
-  const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(unlocked(i))startLesson(i)};
+  const ch=e.target.closest(".chest");if(ch){if(ch.classList.contains("open"))return;const c=+ch.dataset.chest;S.chest=S.chest||{};if(S.chest[chestKey(c)])return;
+   S.chest[chestKey(c)]=1;rollDay();S.xp+=CHEST_XP;S.dayXp+=CHEST_XP;save();ch.classList.add("open","pop");ch.setAttribute("aria-disabled","true");
+   ch.setAttribute("aria-label",T(`Chapter ${c+1} reward collected`,`अध्याय ${NUM(c+1)} को पुरस्कार लिइसकियो`));ch.innerHTML=CHEST_SVG(true)+`<span>+${NUM(CHEST_XP)} XP!</span>`;
+   document.querySelectorAll('.pill[title="Total XP"]').forEach(p=>p.innerHTML=`${I.gem}${NUM(S.xp)} XP`);toast(T(`Chapter ${c+1} reward: +${CHEST_XP} XP`,`अध्याय ${NUM(c+1)} को पुरस्कार: +${NUM(CHEST_XP)} XP`));return}
+  const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(!unlocked(i)){b.classList.remove("nope");void b.offsetWidth;b.classList.add("nope");return}
+  if(RM)return startLesson(i);b.classList.add("tap");setTimeout(()=>startLesson(i),170)};
  $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
  $("list").onclick=wordList;
  $("abc").onclick=()=>alpha();
@@ -1309,7 +1445,7 @@ const ILL={
   <rect x="90" y="132" width="190" height="64" rx="22" fill="var(--green)"/><path d="M250 196l12 22-34-22z" fill="var(--green)"/><text x="185" y="172" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Mukta">ङा ज्यात् ज्याकी</text></svg>`,
  streak:()=>`<svg viewBox="0 0 300 240" class="ill" aria-hidden="true"><path d="M150 20c10 40 70 60 70 120a70 70 0 0 1-140 0c0-40 30-50 30-80 20 10 30 30 30 50 10-20 20-50 10-90z" fill="#ffb020"/><path d="M150 120c5 20 35 30 35 60a35 35 0 0 1-70 0c0-20 15-25 15-40 10 5 15 15 15 25 5-10 10-25 5-45z" fill="#e8641e"/>
   <rect x="190" y="30" width="96" height="44" rx="22" fill="#fff" stroke="var(--line)" stroke-width="3"/><text x="238" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="var(--green)" font-family="Nunito">+15 XP</text></svg>`};
-const WSEC=[["path","Bite-size. Playful. Free.","Short lessons on a trail of 30 units. Earn XP, keep your streak and unlock the next stop. No sign-up, no fees.","छोटा पाठ, ३० एकाइको बाटो। XP कमाउनुहोस्, लय जोगाउनुहोस् र अर्को पाइला खोल्नुहोस्।"],
+const WSEC=[["path","Bite-size. Playful. Free.","Short lessons on a trail of 33 units. Earn XP, keep your streak and unlock the next stop. No sign-up, no fees.","छोटा पाठ, ३३ एकाइको बाटो। XP कमाउनुहोस्, लय जोगाउनुहोस् र अर्को पाइला खोल्नुहोस्।"],
  ["akkha","Read Magar's own script","Learn the Magar Akkha alphabet letter by letter, with sounds and quizzes, plus Devanagari spelling for every word.","मगर अक्खा लिपि अक्षर-अक्षर सिक्नुहोस्, ध्वनि र प्रश्नोत्तरसहित।"],
  ["chat","Translate as you type","Type Nepali (Devanagari or Roman) or English and see the Magar words appear, each with a speaker button.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजी टाइप गर्नुहोस्, मगर शब्द तुरुन्तै देखिन्छ।"],
  ["streak","Stay motivated","Daily goals, streaks and reviews that bring words back before you forget them. Works offline too.","दैनिक लक्ष्य, लय र दोहोर्याइ। इन्टरनेटबिना पनि चल्छ।"]];
@@ -1352,10 +1488,13 @@ function welcome(){
 }
 function drawTrail(){
  const h=$("hill"),t=$("trail");if(!h)return;const hb=h.getBoundingClientRect();
- const pts=[...h.querySelectorAll(".stone")].map(s=>{const r=s.getBoundingClientRect();return[r.left-hb.left+r.width/2,r.top-hb.top+r.height/2]});
- let d=pts.length?`M${pts[0][0]} ${pts[0][1]}`:"";
- for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`}
- t.innerHTML=`<path d="${d}" fill="none" stroke="color-mix(in srgb,var(--green) 35%,transparent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>`;
+ const els=[...h.querySelectorAll(".stone,.chsign .plank")];
+ const pts=els.map(s=>{const r=s.getBoundingClientRect();return[r.left-hb.left+r.width/2,r.top-hb.top+(s.classList.contains("plank")?r.height*.6:r.height/2)]});
+ const path=n=>{let d=pts.length?`M${pts[0][0]} ${pts[0][1]}`:"";for(let i=1;i<n;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`}return d};
+ const all=path(pts.length),cur=els.findIndex(s=>s.closest(".stop.cur")),nd=cur<0?(COURSE.every(u=>S.done[u.id])?pts.length:0):cur+1;
+ const sw=Math.max(30,Math.min(46,(els[0]?els.find(e=>e.classList.contains("stone")).offsetWidth:80)*(innerWidth<820?.46:.56)));
+ t.innerHTML=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="r-sh" d="${all}" stroke-width="${sw+8}" transform="translate(0 6)"/><path class="r-edge" d="${all}" stroke-width="${sw+6}"/><path class="r-body" d="${all}" stroke-width="${sw}"/>
+  ${nd>1?`<path class="r-glow" d="${path(nd)}" stroke-width="${sw}"/>`:""}<path class="r-pave" d="${all}" stroke-width="${sw*.58}" stroke-dasharray="${sw*.42} ${sw*.5}"/>${nd>1?`<path class="r-done" d="${path(nd)}" stroke-width="${sw*.58}" stroke-dasharray="${sw*.42} ${sw*.5}"/>`:""}</g>`;
 }
 const ro=new ResizeObserver(()=>drawTrail());ro.observe(document.body);
 
@@ -1507,14 +1646,27 @@ const EXTRA=[
  ["loki","to buy","किन्नु","लोकी"],["arlaki","to sell","बेच्नु","अर्लाकी"],["buki","to carry","बोक्नु","बुकी"],["geski","to play","खेल्नु","गेस्की"],
  ["kherni","to run","दगुर्नु","खेर्नी"],["kalni","to climb, ride","चढ्नु","काल्नी"],["jatki","to do","गर्नु","जात्की"],["siki","to die","मर्नु","सिकी"]];
 /* From the project dataset (magar-data/app_merge_candidates.json), non-commercial-only rows left out. */
-const EXTRA2=[["lisara","a flower about to bloom","फक्रन लागेको फूल","लीसरा"],["chesches","a little bit","अलिअलि","चेस्चेस्"],["bikch gin","aching heart","दुखेको मन","बीक्च गीन"],["ra","and","र","र"],["tahrah","arrive","आइपुग्नु","टाह्राह्"],["jeschyo","attractive","आकर्षक","जेस्च्यो"],["hyok","be able","सक्नु","ह्योक्"],["chyak","be noisy","हल्ला गर्नु","च्याक्"],["chha","be sick","बिरामी हुनु","चा"],["sehchyo","beautiful","राम्रो / सुन्दर","सेह्च्यो"],["gwa","bird","चरा","ग्वा"],["chikchyo","black","कालो","चिक्च्यो"],["mihyu","blood","रगत","मिह्यु"],["rus","bone","हड्डी","रुस्"],["khas","build","बनाउनु","खास्"],["lenki","to catch sight of","भेट्नु / देख्नु","लेन्कि"],["jaja wakhat","childhood","बाल्यावस्था","जजा वखत"],["jaja-ahan","children's story","बालकथा","जजा-आहान"],["jumhchyo","cold","चिसो","जुम्ह्च्यो"],["khyoh","come out, emerge","निस्कनु","ख्योह्"],["lis","country","देश","लीस"],["rewas","custom, tradition","चलन","रेवस"],["kumchyo","damp","ओसिलो","कुम्च्यो"],["syah","dance","नाच्नु","स्याह्"],["lupchyo","deep","गहिरो","लुप्च्यो"],["lupch rah","deep pool","गहिरो दह","लुप्च रह"],["rischyo","dirty","फोहोर","रिस्च्यो"],["mamyakni","don't forget","नबिर्स","माम्याक्नी"],["bahat","drama, play","नाटक","बाहट"],["ga","drink; smoke (a cigarette)","पिउनु","गा"],["kap","ear","कान","काप्"],["langghan","effort, attempt","प्रयास","लङ्घन"],["mijhar","eldest (son)","जेठा","मिझार"],["mirik","essay","निबन्ध","मीरीक"],["deschyo","fat","मोटो","डेस्च्यो"],["maha","female","पोथी / स्त्री","माहा"],["parchhas","fifty","पचास","पार्चास्"],["mhe","fire","आगो","म्हे"],["rohasar","flower of love","प्रेमफूल","रोहसार"],["ngerahan","folk tale","लोककथा","ङेराहान"],["mhorhchyo","foolish","मूर्ख","म्होर्ह्च्यो"],["mhyak","to forget","बिर्सनु","म्ह्याक"],["bhori","full","भरिएको","भोरि"],["lotna oski","to gaze","टोलाएर हेर्नु","लोट्ना ओस्कि"],["yah","give","दिनु","याह्"],["chamkaski","to glare, shine brightly (of the sun)","चम्कनु","चाम्कास्कि"],["miris khehwar oski","to glare at","आँखा तरेर हेर्नु","मिरिस् खेह्वार् ओस्कि"],["baje","grandmother","हजुरआमा","बाजे"],["phi","green","हरियो","फि"],["jha","ground","भुइँ / जमिन","झा"],["chheten","gun","बन्दुक","छेटेन"],["goh","harvest","भित्र्याउनु / काट्नु (बाली)","गोह्"],["ashe","he / she (that person)","उनी","आशे"],["se","hear","सुन्नु","से"],["dus","help","सहयोग गर्नु","डुस्"],["rhang","horn","सिङ","र्हाङ्"],["khanchyo","hot","तातो","खान्च्यो"],["ghanta","hour","घण्टा","घान्ट"],["mekhe","intestines","आन्द्रा","मेखे"],["le","is, there is (copula, Tanahu)","छ","ले"],["karuha","Karuha (a Magar dance)","कौरा नाच","कारुहा"],["sat","kill","मार्नु","साट्"],["ghunda","knee","घुँडा","घुन्डा"],["miwharh","knowledge","ज्ञान","मिव्हार्ह्"],["lha","leaf","पात","ल्हा"],["babuja","little boy","सानो केटा","बाबुजा"],["nani","little sister","बहिनी","नानि"],["sin","liver","कलेजो","सिन्"],["jiw-sim","living and dying","बाँच्नु-मर्नु","जीव-सीम"],["lhotchyo","long","लामो","ल्होट्च्यो"],["oski","to look, see, watch, visit","हेर्नु","ओस्कि"],["paki","to look for, search","खोज्नु","पाकि"],["gheras","louse","जुम्रा","घेरास्"],["langaghau roh","love for the village","गाउँको माया","लाङघौ रोह"],["bhormi","man, person","मान्छे","भोर्मि"],["kura","matter, talk","कुरा","कुरा"],["sya","meat","मासु","स्या"],["sahak","month","महिना","साहाक्"],["maiyo mirap","mother's weeping","आमाको रोदन","मैयो मीराप"],["pahar","mountain","पहाड","पाहार्"],["dunchyo","muddy","धमिलो","डुन्च्यो"],["jihch ngau lis","my suffering country","तड्पिएको मेरो देश","जीह्च ङऊ लीस"],["myarmin","name","नाम","म्यार्मिन्"],["kanthmala","necklace","कण्ठमाला","कान्ठ्माला"],["mim","nest","गुँड","मिम्"],["minam","new","नयाँ","मिनाम्"],["nambi","night","रात","नाम्बि"],["naha","nose","नाक","नाहा"],["abo","now","अब","आबो"],["arhinchyo","numb","लाटिएको","आर्हिन्च्यो"],["e daje daiko","O brothers and sisters","ए दाजु दिदीहरू","ए डाजे डईको"],["kat lisar","one bud","एउटा कोपिला","काट लीसार"],["kanung meyong","our pain","हाम्रो बेदना","कानूङ मेयोङ"],["bahire","outside","बाहिर","बाहिरे"],["lukurdham","owl","लाटोकोसेरो","लुकुर्ढाम्"],["lam","path","बाटो","लाम्"],["aarchyuhwar oski","to peep","चियाएर हेर्नु","आआर्च्युह्वार् ओस्कि"],["rikma","pen","कलम","रीक्मा"],["bharmi","person","मान्छे","भार्मि"],["rilhing","poem","कविता","रील्हीङ"],["bir","pomelo","भोगटे","बिर्"],["myertung","pomelo tree","भोगटेको रूख","म्येर्टुङ्"],["myarkhis","putrid (thing)","कुहिएको","म्यार्खिस्"],["yanbhu","rainbow","इन्द्रेणी","याँभु"],["gyachyo","red","रातो","ग्याच्यो"],["langghake arametnang","remembering the village","गाउँलाई सम्झँदा","लाङ्घाके आरमेट्नाङ"],["mhinhchyo","ripe","पाकेको","म्हिन्ह्च्यो"],["bhog","run away, escape","भाग्नु","भोग्"],["te","say","भन्नु","टे"],["gap","scoop (water)","उधिन्नु / झिक्नु","गाप्"],["rup","sew","सिउनु","रुप्"],["retchyo","sharp","धारिलो","रेट्च्यो"],["tunahan","short story","लघुकथा","टुनाहान"],["lhing","sing","गाउनु","ल्हिङ्"],["gunya","skirt","गुन्यू","गुञा"],["nam","sky","आकाश","नाम्"],["rutchyo","slender","पातलो","रुट्च्यो"],["mharchyo","small","सानो","म्हार्च्यो"],["nhamchyo","smooth","चिल्लो","न्हाम्च्यो"],["lhing","song","गीत","ल्हीङ"],["mekher","speed","गति","मेखेर्"],["thukchyo","spicy","पिरो","ठुक्च्यो"],["tuga","star","तारा","टुगा"],["kat takei oski","to stare","एकोहोरो हेर्नु","काट् टाकेइ ओस्कि"],["ganh","startle","तर्साउनु","गान्ह्"],["lhung","stone","ढुङ्गा","ल्हुङ्"],["ahan","story","कथा","आहान"],["nankhan","sun","घाम","नान्खान्"],["jyapchyo","tasty","मीठो","ज्याप्च्यो"],["hose","that","त्यो","होसे"],["bhurmahwach gwaja","the bird that flies away","उडिजाने चरी","भूर्मह्वाच ग्वाजा"],["sahidakung manam","the martyr's dream","सहिदको सपना","सहीडकूङ मानाम"],["ise","this","यो","इसे"],["loh","throw away","फाल्नु","लोह्"],["chhinikung prung","today's bud","आजको कोपिला","छीनीकूङ प्रूङ"],["myertung","tree","रूख","म्येर्टुङ्"],["mirang","value, price","मूल्य","मीराङ"],["dherai","very, a lot","धेरै","ढेरै"],["mingak gomhok","vocabulary collection","शब्द सङ्ग्रह","मीङाक गोम्होक"],["bil","wear","लाउनु","बिल्"],["lhesm rahanang","when coming back","फर्किएर आउँदा","ल्हेस्म राहानाङ"],["phoksing watnang","when the sal tree blooms","साल फुल्दा","फोक्सिङ वाट्नाङ"],["bochyo","white","सेतो","बोच्यो"],["hi","why / what","किन / के","हि"],["mahja","wife","श्रीमती","माह्जा"],["mhan","woven bag","झोला","म्हान्"],["mahajaja","young girl","सानी केटी","माहाजाजा"],["arnam","young woman","युवती","आर्नाम्"]];
+const EXTRA2=[["lisara","a flower about to bloom","फक्रन लागेको फूल","लीसरा"],["chesches","a little bit","अलिअलि","चेस्चेस्"],["bikch gin","aching heart","दुखेको मन","बीक्च गीन"],["ra","and","र","र"],["tahrah","arrive","आइपुग्नु","टाह्राह्"],["jeschyo","attractive","आकर्षक","जेस्च्यो"],["hyok","be able","सक्नु","ह्योक्"],["chyak","be noisy","हल्ला गर्नु","च्याक्"],["chha","be sick","बिरामी हुनु","चा"],["sehchyo","beautiful","राम्रो / सुन्दर","सेह्च्यो"],["gwa","bird","चरा","ग्वा"],["chikchyo","black","कालो","चिक्च्यो"],["mihyu","blood","रगत","मिह्यु"],["rus","bone","हड्डी","रुस्"],["khas","build","बनाउनु","खास्"],["lenki","to catch sight of","भेट्नु / देख्नु","लेन्कि"],["jaja wakhat","childhood","बाल्यावस्था","जजा वखत"],["jaja-ahan","children's story","बालकथा","जजा-आहान"],["jumhchyo","cold","चिसो","जुम्ह्च्यो"],["khyoh","come out, emerge","निस्कनु","ख्योह्"],["lis","country","देश","लीस"],["rewas","custom, tradition","चलन","रेवस"],["kumchyo","damp","ओसिलो","कुम्च्यो"],["syah","dance","नाच्नु","स्याह्"],["lupchyo","deep","गहिरो","लुप्च्यो"],["lupch rah","deep pool","गहिरो दह","लुप्च रह"],["rischyo","dirty","फोहोर","रिस्च्यो"],["mamyakni","don't forget","नबिर्स","माम्याक्नी"],["bahat","drama, play","नाटक","बाहट"],["ga","drink; smoke (a cigarette)","पिउनु","गा"],["kap","ear","कान","काप्"],["langghan","effort, attempt","प्रयास","लङ्घन"],["mijhar","eldest (son)","जेठा","मिझार"],["mirik","essay","निबन्ध","मीरीक"],["deschyo","fat","मोटो","डेस्च्यो"],["maha","female","पोथी / स्त्री","माहा"],["parchhas","fifty","पचास","पार्चास्"],["mhe","fire","आगो","म्हे"],["rohasar","flower of love","प्रेमफूल","रोहसार"],["ngerahan","folk tale","लोककथा","ङेराहान"],["mhorhchyo","foolish","मूर्ख","म्होर्ह्च्यो"],["mhyak","to forget","बिर्सनु","म्ह्याक"],["bhori","full","भरिएको","भोरि"],["lotna oski","to gaze","टोलाएर हेर्नु","लोट्ना ओस्कि"],["yah","give","दिनु","याह्"],["chamkaski","to glare, shine brightly (of the sun)","चम्कनु","चाम्कास्कि"],["miris khehwar oski","to glare at","आँखा तरेर हेर्नु","मिरिस् खेह्वार् ओस्कि"],["baje","grandfather","हजुरबुबा / बाजे","बाजे"],["phi","green","हरियो","फि"],["jha","ground","भुइँ / जमिन","झा"],["chheten","gun","बन्दुक","छेटेन"],["goh","harvest","भित्र्याउनु / काट्नु (बाली)","गोह्"],["ashe","he / she (that person)","उनी","आशे"],["se","hear","सुन्नु","से"],["dus","help","सहयोग गर्नु","डुस्"],["rhang","horn","सिङ","र्हाङ्"],["khanchyo","hot","तातो","खान्च्यो"],["ghanta","hour","घण्टा","घान्ट"],["mekhe","intestines","आन्द्रा","मेखे"],["le","is, there is (copula, Tanahu)","छ","ले"],["karuha","Karuha (a Magar dance)","कौरा नाच","कारुहा"],["sat","kill","मार्नु","साट्"],["ghunda","knee","घुँडा","घुन्डा"],["miwharh","knowledge","ज्ञान","मिव्हार्ह्"],["lha","leaf","पात","ल्हा"],["babuja","little boy","सानो केटा","बाबुजा"],["nani","little sister","बहिनी","नानि"],["sin","liver","कलेजो","सिन्"],["jiw-sim","living and dying","बाँच्नु-मर्नु","जीव-सीम"],["lhotchyo","long","लामो","ल्होट्च्यो"],["oski","to look, see, watch, visit","हेर्नु","ओस्कि"],["paki","to look for, search","खोज्नु","पाकि"],["gheras","louse","जुम्रा","घेरास्"],["langaghau roh","love for the village","गाउँको माया","लाङघौ रोह"],["bhormi","man, person","मान्छे","भोर्मि"],["kura","matter, talk","कुरा","कुरा"],["sya","meat","मासु","स्या"],["sahak","month","महिना","साहाक्"],["maiyo mirap","mother's weeping","आमाको रोदन","मैयो मीराप"],["pahar","mountain","पहाड","पाहार्"],["dunchyo","muddy","धमिलो","डुन्च्यो"],["jihch ngau lis","my suffering country","तड्पिएको मेरो देश","जीह्च ङऊ लीस"],["myarmin","name","नाम","म्यार्मिन्"],["kanthmala","necklace","कण्ठमाला","कान्ठ्माला"],["mim","nest","गुँड","मिम्"],["minam","new","नयाँ","मिनाम्"],["nambi","night","रात","नाम्बि"],["naha","nose","नाक","नाहा"],["abo","now","अब","आबो"],["arhinchyo","numb","लाटिएको","आर्हिन्च्यो"],["e daje daiko","O brothers and sisters","ए दाजु दिदीहरू","ए डाजे डईको"],["kat lisar","one bud","एउटा कोपिला","काट लीसार"],["kanung meyong","our pain","हाम्रो बेदना","कानूङ मेयोङ"],["bahire","outside","बाहिर","बाहिरे"],["lukurdham","owl","लाटोकोसेरो","लुकुर्ढाम्"],["lam","path","बाटो","लाम्"],["aarchyuhwar oski","to peep","चियाएर हेर्नु","आआर्च्युह्वार् ओस्कि"],["rikma","pen","कलम","रीक्मा"],["bharmi","person","मान्छे","भार्मि"],["rilhing","poem","कविता","रील्हीङ"],["bir","pomelo","भोगटे","बिर्"],["myertung","pomelo tree","भोगटेको रूख","म्येर्टुङ्"],["myarkhis","putrid (thing)","कुहिएको","म्यार्खिस्"],["yanbhu","rainbow","इन्द्रेणी","याँभु"],["gyachyo","red","रातो","ग्याच्यो"],["langghake arametnang","remembering the village","गाउँलाई सम्झँदा","लाङ्घाके आरमेट्नाङ"],["mhinhchyo","ripe","पाकेको","म्हिन्ह्च्यो"],["bhog","run away, escape","भाग्नु","भोग्"],["te","say","भन्नु","टे"],["gap","scoop (water)","उधिन्नु / झिक्नु","गाप्"],["rup","sew","सिउनु","रुप्"],["retchyo","sharp","धारिलो","रेट्च्यो"],["tunahan","short story","लघुकथा","टुनाहान"],["lhing","sing","गाउनु","ल्हिङ्"],["gunya","skirt","गुन्यू","गुञा"],["nam","sky","आकाश","नाम्"],["rutchyo","slender","पातलो","रुट्च्यो"],["mharchyo","small","सानो","म्हार्च्यो"],["nhamchyo","smooth","चिल्लो","न्हाम्च्यो"],["lhing","song","गीत","ल्हीङ"],["mekher","speed","गति","मेखेर्"],["thukchyo","spicy","पिरो","ठुक्च्यो"],["tuga","star","तारा","टुगा"],["kat takei oski","to stare","एकोहोरो हेर्नु","काट् टाकेइ ओस्कि"],["ganh","startle","तर्साउनु","गान्ह्"],["lhung","stone","ढुङ्गा","ल्हुङ्"],["ahan","story","कथा","आहान"],["nankhan","sun","घाम","नान्खान्"],["jyapchyo","tasty","मीठो","ज्याप्च्यो"],["hose","that","त्यो","होसे"],["bhurmahwach gwaja","the bird that flies away","उडिजाने चरी","भूर्मह्वाच ग्वाजा"],["sahidakung manam","the martyr's dream","सहिदको सपना","सहीडकूङ मानाम"],["ise","this","यो","इसे"],["loh","throw away","फाल्नु","लोह्"],["chhinikung prung","today's bud","आजको कोपिला","छीनीकूङ प्रूङ"],["myertung","tree","रूख","म्येर्टुङ्"],["mirang","value, price","मूल्य","मीराङ"],["dherai","very, a lot","धेरै","ढेरै"],["mingak gomhok","vocabulary collection","शब्द सङ्ग्रह","मीङाक गोम्होक"],["bil","wear","लाउनु","बिल्"],["lhesm rahanang","when coming back","फर्किएर आउँदा","ल्हेस्म राहानाङ"],["phoksing watnang","when the sal tree blooms","साल फुल्दा","फोक्सिङ वाट्नाङ"],["bochyo","white","सेतो","बोच्यो"],["hi","why / what","किन / के","हि"],["mahja","wife","श्रीमती","माह्जा"],["mhan","woven bag","झोला","म्हान्"],["mahajaja","young girl","सानी केटी","माहाजाजा"],["arnam","young woman","युवती","आर्नाम्"]];
 const SENTS=[["hose imang kat mharchyo jaja lea","In that house there was a small boy.","त्यो घरमा एउटा सानो केटा थियो।","होसे इमाङ् काट् म्हार्च्यो जाजा लेआ"],["isai im minam ale","This house is new.","यो घर नयाँ हो।","इसै इम् मिनाम् आले"],["hosai mandir purano le","That temple is old.","त्यो मन्दिर पुरानो छ।","होसै मान्डिर् पुरानो ले"],["srijana sehchyo le","Srijana is beautiful.","सृजना राम्री छिन्।","स्रिजाना सेह्च्यो ले"],["gyachyo gwae bir myertungang mim khasa","The red bird has built a nest in the pomelo tree.","रातो चराले भोगटेको रूखमा गुँड बनायो।","ग्याच्यो ग्वाए बिर् म्येर्टुङाङ् मिम् खासा"],["nam nilo mahale","The sky is not blue.","आकाश निलो होइन।","नाम् निलो माहाले"],["isekoung miwharh le","These respected people are knowledgeable.","यहाँहरूसँग ज्ञान छ।","इसेकोउङ् मिव्हार्ह् ले"],["hosai myarkhis lohnis","Throw away those rotten things!","ती कुहिएका कुरा फाल्नुहोस्!","होसै म्यार्खिस् लोह्निस्"],["mihyu jhaang le","There is blood on the ground.","भुइँमा रगत छ।","मिह्यु झाआङ् ले"],["mekhe dherai hurhni","Wash the intestines very well!","आन्द्रा राम्ररी धोऊ!","मेखे ढेरै हुर्ह्नि"],["ngao myarmin ram ale","My name is Ram.","मेरो नाम राम हो।","ङाओ म्यार्मिन् राम् आले"],["hosai gyachyoko majyanis","Don't eat those red ones!","ती राता खानुहुँदैन! / ती राता नखानुहोस्!","होसै ग्याच्योको माज्यानिस्"],["sita ra ram rupchyoko ale","Sita and Ram are tailors.","सीता र राम दर्जी हुन्।","सिटा र राम् रुप्च्योको आले"],["chhachyokoke usha yaho","Give the medicine to the sick ones!","बिरामीहरूलाई औषधि देऊ!","चाच्योकोके उशा याहो"],["phichako magohnis","Don't harvest the green ones!","काँचा (हरिया) नकाट्नुहोस्!","फिचको मागोह्निस्"],["kherchyo mijaja rapmale","The running child is crying.","दौडिरहेको बच्चा रोइरहेको छ।","खेर्च्यो मिजाजा राप्मले"],["lhingcha lenjako langghalak whamalea","The singing young men were walking toward the village.","गीत गाउँदै युवाहरू गाउँतर्फ हिँडिरहेका थिए।","ल्हिङ्च लेन्जाको लाङ्घालाक् व्हामलेआ"],["dunchyo di magapo","Don't scoop muddy water!","धमिलो पानी नउधिन!","डुन्च्यो डि मागापो"],["mischa jaja machyakmalea","The sleeping child is not noisy.","सुतिरहेको बच्चा हल्ला गरिरहेको छैन।","मिस्च जाजा माच्याक्मलेआ"],["hosai sehchyo mijake ghoa","He grabbed the beautiful child.","उसले राम्रो बच्चालाई समात्यो।","होसै सेह्च्यो मिजाके घोआ"],["ngao nanike duschyo bhormie tahraha","The man who helped my little sister arrived.","मेरी बहिनीलाई सहयोग गर्ने मान्छे आइपुग्यो।","ङाओ नानिके डुस्च्यो भोर्मिए टाह्राहा"],["gyacha gunya bilcha nanija ngao nani ale","The young girl wearing the red skirt is my little sister.","रातो गुन्यू लगाएकी सानी केटी मेरी बहिनी हो।","ग्याच गुञा बिल्च नानिजा ङाओ नानि आले"],["hosei iming bhogdischyo rokotyak lea","It was the frog who had run away from home.","घरबाट भागेको भ्यागुतो त्यही थियो।","होसेइ इमिङ् भोग्डिस्च्यो रोकोट्याक् लेआ"],["hose sehchyo kanthmala le","He has a beautiful necklace.","उसको राम्रो कण्ठमाला छ।","होसे सेह्च्यो कान्ठ्माला ले"],["rokotyak mijako dhari thuprai raha","Many frog children also came.","धेरै भ्यागुताका बच्चाहरू पनि आए।","रोकोट्याक् मिजाको ढारि ठुप्रै राहा"],["marhcha mijako dhari thuprai raha","Many small children also came.","धेरै साना बच्चाहरू पनि आए।","मार्ह्च मिजाको ढारि ठुप्रै राहा"],["hosei dherai chho jyale","They eat a lot of rice.","उनीहरू धेरै भात खान्छन्।","होसेइ ढेरै चो ज्याले"],["hosei dherai jyapchyo chho jyale","They eat very tasty rice.","उनीहरू धेरै मीठो भात खान्छन्।","होसेइ ढेरै ज्याप्च्यो चो ज्याले"],["hosei chesches chho jyale","They eat a little bit of rice.","उनीहरू अलिअलि भात खान्छन्।","होसेइ चेस्चेस् चो ज्याले"],["hosei chesches thukchyo chho jyale","They eat rice that is a little bit spicy.","उनीहरू अलि पिरो भात खान्छन्।","होसेइ चेस्चेस् ठुक्च्यो चो ज्याले"],["rha mija bocha ale","The kid (young goat) is white.","पाठो सेतो हो।","र्हा मिजा बोच आले"],["rha mija bochyo le","The kid (young goat) is white.","पाठो सेतो छ।","र्हा मिजा बोच्यो ले"],["hosei mhan minam ale","That bag is new.","त्यो झोला नयाँ हो।","होसेइ म्हान् मिनाम् आले"],["hosei mhan minam le","That bag is new.","त्यो झोला नयाँ छ।","होसेइ म्हान् मिनाम् ले"],["mahajaja sehcha ale","The young girl is beautiful.","सानी केटी राम्री छ।","माहाजाजा सेह्च आले"],["mahajaja ngao nani ale","The young girl is my sister.","सानी केटी मेरी बहिनी हो।","माहाजाजा ङाओ नानि आले"],["nga magar","I (am) Magar","म मगर","ङा मगर"],["bikolesa","it hurts, it turns out","दुख्दो रहेछ","बीकोलेसा"],["sen tahake?","When (will we) arrive?","कहिले पुग्ने?","सेन टाहाके?"],["nang sen rahale?","When will you come?","तिमी कहिले आउँछौ?","नाङ सेन राहाले?"],["senis hai laphako","Listen, friends!","सुन्नुस् है साथीहरू","सेनिस है लाफाको"],["wata gyach sar","a red flower bloomed","फुल्यो रातो फुल","वाटा ग्याच सार"],["akhiriang bhaguman malelesa","in the end there was no god","आखिरीमा भगवान रहेनछ","आखीरीआङ भगूमान मालेलेसा"]];
+/* Family words from the person's own table (2026-12-10). Same draft status: native speaker review pending.
+   Checked against a TU kinship-terms thesis (Magar Dhut, Palpa/Syangja/Tanahu): wife mahaja, husband lenja, younger sister nani,
+   elder brother dajai, guma, nhiba agree. baje is grandfather here (person's table, Nepali बाजे, thesis -baji); Grunow-Hårsta 2011
+   has baje for "our grandmother" once in a Syangja story, so a native speaker should confirm.
+   Main forms are lesson words; alternative forms from the table are dictionary-only so the translator and word list find them. */
+const FAM=[["bajyai","grandmother","हजुरआमा / बज्यै","बज्यै"],["dajai","older brother","दाजु / दाइ","दजै"],
+ ["lenja-mija","son","छोरा","लेन्जा-मिजा"],["mahaja-mija","daughter","छोरी","महजा-मिजा"],["jako","children, kids","केटाकेटी","जाको"],["lapha","friend","साथी","लाफा"],
+ ["budi-lenja","husband","श्रीमान् / लोग्ने","बुढी-लेन्जा"],["budi","wife","श्रीमती / स्वास्नी","बुढी"],["jwai","son-in-law","ज्वाइँ","ज्वाइँ"],["buhari","daughter-in-law","बुहारी","बुहारी"],
+ ["bhanja","nephew (sister's son)","भान्जा","भान्जा"],["bhanji","niece (sister's daughter)","भान्जी","भान्जी"],
+ ["mama","maternal uncle (mother's brother)","मामा","मामा"],["guma","maternal aunt (mother's brother's wife)","माइजू","गुमा"],["niba","father's sister's husband","फुपाजु","निबा"],
+ ["jetha-boi","father's elder brother","जेठा बुबा","जेठा-बोई"],["kaka","father's younger brother","काका","काका"]];
+const FAM_ALT=[["ba","father","बुबा","बा"],["mai-bajyai","grandmother","हजुरआमा","माई-बज्यै"],["boi-baje","grandfather","हजुरबुबा","बोई-बाजे"],["baini","younger sister","बहिनी","बैनी"],["nana","younger sister","बहिनी","नाना"],["masto-mija","daughter","छोरी","मस्तो-मिजा"],
+ ["kancha-boi","father's younger brother","काका","कान्छा-बोई"],["nam","daughter-in-law","बुहारी","नाम्"],["lengja","boy, young man","केटा / युवक","लेङ्जा"],["masto","girl, young woman","केटी / युवती","मस्तो"]];
 /* Units 8-15: everyday communication, built from the extra word lists (same draft status as the rest). */
-const pickW=(...ks)=>ks.map(k=>{const w=[...EXTRA,...EXTRA2].find(x=>x[0]===k);if(!w)console.warn("missing",k);return w}).filter(Boolean);
+const pickW=(...ks)=>ks.map(k=>{const w=[...EXTRA,...EXTRA2,...FAM].find(x=>x[0]===k);if(!w)console.warn("missing",k);return w}).filter(Boolean);
 DHUT.push(
  {id:"u8",title:"Asking questions",np:"प्रश्न सोध्ने",desc:"Who, what, which, how, why",npd:"को, के, कुन, कसरी, किन",words:pickW("su","hee","kuse","kujakna","hi","abo")},
  {id:"u9",title:"The body",np:"शरीर",desc:"Head, eye, nose, ear, hand",npd:"टाउको, आँखा, नाक, कान, हात",words:pickW("mitalu","mimik","naha","kap","misyak","mihut","mihil")},
- {id:"u10",title:"People around us",np:"हाम्रा मान्छे",desc:"Man, girl, boy, grandmother",npd:"मान्छे, केटी, केटा, हजुरआमा",words:pickW("bhormi","maha","babuja","mahajaja","nani","baje","mahja")},
+ {id:"u10",title:"People around us",np:"हाम्रा मान्छे",desc:"Man, girl, boy, grandmother",npd:"मान्छे, केटी, केटा, हजुरआमा",words:pickW("bhormi","maha","babuja","mahajaja","nani","bajyai","mahja")},
  {id:"u11",title:"Colours & looks",np:"रङ र रूप",desc:"Red, white, black, beautiful",npd:"रातो, सेतो, कालो, राम्रो",words:pickW("gyachyo","bochyo","chikchyo","phi","sehchyo","minam","mharchyo")},
  {id:"u12",title:"Sky & land",np:"आकाश र धरती",desc:"Sun, star, sky, mountain, path",npd:"घाम, तारा, आकाश, पहाड, बाटो",words:pickW("nankhan","tuga","nam","pahar","lhung","mhe","lam")},
  {id:"u13",title:"Talk & learn",np:"बोल्ने र सिक्ने",desc:"Speak, hear, say, read, write",npd:"बोल्नु, सुन्नु, भन्नु, पढ्नु, लेख्नु",words:pickW("ngacha","se","te","pakhi","paddiski","rikki","lhing")},
@@ -1537,7 +1689,12 @@ DHUT.push(
  {id:"u28",title:"Magar culture",np:"मगर संस्कृति",desc:"Kaura dance, custom, necklace, skirt",npd:"कौरा नाच, चलन, कण्ठमाला, गुन्यू",hard:true,words:pickW("karuha","syah","rewas","kanthmala","gunya","mhan","bil","goh")},
  {id:"u29",title:"Stories & writing",np:"कथा र लेखन",desc:"Story, folk tale, poem, pen, name",npd:"कथा, लोककथा, कविता, कलम, नाम",hard:true,words:pickW("ahan","ngerahan","rilhing","mirik","rikma","myarmin","kura")},
  {id:"u30",title:"Home & daily life",np:"घर र दैनिक जीवन",desc:"Meat, medicine, drink, play, outside",npd:"मासु, औषधि, पिउनु, खेल्नु, बाहिर",hard:true,words:pickW("sya","usa","ga","geski","bahire","chyak","lis")});
-const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2].filter((w,i,a)=>a.indexOf(w)===i);
+/* Units 31-33 (added 2026-12-10): family and relatives from the person's table. */
+DHUT.push(
+ {id:"u31",title:"Grandparents & children",np:"हजुरबा, हजुरआमा र छोराछोरी",desc:"Grandfather, grandmother, elder brother, son, daughter, friend",npd:"हजुरबुबा, हजुरआमा, दाजु, छोरा, छोरी, साथी",words:pickW("baje","bajyai","dajai","lenja-mija","mahaja-mija","jako","lapha")},
+ {id:"u32",title:"Husband, wife & in-laws",np:"श्रीमान्, श्रीमती र नातेदार",desc:"Husband, wife, son-in-law, daughter-in-law, nephew",npd:"श्रीमान्, श्रीमती, ज्वाइँ, बुहारी, भान्जा",words:pickW("budi-lenja","budi","jwai","buhari","bhanja","bhanji")},
+ {id:"u33",title:"Uncles & aunts",np:"मामा, काका र फुपू",desc:"Mama, maiju, phupu, phupaju, jetha buba, kaka",npd:"मामा, माइजू, फुपू, फुपाजु, जेठा बुबा, काका",words:pickW("mama","guma","nini","niba","jetha-boi","kaka")});
+const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2,...FAM,...FAM_ALT].filter((w,i,a)=>a.indexOf(w)===i);
 const isVerb=w=>/नु$/.test(w[2].split(" / ")[0]);
 const vars=t=>t.split(/\s*\/\s*|,\s*/).map(x=>x.replace(/\(.*?\)/g,"").replace(/^to /,"").trim().toLowerCase()).filter(Boolean);
 const IDX={ne:new Map(),en:new Map(),mg:new Map()};
@@ -2011,7 +2168,17 @@ const KHAM=[
  {id:"k4",title:"Numbers 1 to 5",np:"अङ्क १ देखि ५",desc:"Count in Kham",npd:"खाममा गन्नुहोस्",words:[
   ["tubu","one (1)","एक","टुबु"],["jor","two (2)","दुई","जोर्"],["sohm","three (3)","तीन","सोह्म्"],["juih","four (4)","चार","जुइह्"],["pach","five (5)","पाँच","पाच्"]]},
  {id:"k5",title:"Animals & actions",np:"जनावर र काम",desc:"Fish, dog, tree; drink, hear, come",npd:"माछा, कुकुर, रूख; पिउनु, सुन्नु, आउनु",words:[
-  ["ngah","fish","माछा","ङाह्"],["kah","dog","कुकुर","काह्"],["sĩ","tree","रूख","सिँ"],["o","to drink","पिउनु","ओ"],["thai","to hear","सुन्नु","ठइ"],["hu","to come","आउनु","हु"]]}
+  ["ngah","fish","माछा","ङाह्"],["kah","dog","कुकुर","काह्"],["sĩ","tree","रूख","सिँ"],["o","to drink","पिउनु","ओ"],["thai","to hear","सुन्नु","ठइ"],["hu","to come","आउनु","हु"]]},
+ /* k6-k9 (added 2026-12-10): Kham family words from the person's table, Devanagari by Claude. Native speaker review pending.
+    "nana" is used for elder sister because "na" is already "ear" in unit k2. Alternative forms are kept in magar-data/family-words-2026-12-10.csv. */
+ {id:"k6",title:"Family",np:"परिवार",desc:"Father, mother, grandparents, brothers, sisters",npd:"बुबा, आमा, हजुरबा-हजुरआमा, दाजुभाइ, दिदीबहिनी",words:[
+  ["babu","father","बुबा","बाबु"],["ama","mother","आमा","आमा"],["baje","grandfather","हजुरबुबा / बाजे","बाजे"],["bajyai","grandmother","हजुरआमा / बज्यै","बज्यै"],["da","older brother","दाजु / दाइ","दा"],["bhai","younger brother","भाइ","भाइ"],["nana","older sister","दिदी","नाना"],["baini","younger sister","बहिनी","बैनी"]]},
+ {id:"k7",title:"Children & marriage",np:"छोराछोरी र विवाह",desc:"Child, son, daughter, husband, wife",npd:"छोराछोरी, छोरा, छोरी, श्रीमान्, श्रीमती",words:[
+  ["za","child, offspring","छोराछोरी","जा"],["khepa-za","son","छोरा","खेपा-जा"],["mema-za","daughter","छोरी","मेमा-जा"],["re","husband","श्रीमान् / लोग्ने","रे"],["zya","wife","श्रीमती / स्वास्नी","ज्या"],["khepa","boy, young man","केटा / युवक","खेपा"],["mema","girl, young woman","केटी / युवती","मेमा"],["zara-zari","children, kids","केटाकेटी","जारा-जारी"]]},
+ {id:"k8",title:"Uncles & aunts",np:"मामा, काका र फुपू",desc:"Mama, maiju, phupu, phupaju, jetha buba, kaka",npd:"मामा, माइजू, फुपू, फुपाजु, जेठा बुबा, काका",words:[
+  ["mama","maternal uncle (mother's brother)","मामा","मामा"],["maiju","maternal aunt (mother's brother's wife)","माइजू","माइजू"],["phupu","father's sister","फुपू","फुपू"],["phupaju","father's sister's husband","फुपाजु","फुपाजु"],["jetha-babu","father's elder brother","जेठा बुबा","जेठा-बाबु"],["kaka","father's younger brother","काका","काका"]]},
+ {id:"k9",title:"In-laws, home & friends",np:"ज्वाइँ, बुहारी, घर र साथी",desc:"Nephew, niece, son-in-law, daughter-in-law, house, friend",npd:"भान्जा, भान्जी, ज्वाइँ, बुहारी, घर, साथी",words:[
+  ["bhanja","nephew (sister's son)","भान्जा","भान्जा"],["bhanji","niece (sister's daughter)","भान्जी","भान्जी"],["jawai","son-in-law","ज्वाइँ","जवाइँ"],["buhari","daughter-in-law","बुहारी","बुहारी"],["zihm","house, home","घर","जिह्म्"],["nai","friend","साथी","नाइ"]]}
 ];
 const KHAMW=new Set(KHAM.flatMap(u=>u.words));
 const setCourse=()=>{COURSE=S.dialect==="kham"?KHAM:DHUT};
@@ -2158,6 +2325,35 @@ const setTabs=on=>{TABBAR.setAttribute("aria-label",T("Main menu","मुख्�
 const NAV=on=>(setTabs(on),`<nav class="snav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===on?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)n[2]()});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
+/* ---------- website: every inner page uses the home layout (left menu, centre column with a page banner, right progress cards) ---------- */
+const PGMETA=key=>({tr:["u-ask",T("Nepali or English to Magar, word by word","नेपाली वा अङ्ग्रेजीबाट मगर, शब्दैपिच्छे")],abc:["u-stories",T("Magar Akkha and Devanagari letters with their sounds","मगर अक्खा र देवनागरी अक्षर, आवाजसहित")],
+ adv:["u-people",T("Sentences, tenses and word endings","वाक्य, काल र प्रत्यय")],cards:["u-numbers",T("Flip a card and check yourself","कार्ड पल्टाएर आफैं जाँच्नुहोस्")],
+ list:["u-village",T("Every Magar word in the course","कोर्सका सबै मगर शब्द")],help:["u-family",T("Add, correct and record words","शब्द थप्ने, सच्याउने, रेकर्ड गर्ने")]}[key]);
+const PGMETA2=t=>[[T("Conversations","कुराकानी"),"u-hello",T("Short everyday talks","छोटा दैनिक कुरा")],[T("Culture","संस्कृति"),"u-festival",T("Festivals, clans and songs","चाड, थर र गीत")],
+ [T("Daily reminder","दैनिक सम्झना"),"u-home",T("A daily nudge to practise","अभ्यासका लागि दैनिक सम्झना")],[T("Suggestions","सुझावहरू"),"u-ask",T("Words people sent in","मानिसहरूले पठाएका शब्द")]].find(x=>x[0]===t);
+function subFrame(){
+ const a=$("app"),h=a&&a.firstElementChild;
+ if(!h||!h.matches("header.top:not(.homet)")||!h.querySelector("#back"))return;
+ const cur=h.querySelector(".snav [aria-current]"),key=cur?cur.dataset.nav:"",br=h.querySelector(".brand"),title=br?br.innerHTML:"",tt=br?br.textContent:"";
+ const m2=PGMETA2(tt),meta=PGMETA(key)||(m2?[m2[1],m2[2]]:["u-village",""]);
+ const pct=Math.min(1,S.dayXp/DAILY_GOAL),learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
+ h.classList.add("subh");
+ const top=document.createElement("header");top.className="top homet subtop";
+ top.innerHTML=`<span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span>`;
+ const w=document.createElement("div");w.className="dl dsub";
+ w.innerHTML=`<aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
+  <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
+ <main class="dl-main subm"><div class="ubanner pgban"><img class="uart" src="${ART}${meta[0]}.webp" alt="" aria-hidden="true" decoding="async"><div><small>Jhorle</small><b>${title}</b>${meta[1]?`<span>${meta[1]}</span>`:""}</div>${key?"":`<button class="btn pgback">${T("Back","पछाडि")}</button>`}</div></main>
+ <aside class="dl-side" aria-label="${T("Your progress","तपाईंको प्रगति")}"><div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
+  <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(DAILY_GOAL)} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
+   <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
+  ${questCard()}
+  <button class="btn sidego" data-nav="home">${T("Continue learning","सिकाइ जारी राख्नुहोस्")}</button></aside>`;
+ const mn=w.querySelector(".subm");[...a.children].slice(1).forEach(k=>mn.appendChild(k));
+ a.insertBefore(top,h);a.appendChild(w);
+ const pb=w.querySelector(".pgback");if(pb)pb.onclick=()=>$("back").click();
+}
+if(document.documentElement.classList.contains("site")&&$("app"))new MutationObserver(subFrame).observe($("app"),{childList:true});
 const draftNote=()=>`<div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${T("Needs checking by a native speaker.","मातृभाषीले जाँच्न बाँकी छ।")}</span></div>`;
 const wordCard=w=>`<span class="hw"><b>${esc(w[0])}</b> <span lang="ne">${esc(w[3])}</span>${spk(w[3],"mg","sm")} = ${meanTxt(w)}</span>`;
 
