@@ -982,12 +982,13 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 .site .pgban{margin-top:8px;margin-bottom:14px}
 .site .pgban b{font-size:24px}
 .site .pgban .pgback{margin-left:auto}
+.pgban .pgh{margin:0;font:inherit;line-height:inherit;display:block}
 .site .subm>p.small{display:table;background:var(--glass);border-radius:12px;padding:6px 12px;text-shadow:none!important}
 .site .sidego{width:100%}
 @media (max-width:819px){.site .subtop{position:sticky;top:0;z-index:5}.site .pgban{min-height:96px}}
 @media (min-width:820px){.site .dsub{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}.site .dsub .dl-nav{grid-row:auto}.site .dsub .subm{padding-bottom:30px}.site .pgban{margin-top:0}.site .pgban b{font-size:30px}}
 .site .subm :is(.decks,.cult,.sents,.words,.advgrid){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-@media (min-width:1100px){.site .dsub{grid-template-columns:minmax(200px,240px) minmax(0,1fr) minmax(300px,360px)}.site .dsub .dl-side{display:flex;grid-column:auto}}
+@media (min-width:1100px){.site .dsub{grid-template-columns:minmax(200px,240px) minmax(0,1fr)}}
 /* ===== Theme 10 (2026-12-12): paved village trail, 3D lesson stones, chapters of 6 with wooden signboards ===== */
 :root{--rd-sh:rgba(50,30,12,.22);--rd-edge:#8f6a3f;--rd-body:#d8bd8c;--rd-pave:#f4e8cc;--rd-glow:rgba(255,196,64,.5);--rd-done:#ffd25e}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--rd-sh:rgba(0,0,0,.4);--rd-edge:#2e2316;--rd-body:#584430;--rd-pave:#7d6646;--rd-glow:rgba(240,170,50,.35);--rd-done:#e7ad3c}}
@@ -2341,12 +2342,8 @@ function subFrame(){
  const w=document.createElement("div");w.className="dl dsub";
  w.innerHTML=`<aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
   <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
- <main class="dl-main subm"><div class="ubanner pgban"><img class="uart" src="${ART}${meta[0]}.webp" alt="" aria-hidden="true" decoding="async"><div><small>Jhorle</small><b>${title}</b>${meta[1]?`<span>${meta[1]}</span>`:""}</div>${key?"":`<button class="btn pgback">${T("Back","पछाडि")}</button>`}</div></main>
- <aside class="dl-side" aria-label="${T("Your progress","तपाईंको प्रगति")}"><div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
-  <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(DAILY_GOAL)} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
-   <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
-  ${questCard()}
-  <button class="btn sidego" data-nav="home">${T("Continue learning","सिकाइ जारी राख्नुहोस्")}</button></aside>`;
+ <main class="dl-main subm"><div class="ubanner pgban"><img class="uart" src="${ART}${meta[0]}.webp" alt="" aria-hidden="true" decoding="async"><div><small>Jhorle</small><h1 class="pgh"><b>${title}</b></h1>${meta[1]?`<span>${meta[1]}</span>`:""}</div>${key?"":`<button class="btn pgback">${T("Back","पछाडि")}</button>`}</div></main>
+`;
  const mn=w.querySelector(".subm");[...a.children].slice(1).forEach(k=>mn.appendChild(k));
  a.insertBefore(top,h);a.appendChild(w);
  const pb=w.querySelector(".pgback");if(pb)pb.onclick=()=>$("back").click();
