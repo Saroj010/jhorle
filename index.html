@@ -813,10 +813,11 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 /* ---------- Theme 6: cut-out Maya, speed, parallax and celebrations ---------- */
 /* Maya stands on the scene (no box) */
 .greet .gmaya{flex:none;background:none;border:0;padding:0;margin:0 0 -4px;cursor:pointer;border-radius:16px;line-height:0}
-.greet .gmaya img{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);height:170px;width:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.greet .gmaya .anim{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);height:170px;width:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
 .greet .gmaya:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.greet .gmaya.hop img{animation:mJump .6s cubic-bezier(.3,1.3,.6,1)}
-@media (max-width:480px){.greet .gmaya img{height:140px}}
+.greet .gmaya.hop .anim{animation:mJump .6s cubic-bezier(.3,1.3,.6,1)}
+@media (max-width:480px){.greet .gmaya .anim{height:140px}}
+.finart video.fanim{animation:none}
 .finart .fanim{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);margin-bottom:14px;height:clamp(200px,26vw,260px);width:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25));animation:popIn .6s cubic-bezier(.3,1.6,.5,1) both}
 .ccimg[src*="bajai"],.ccimg[src*="maya"]{background:transparent;object-fit:contain}
 /* parallax scene: slightly larger than the screen so it can drift */
@@ -1172,9 +1173,22 @@ const MPOSE={idle:"wave",talk:"talk",happy:["cheer","thumbs","yay"],sad:"think",
 const mPose=m=>{let p=MPOSE[m]||"talk";return Array.isArray(p)?p[Math.floor(Math.random()*p.length)]:p};
 const MIMG=(who,mood)=>who==="man"?PIC("bhim","mp mp-man"):who==="gran"?PIC("bajai","mp mp-gran"):PIC("maya-"+mPose(mood),"mp mp-wom");
 const MASCOT=(mood="idle",size="",who="both",cls="")=>`<div class="mascot ${mood} ${size} ${cls} w-${who}" aria-hidden="true">${who==="both"?MIMG("man",mood)+MIMG("wom",mood):MIMG(who,mood)}</div>`;
-/* Maya cut-out animations (animated WebP with transparency); a still shows first */
-const ANIM=(n,cls="")=>`<img class="anim ${cls}" src="${ART}${n}-a-still.webp" ${RM?"":`data-anim="${ART}${n}-a.webp"`} alt="" aria-hidden="true" decoding="async" draggable="false">`;
-const wakeAnims=root=>{if(RM)return;const go=()=>(root||document).querySelectorAll("img.anim[data-anim]").forEach(i=>{const a=new Image();a.onload=()=>{i.src=a.src};a.src=i.dataset.anim;i.removeAttribute("data-anim")});("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600)};
+/* Maya cut-out animations at 24 fps. Transparent WebM video where the browser shows video transparency
+   (Chrome, Edge, Firefox, Android app); animated WebP on Safari/iOS, which can't. A still shows first.
+   "Once" clips (the thumbs-up) play through and hold their last frame instead of looping. */
+const AVID=(()=>{const u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Safari\//.test(u)&&!/Chrom(e|ium)|Android|Firefox|Edg\//.test(u)))return false;try{return !!document.createElement("video").canPlayType('video/webm; codecs="vp9"')}catch(e){return false}})();
+const AONCE={"maya-goal":3500},animSrc=n=>ART+n+"-a."+(AVID?"webm":"webp");
+const ANIM=(n,cls="")=>`<img class="anim ${cls}" src="${ART}${n}-a-still.webp" ${RM?"":`data-anim="${n}"`} alt="" aria-hidden="true" decoding="async" draggable="false">`;
+const ABLOB={};const freshAnim=n=>(ABLOB[n]||(ABLOB[n]=fetch(animSrc(n)).then(r=>{if(!r.ok)throw 0;return r.blob()}))).then(b=>URL.createObjectURL(b));
+/* swap element el (still, video or image) for animation n once it is ready; onEnd runs when a once-clip finishes */
+const swapAnim=(el,n,onEnd)=>{const once=n in AONCE;
+ if(AVID){const v=document.createElement("video");v.className=el.className;v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.disablePictureInPicture=true;v.loop=!once;v.preload="auto";
+  v.addEventListener("loadeddata",()=>{if(!el.isConnected)return;el.replaceWith(v);const r=v.play();if(r&&r.catch)r.catch(()=>{})},{once:true});
+  if(onEnd){v.addEventListener("ended",onEnd,{once:true});v.addEventListener("error",onEnd,{once:true})}
+  v.src=animSrc(n);return}
+ const show=u=>{const a=new Image();a.onload=()=>{if(!el.isConnected)return;if(el.tagName!=="IMG"){const i=new Image();i.className=el.className;i.alt="";el.replaceWith(i);el=i}el.src=u;if(onEnd)setTimeout(onEnd,AONCE[n])};a.onerror=()=>onEnd&&onEnd();a.src=u};
+ once?freshAnim(n).then(show).catch(()=>show(animSrc(n))):show(animSrc(n))};
+const wakeAnims=root=>{if(RM)return;const go=()=>(root||document).querySelectorAll("img.anim[data-anim]").forEach(i=>{const n=i.dataset.anim;i.removeAttribute("data-anim");swapAnim(i,n)});("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600)};
 /* change a character's mood (and Maya's pose) in place */
 const mSet=(m,mood)=>{if(!m)return;m.classList.remove("idle","talk","happy","sad","dance","listen","enter");void m.offsetWidth;m.classList.add(mood);const w=m.querySelector(".mp-wom");if(w)w.src=ART+"maya-"+mPose(mood)+".webp"};
 let PRELOADED=0;const preloadArt=()=>{if(PRELOADED++)return;["cheer","thumbs","yay","think","listen","talk","oh","wave"].forEach(p=>{const i=new Image();i.src=ART+"maya-"+p+".webp"})};
@@ -1202,7 +1216,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 const reveal=root=>{const els=root.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))};
 /* ---------- home ---------- */
-const APPV="2026.12.10-1429";
+const APPV="2026.12.11-0500";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1271,8 +1285,8 @@ ${GREET()}
  <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>
  </aside></div>`;
  drawTrail();wireVids();wakeAnims();
- if($("gmaya"))$("gmaya").onclick=e=>{const b=e.currentTarget,i=b.querySelector("img");b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");
-  if(!RM&&!b.dataset.busy){b.dataset.busy=1;const old=i.src,a=new Image();a.onload=()=>{i.src=a.src};a.src=ART+"maya-goal-a.webp";setTimeout(()=>{i.src=old;delete b.dataset.busy},4200)}
+ if($("gmaya"))$("gmaya").onclick=e=>{const b=e.currentTarget;b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");
+  if(!RM&&!b.dataset.busy){b.dataset.busy=1;let done=0;const back=()=>{if(done++)return;b.classList.remove("hop");const c=b.querySelector(".anim");if(c)swapAnim(c,"maya-idle");delete b.dataset.busy};swapAnim(b.querySelector(".anim"),"maya-goal",back);setTimeout(back,6000)}
   const w=findW("jhorle");if(w&&w[3])say(w[3],"mg")};
  {let jd=null;try{jd=sessionStorage.getItem("jhorle-just");sessionStorage.removeItem("jhorle-just")}catch(e){}
   const st=jd&&document.querySelector(`.stone[data-u="${COURSE.findIndex(u=>u.id===jd)}"]`);
