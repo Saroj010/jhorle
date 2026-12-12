@@ -1072,6 +1072,43 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 .trailend .chest{right:auto;left:14px;top:14px;bottom:auto}
 @media (max-width:819px){.chsign{margin:54px auto 46px}.chsign .plank{padding:24px 16px 14px}.chest{right:-4px;bottom:-10px}.hill .stop{padding-right:10px;gap:14px}.hill .lab{flex:1 1 auto;max-width:300px}.stone{width:74px;height:74px}.stop.cur .stone{width:86px;height:86px}.stone svg{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.stop.cur .stone:after,.stop .go,.chest svg,.chsign{animation:none!important}}
+/* ===== Theme 11 (2026-12-12): liquid glass — glossy see-through surfaces, light sheen, jelly stones ===== */
+:root{--lg-hi:rgba(255,255,255,.9);--lg-rim:rgba(255,255,255,.55);--lg-glow:rgba(255,255,255,.55);--lg-sheen:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.16) 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lg-hi:rgba(255,255,255,.2);--lg-rim:rgba(255,255,255,.12);--lg-glow:rgba(255,255,255,.08);--lg-sheen:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 100%)}}
+:root[data-theme=dark]{--lg-hi:rgba(255,255,255,.2);--lg-rim:rgba(255,255,255,.12);--lg-glow:rgba(255,255,255,.08);--lg-sheen:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 100%)}
+/* glass surfaces: sheen + bright top rim + inner glow + soft drop shadow */
+.site .newcard{background-color:var(--glass)}
+.site :is(.scard,.hubc,.lab,.cc,.deck,.ccard,.wl-f,.wsec,.note,.tecap,.bubble,.qbub,.sect,.card,.stat,.bub,.nudge,.w,.advc,.lang,.wl-copy,.trbox,.go,.pbub,.pcap,.newcard){background-image:var(--lg-sheen);box-shadow:inset 1.5px 1.5px 0 -.5px var(--lg-hi),inset -1px -1px 0 -.5px var(--lg-rim),inset 0 0 0 1px var(--lg-rim),inset 0 -14px 24px -16px var(--lg-glow),inset 0 10px 18px -14px var(--lg-glow),0 16px 34px -18px rgba(10,30,20,.55)}
+.site :is(.opt,.tile,.pill){background-image:var(--lg-sheen)}
+.site .hill .stop.cur .lab{box-shadow:inset 0 1px 0 var(--lg-hi),inset 0 0 0 1px var(--lg-rim),0 0 0 2px color-mix(in srgb,var(--green) 60%,transparent),0 14px 28px -14px rgba(10,122,79,.6)}
+/* side menu: the selected item is a glass droplet */
+.site .dl-nav button[aria-current=page]{background-image:var(--lg-sheen);box-shadow:inset 0 1px 0 var(--lg-hi),inset 0 -8px 16px -12px var(--lg-glow),0 8px 20px -12px rgba(26,111,166,.55)}
+.site .dl-nav button svg{background-image:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+/* glossy buttons and banners: a soft highlight on the upper half */
+.site .btn:not(.ghost):not(:disabled){background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 46%,rgba(255,255,255,0) 54%)}
+.site #app .ubanner{background-image:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%)}
+.chsign .plank{background-image:linear-gradient(172deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%),repeating-linear-gradient(180deg,transparent 0 34px,rgba(0,0,0,.2) 34px 36px,rgba(255,255,255,.06) 36px 37px),repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#8a552a,#6e4020)}
+/* desktop with a mouse: real frosted glass on the panels and cards that don't scroll in long lists */
+@media (pointer:fine) and (min-width:820px){
+ :root{--glass:rgba(255,255,255,.58)}
+ .site :is(.dl-side .scard,.dl-side .hubc,.dl-side .note,.dl-side .nudge,.bubble,.tecap,.pill,.sect,.qbub,.cc,.deck,.ccard,.wl-f,.card,.hill .lab,.opt,.w,.advc,.trbox,.wsec,.newcard){-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.04)!important;backdrop-filter:blur(18px) saturate(1.8) brightness(1.04)!important}
+}
+@media (pointer:fine) and (min-width:820px) and (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(20,28,24,.6)}}
+@media (pointer:fine) and (min-width:820px){:root[data-theme=dark]{--glass:rgba(20,28,24,.6)}}
+/* lesson stones: a wet, glossy highlight */
+.stone{background:radial-gradient(ellipse 56% 32% at 50% 19%,rgba(255,255,255,.72),rgba(255,255,255,0) 72%),radial-gradient(ellipse 40% 18% at 50% 88%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%),radial-gradient(circle at 50% 30%,var(--st-hi) 0 22%,var(--st) 70%)}
+.stone.lock{background:radial-gradient(ellipse 56% 32% at 50% 19%,rgba(255,255,255,.5),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 30%,var(--st-hi) 0 22%,var(--st) 70%)}
+/* jelly wobble on hover and tap (after the pop-in has settled) */
+@keyframes jelly{0%{transform:scale(1)}22%{transform:scale(1.16,.84)}42%{transform:scale(.9,1.12)}60%{transform:scale(1.06,.95)}78%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+.hill.settled .stop .stone,.hill.settled .stop .lab,.hill.settled .chsign{animation:none}
+.hill.settled .stop .stone.jel{animation:jelly .6s ease}
+.hill .stop .stone.tap{animation:jelly .38s ease!important}
+.chest.jel svg{animation:jelly .6s ease!important}
+/* current stone: a slowly morphing liquid ring instead of a plain pulse */
+.stop.cur .stone:after{inset:-13px;border:3px solid color-mix(in srgb,var(--green) 55%,transparent);background:radial-gradient(circle,transparent 62%,color-mix(in srgb,var(--green) 16%,transparent) 100%);animation:blob 7s linear infinite}
+@keyframes blob{0%{border-radius:46% 54% 58% 42%/52% 44% 56% 48%;transform:rotate(0)}33%{border-radius:58% 42% 44% 56%/44% 58% 42% 56%;transform:rotate(120deg) scale(1.05)}66%{border-radius:42% 58% 52% 48%/58% 46% 54% 42%;transform:rotate(240deg) scale(.98)}100%{border-radius:46% 54% 58% 42%/52% 44% 56% 48%;transform:rotate(360deg)}}
+@media (prefers-reduced-transparency:reduce){.site *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.site :is(.scard,.hubc,.lab,.cc,.deck,.ccard,.wl-f,.wsec,.note,.tecap,.bubble,.qbub,.sect,.card,.stat,.bub,.nudge,.w,.advc,.lang,.wl-copy,.trbox,.go,.pbub,.pcap,.opt,.tile,.pill){background-image:none}:root{--glass:rgba(255,255,255,.95)}}
+@media (prefers-reduced-motion:reduce){.stop.cur .stone:after,.hill .stone.jel,.hill .stone.tap,.chest.jel svg{animation:none!important}}
 </style>
 </head><body>
 
@@ -1324,7 +1361,7 @@ const SIGNB=(c,ci)=>{const us=chUnits(c),n=us.filter(u=>S.done[u.id]).length,ope
    <h2 id="chs${c}">${esc(chName(c))}</h2><p>${esc(chGoal(c))}</p>
    <div class="chrow"><span class="pips" aria-hidden="true">${us.map(u=>`<i class="${S.done[u.id]?"on":""}"></i>`).join("")}</span><span class="chn">${T(`Units ${a} to ${b} · ${n}/${us.length} done`,`एकाइ ${NUM(a)} देखि ${NUM(b)} · ${NUM(us.length)} मध्ये ${NUM(n)} सकियो`)}</span></div>
    ${st}</div>${c>0?CHEST(c-1):""}</div>`};
-const APPV="2026.12.12-0421";
+const APPV="2026.12.12-0435";
 function home(){
  top0();
  if(!S.ui)return welcome();
@@ -1391,6 +1428,8 @@ ${GREET()}
  <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>
  </aside></div>`;
  drawTrail();wireVids();wakeAnims();
+ {const hl=$("hill");setTimeout(()=>hl.isConnected&&hl.classList.add("settled"),Math.min(3200,700+COURSE.length*60));
+  if(!RM&&matchMedia("(hover:hover)").matches){const jel=e=>{const t=e.target.closest&&e.target.closest(".stone:not(.lock),.chest:not(.open)");if(!t||t.classList.contains("jel")||(t.classList.contains("stone")&&!hl.classList.contains("settled")))return;t.classList.add("jel");setTimeout(()=>t.classList.remove("jel"),650)};hl.addEventListener("pointerover",jel)}}
  if($("gmaya"))$("gmaya").onclick=e=>{const b=e.currentTarget;b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");
   if(!RM&&!b.dataset.busy){b.dataset.busy=1;let done=0;const back=()=>{if(done++)return;b.classList.remove("hop");const c=b.querySelector(".anim");if(c)swapAnim(c,"maya-idle");delete b.dataset.busy};swapAnim(b.querySelector(".anim"),"maya-goal",back);setTimeout(back,6000)}
   const w=findW("jhorle");if(w&&w[3])say(w[3],"mg")};
@@ -1408,7 +1447,7 @@ ${GREET()}
    ch.setAttribute("aria-label",T(`Chapter ${c+1} reward collected`,`अध्याय ${NUM(c+1)} को पुरस्कार लिइसकियो`));ch.innerHTML=CHEST_SVG(true)+`<span>+${NUM(CHEST_XP)} XP!</span>`;
    document.querySelectorAll('.pill[title="Total XP"]').forEach(p=>p.innerHTML=`${I.gem}${NUM(S.xp)} XP`);toast(T(`Chapter ${c+1} reward: +${CHEST_XP} XP`,`अध्याय ${NUM(c+1)} को पुरस्कार: +${NUM(CHEST_XP)} XP`));return}
   const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.u;if(!unlocked(i)){b.classList.remove("nope");void b.offsetWidth;b.classList.add("nope");return}
-  if(RM)return startLesson(i);b.classList.add("tap");setTimeout(()=>startLesson(i),170)};
+  if(RM)return startLesson(i);b.classList.add("tap");setTimeout(()=>startLesson(i),330)};
  $("cont").onclick=()=>{const i=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));i<0?startDaily():startLesson(i)};
  $("list").onclick=wordList;
  $("abc").onclick=()=>alpha();
