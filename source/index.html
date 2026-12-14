@@ -1108,6 +1108,22 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @keyframes blob{0%{border-radius:46% 54% 58% 42%/52% 44% 56% 48%;transform:rotate(0)}33%{border-radius:58% 42% 44% 56%/44% 58% 42% 56%;transform:rotate(120deg) scale(1.05)}66%{border-radius:42% 58% 52% 48%/58% 46% 54% 42%;transform:rotate(240deg) scale(.98)}100%{border-radius:46% 54% 58% 42%/52% 44% 56% 48%;transform:rotate(360deg)}}
 @media (prefers-reduced-transparency:reduce){.site *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.site :is(.scard,.hubc,.lab,.cc,.deck,.ccard,.wl-f,.wsec,.note,.tecap,.bubble,.qbub,.sect,.card,.stat,.bub,.nudge,.w,.advc,.lang,.wl-copy,.trbox,.go,.pbub,.pcap,.opt,.tile,.pill){background-image:none}:root{--glass:rgba(255,255,255,.95)}}
 @media (prefers-reduced-motion:reduce){.stop.cur .stone:after,.hill .stone.jel,.hill .stone.tap,.chest.jel svg{animation:none!important}}
+/* ===== Theme 12 (2026-12-14): liquid glass on every inner tab (translate, alphabet, advanced, flashcards, word list, practice pages) ===== */
+.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.fr-say,.wl-draft,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--glass) 100%,transparent);background-image:var(--lg-sheen)}
+.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.fr-say,.wl-draft,.deck,.cc,.ccard,.advc,.w,.card){border-color:var(--lg-rim);box-shadow:inset 1.5px 1.5px 0 -.5px var(--lg-hi),inset -1px -1px 0 -.5px var(--lg-rim),inset 0 0 0 1px var(--lg-rim),inset 0 -14px 24px -16px var(--lg-glow),inset 0 10px 18px -14px var(--lg-glow),0 16px 34px -18px rgba(10,30,20,.5)}
+.site .subm :is(.lt,.tile,.dia button){box-shadow:inset 1.5px 1.5px 0 -.5px var(--lg-hi),inset 0 0 0 1px var(--lg-rim)}
+.site .subm .trbox textarea{background:transparent}
+/* green glass: translation result, advanced hero, selected tabs */
+.site .subm :is(.trout,.advhero){background-color:color-mix(in srgb,var(--green2) 72%,transparent);background-image:var(--lg-sheen);border-color:color-mix(in srgb,var(--green) 70%,transparent);box-shadow:inset 1.5px 1.5px 0 -.5px var(--lg-hi),inset 0 0 0 1px var(--lg-rim),inset 0 -14px 24px -16px var(--lg-glow),0 16px 34px -18px rgba(10,80,50,.5)}
+.site .subm .dia button[aria-pressed=true]{background-color:color-mix(in srgb,var(--green2) 80%,transparent)}
+.site .subm .lt[aria-pressed=true]{background-color:color-mix(in srgb,var(--sky) 16%,var(--glass))}
+.site .subm>p.small{background-image:var(--lg-sheen);box-shadow:inset 1px 1px 0 -.5px var(--lg-hi),inset 0 0 0 1px var(--lg-rim)}
+/* desktop: frosted blur on the bigger boxes (small tiles stay unblurred so long lists scroll smoothly) */
+@media (pointer:fine) and (min-width:820px){
+ .site .subm :is(.trbox,.trout,.advhero,.ldet,.tfq,.inp,.fr-say,.deck,.cc,.ccard,.advc,.card,.wl-draft,.tchip,.sent,.w,>p.small){-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.04)!important;backdrop-filter:blur(18px) saturate(1.8) brightness(1.04)!important}
+ .site .subm :is(.lt,.tile,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--card) 84%,transparent)}
+}
+@media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -1588,7 +1604,7 @@ const scriptTabs=()=>`<div class="dia stabs" role="group" aria-label="${T("Scrip
 const bindTabs=()=>document.querySelectorAll("[data-scr]").forEach(b=>b.onclick=()=>{ALPHA=b.dataset.scr;alpha()});
 function akkha(sel){
  top0();$("foot").innerHTML="";
- const tile=(r,i)=>`<button class="lt ak" data-ak="${i}" aria-pressed="${i===sel}" aria-label="${esc(r[0])}">${akG(r[3])}<small>${esc(r[0])}${r[1]?` · <span lang="ne">${esc(r[1])}</span>`:""}</small></button>`;
+ const tile=(r,i)=>`<button class="lt ak" data-ak="${i}" aria-pressed="${i===sel}">${akG(r[3])}<small>${esc(r[0])}${r[1]?` · <span lang="ne">${esc(r[1])}</span>`:""}</small></button>`;
  const grp=g=>`<div class="agrid akgrid">${AKKHA.map((r,i)=>r[4]===g?tile(r,i):"").join("")}</div>`;
  $("app").innerHTML=`${subTop(T("Alphabet","वर्णमाला"))}${scriptTabs()}
  <p style="margin:14px 0 4px">${T("Magar has its own script, <b>Magar Akkha</b> (also called Akkha Rika or Magar lipi). It comes from the ancient Brahmi script, like Devanagari, and is taught in some Magar schools. Tap a letter to see it large and hear its sound.","मगर भाषाको आफ्नै लिपि छ: <b>मगर अक्खा</b> (अक्खा रिका वा मगर लिपि पनि भनिन्छ)। यो देवनागरी जस्तै पुरानो ब्राह्मी लिपिबाट आएको हो र केही मगर विद्यालयमा पढाइन्छ। अक्षर थिचेर ठूलो हेर्नुहोस् र आवाज सुन्नुहोस्।")}</p>
