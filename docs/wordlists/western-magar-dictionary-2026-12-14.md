@@ -4,11 +4,11 @@ Source: "Western Magar Dictionary Transcription" PDF (24 pages) sent by the proj
 Full row-by-row result: [western-magar-dictionary-2026-12-14.csv](western-magar-dictionary-2026-12-14.csv).
 
 ## Result
-- **71** entries in the PDF were clearly readable (Part I screenshots, and Part II pages 17 and 18).
-- **60** were new and are now in the app (Magar Dhut dictionary, shown with a "dictionary" chip on the Word list).
-- **10** were already in the app with the same meaning.
+- **93** entries were clearly readable: 71 in the PDF (Part I screenshots, Part II pages 17 and 18), plus 22 more from page 17's ह section in the text pasted later.
+- **80** were new and are now in the app (Magar Dhut dictionary, shown with a "dictionary" chip on the Word list).
+- **12** were already in the app with the same meaning.
 - **1** was not added because it conflicts with an existing spelling (forget, see below).
-- Part II pages 1 to 16 are scrambled OCR (headwords and meanings don't line up, e.g. "Adverh forvand"). Nothing from them was added. A clearer copy or the original screenshots would let us add those too.
+- Part II pages 1 to 16 are scrambled OCR, in both the PDF and the pasted text (headwords and meanings don't line up, e.g. "Adverh forvand"). Nothing from them was added. A clearer copy or the original screenshots would let us add those too.
 
 The PDF gives Devanagari, English and Nepali. The romanized spelling of each new word is Claude's transliteration.
 Nothing in the app was overwritten.
@@ -23,6 +23,7 @@ Nothing in the app was overwritten.
 | they | होसेको hoseko | होकुरिक् hokurik | Both kept |
 | verb ending | -के (लोके buy) | -कि (लोकी loki) | Left as is; regional or citation form? |
 | far / throw away | लोह loh (far) | लोह् loh (throw away) | Two different words with the same romanization; both kept |
+| bark | (headword missing in the paste) | – | Skipped |
 | always | सेनङसेन | – | PDF shows सेनडसेन; ङ assumed |
 
 All words, old and new, are still drafts until a native speaker checks them.
