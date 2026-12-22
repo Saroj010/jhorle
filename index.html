@@ -1114,7 +1114,6 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (pointer:fine) and (min-width:820px){
  .site .subm :is(.lt,.tile,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--card) 84%,transparent)}
 }
-@media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
 /* ===== Theme 13 (2026-12-22): living village — rhododendron petals, try-a-lesson, screen transitions, smoother glass ===== */
 /* Frosted look without live blur. The scene behind the side panels is fixed, so the panels show a small ready-blurred copy
    of it (media/bg-*-blur.webp, under 2 KB each) instead of re-blurring the page every frame. Keep backdrop-filter out. */
@@ -1226,6 +1225,7 @@ html[data-bg=maghe]{--bgblur:url("media/bg-maghe-blur.webp")}
  html[data-vt] .ubanner,html[data-vt] .bubble{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.fx,.petals{display:none}.opt.ok:after{content:none}}
+@media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
 </style>
 </head><body>
 
@@ -1527,7 +1527,7 @@ const SIGNB=(c,ci)=>{const us=chUnits(c),n=us.filter(u=>S.done[u.id]).length,ope
    <h2 id="chs${c}">${esc(chName(c))}</h2><p>${esc(chGoal(c))}</p>
    <div class="chrow"><span class="pips" aria-hidden="true">${us.map(u=>`<i class="${S.done[u.id]?"on":""}"></i>`).join("")}</span><span class="chn">${T(`Units ${a} to ${b} · ${n}/${us.length} done`,`एकाइ ${NUM(a)} देखि ${NUM(b)} · ${NUM(us.length)} मध्ये ${NUM(n)} सकियो`)}</span></div>
    ${st}</div>${c>0?CHEST(c-1):""}</div>`};
-const APPV="2026.12.22-1358";
+const APPV="2026.12.14-0353";
 function home(){
  top0();
  if(!S.ui)return welcome();

@@ -1113,7 +1113,6 @@ html[data-bg=maghe]{--veil:linear-gradient(180deg,rgba(251,249,243,.55),rgba(251
 @media (pointer:fine) and (min-width:820px){
  .site .subm :is(.lt,.tile,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--card) 84%,transparent)}
 }
-@media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
 /* ===== Theme 13 (2026-12-22): living village — rhododendron petals, try-a-lesson, screen transitions, smoother glass ===== */
 /* Frosted look without live blur. The scene behind the side panels is fixed, so the panels show a small ready-blurred copy
    of it (media/bg-*-blur.webp, under 2 KB each) instead of re-blurring the page every frame. Keep backdrop-filter out. */
@@ -1225,6 +1224,7 @@ html[data-bg=maghe]{--bgblur:url("media/bg-maghe-blur.webp")}
  html[data-vt] .ubanner,html[data-vt] .bubble{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.fx,.petals{display:none}.opt.ok:after{content:none}}
+@media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
