@@ -1083,22 +1083,30 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
  .site .subm :is(.lt,.tile,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--card) 84%,transparent)}
 }
 /* ===== Theme 13 (2026-12-22): living village — rhododendron petals, try-a-lesson, screen transitions, smoother glass ===== */
-/* The page background: a Magar hill village in three drawn layers, light and dark, about 10 KB each once zipped.
-   Made by source/tools/make-background.py; the SKY code moves the layers and answers taps.
-   It is calm enough to sit behind text and see-through panels without any blur: keep backdrop-filter out, it made scrolling lag. */
-:root{--bg1:url("media/bg-sky-light.svg");--bg2:url("media/bg-village-light.svg");--bg3:url("media/bg-front-light.svg")}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:url("media/bg-sky-dark.svg");--bg2:url("media/bg-village-dark.svg");--bg3:url("media/bg-front-dark.svg")}}
-:root[data-theme=dark]{--bg1:url("media/bg-sky-dark.svg");--bg2:url("media/bg-village-dark.svg");--bg3:url("media/bg-front-dark.svg")}
-#scene i{position:absolute;inset:-70px -28px;background:var(--bg1) 50% 60%/cover no-repeat;will-change:transform}
-#scene .l2{background-image:var(--bg2)}#scene .l3{background-image:var(--bg3)}
+/* The page background: the person's own painted village, cut into three layers (sky and mountains, village, near flowers) that move
+   apart a little, by day and by lamplight. Made by source/tools/make-scene.py. The front page and home show it sharp; every other
+   page shows one small, hazy, out-of-focus copy, so text stays easy to read. Keep backdrop-filter out, it made scrolling lag. */
+:root{--bg1:url("media/v-sky-light.webp");--bg2:url("media/v-village-light.webp");--bg3:url("media/v-front-light.webp");--bg0:url("media/v-soft-light.webp")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:url("media/v-sky-dark.webp");--bg2:url("media/v-village-dark.webp");--bg3:url("media/v-front-dark.webp");--bg0:url("media/v-soft-dark.webp")}}
+:root[data-theme=dark]{--bg1:url("media/v-sky-dark.webp");--bg2:url("media/v-village-dark.webp");--bg3:url("media/v-front-dark.webp");--bg0:url("media/v-soft-dark.webp")}
+@media (max-width:819px){:root{--bg1:url("media/v-sky-light-sm.webp");--bg2:url("media/v-village-light-sm.webp");--bg3:none;--bg0:url("media/v-soft-light.webp")}:root[data-theme=dark]{--bg1:url("media/v-sky-dark-sm.webp");--bg2:url("media/v-village-dark-sm.webp");--bg3:none;--bg0:url("media/v-soft-dark.webp")}}
+@media (max-width:819px) and (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:url("media/v-sky-dark-sm.webp");--bg2:url("media/v-village-dark-sm.webp");--bg3:none;--bg0:url("media/v-soft-dark.webp")}}
+#scene i{position:absolute;inset:-70px -28px;background:var(--bg0) 50% 60%/cover no-repeat;will-change:transform}
+#scene .l2,#scene .l3{background-image:none}
+:is([data-sc=landing],[data-sc=home]) #scene .l1{background-image:var(--bg1),var(--bg0)}
+:is([data-sc=landing],[data-sc=home]) #scene .l2{background-image:var(--bg2)}
+:is([data-sc=landing],[data-sc=home]) #scene .l3{background-image:var(--bg3)}
+/* draw only the part of each layer that has a picture in it: this keeps scrolling at 60 frames a second */
+#scene .l3{clip-path:inset(60% 0 0 70%)}
+@media (max-aspect-ratio:19/10){#scene .l2{clip-path:inset(20% 0 0 0)}}
 /* a warm light that follows the mouse: dawn by day, a lantern by night */
 #scene .lamp{inset:auto;left:-320px;top:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(255,196,92,var(--la)),transparent 68%);--la:.34;opacity:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scene .lamp{--la:.2}}
 :root[data-theme=dark] #scene .lamp{--la:.2}
 /* the scene has houses and flowers now, so the see-through side panels are a little fuller */
-:root{--pane:rgba(255,255,255,.7)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(16,25,21,.72)}}
-:root[data-theme=dark]{--pane:rgba(16,25,21,.72)}
+:root{--pane:rgba(255,255,255,.86)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(11,22,24,.84)}}
+:root[data-theme=dark]{--pane:rgba(11,22,24,.84)}
 @media (prefers-reduced-transparency:reduce){:root,:root[data-theme]{--pane:var(--glass2)}}
 /* phones: the front page header sits at the very top (an empty strip was left above it) */
 @media (max-width:819px){.site .welcome{padding-top:env(safe-area-inset-top,0px)}}
@@ -1107,7 +1115,12 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--i1:#45c98d;--i2:#ffc24a;--i3:#f0607f;--i4:#10241c}}
 :root[data-theme=dark]{--i1:#45c98d;--i2:#ffc24a;--i3:#f0607f;--i4:#10241c}
 .bdgs .on .bdi{--i1:#0a7a4f;--i2:#e08e0b;--i3:#c62a4c;--i4:#fff}
-.i1{fill:var(--i1)}.i2{fill:var(--i2)}.i3{fill:var(--i3)}.i4f{fill:var(--i4)}
+.i1{fill:url(#ig1) var(--i1)}.i2{fill:url(#ig2) var(--i2)}.i3{fill:url(#ig3) var(--i3)}
+.bdgs .on .i1{fill:var(--i1)}
+:root{--g1a:#2fb87d;--g1b:#066040;--g2a:#ffd062;--g2b:#e58a0c;--g3a:#ee5275;--g3b:#a3173a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--g1a:#8ff0c4;--g1b:#249f6b;--g2a:#ffe08c;--g2b:#f0a01e;--g3a:#ff90a6;--g3b:#d63a5e}}
+:root[data-theme=dark]{--g1a:#8ff0c4;--g1b:#249f6b;--g2a:#ffe08c;--g2b:#f0a01e;--g3a:#ff90a6;--g3b:#d63a5e}
+.site :is(.dl-nav,.tabbar,.hubc,.moreg,.pill,.jst,.bdi,.ccard,.nudge,.skyb) .ic{filter:drop-shadow(0 1px .7px rgba(0,20,12,.34))}.i4f{fill:var(--i4)}
 .i1l,.i2l,.i3l,.i4{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}.i4{stroke:var(--i4)}.i1l{stroke:var(--i1)}.i2l{stroke:var(--i2)}.i3l{stroke:var(--i3)}.ic .w2{stroke-width:2.1}.ic .thin{stroke-width:1.1}
 .site .hubc{grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-content:center;align-items:center}.site .hubc .ic{grid-row:1/span 2;width:34px;height:34px}.site .hubc b{align-self:end}.site .hubc span{align-self:start}
 @media (min-width:1100px){.site .dl-side .hubc{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:5px}.site .dl-side .hubc .ic{grid-row:auto}}
@@ -1121,15 +1134,31 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .skyb{display:inline-flex;align-items:center;gap:9px;margin:2px 0 0;padding:8px 14px 8px 8px;min-height:44px;border:0;border-radius:99px;background:transparent;color:color-mix(in srgb,var(--brand) 60%,var(--ink));font:800 16px Nunito,Mukta,sans-serif;cursor:pointer}
 .skyb svg{width:32px;height:32px;flex:none}.skyb span{line-height:1.2;text-align:left}.skyb span span{display:block;font-weight:600;font-size:15px}.skyb:hover{background:color-mix(in srgb,var(--brand) 12%,transparent)}
 /* the madal on the near slope: tap a side to play it */
-/* morning mist behind words that stand on the scene without a card, so roofs never run through them */
-.site{--mist:rgba(236,243,234,.86)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mist:rgba(18,31,27,.84)}}
-:root[data-theme=dark]{--mist:rgba(18,31,27,.84)}
-.site :is(.try-h,.fr-head,.wl-stats,.skyb,.life>h2,.life>p){position:relative;isolation:isolate}
-.site :is(.try-h,.fr-head,.wl-stats):before{content:"";position:absolute;inset:-26px 0;z-index:-1;background:radial-gradient(closest-side,var(--mist) 45%,transparent);pointer-events:none}
-.site .wl-stats:before{inset:-22px -40px}@media (max-width:819px){.site .wl-stats:before{display:none}}
+/* words never stand on the bare scene: headings get a plate, the opening words get morning mist */
+.site{--mist:rgba(250,248,238,.88)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mist:rgba(9,20,27,.84)}}
+:root[data-theme=dark]{--mist:rgba(9,20,27,.84)}
+.site :is(.try-h,.fr-head){width:fit-content;max-width:100%;box-sizing:border-box;margin-inline:auto;padding:12px clamp(18px,3vw,38px) 14px;border-radius:26px;background:var(--glass);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -18px rgba(0,20,12,.55)}
+@media (min-width:820px){
+ .site .wl-copy:before{content:"";position:absolute;inset:-7% -1.5vw -7% -13%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--mist) 52%,transparent)}
+ .site .wl-copy{isolation:isolate}
+ .site .wl-stats{width:fit-content;padding:5px 16px;border-radius:99px;background:var(--glass)}
+ .site .wl-tilt{max-width:min(100%,30vw,58svh)}
+}
+.site .wl-f i.fi{width:46px;height:46px;border:0;border-radius:0;background:none!important;box-shadow:none;display:block}
+@media (min-width:1100px){.site .wl-feats{grid-template-columns:repeat(4,minmax(0,1fr))}}.wl-f .fi:before,.wl-f .fi:after{content:none!important}.fi svg{width:46px;height:46px;filter:drop-shadow(0 2px 1.5px rgba(0,20,12,.3))}
+.site .fr-head p,.site .try-h p{margin-bottom:0}.site .fr-head{margin-bottom:16px}
+.site .welcome.welcome{--glass:rgba(255,255,255,.91)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .welcome.welcome{--glass:rgba(14,24,27,.86)}}
+:root[data-theme=dark] .welcome.welcome{--glass:rgba(14,24,27,.86)}
+.site .vland .vcard,.site .welcome .vcount{background:var(--glass)}
+#tabbar.tabbar,.site .tabbar{background:color-mix(in srgb,var(--card) 97%,transparent)!important}
+.site .skyb{background:var(--glass);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 14px -6px rgba(0,20,12,.4)}
+@media (max-width:819px){.site .wl-stats:before{display:none}}
 .mdl{position:fixed;left:0;bottom:0;width:clamp(96px,11vw,168px);z-index:-1;pointer-events:none;display:none;overflow:visible}
-[data-sc=landing] .mdl{display:block;left:3.2vw;bottom:3.5vh}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mdl image{filter:brightness(.72) saturate(.85)}}
+:root[data-theme=dark] .mdl image{filter:brightness(.72) saturate(.85)}
+[data-sc=landing] .mdl{display:block;left:39vw;bottom:2.5vh}
 [data-sc=home] .mdl{display:block;left:calc(var(--mx,22vw) + 14px);bottom:3vh;width:clamp(84px,7.2vw,124px)}
 @media (max-width:819px){[data-sc=home] .mdl{display:none}[data-sc=landing] .mdl{display:none}}
 
@@ -1531,8 +1560,8 @@ const SKY=(()=>{
   G.fromTo(mad.querySelector(low?".mr.a":".mr.b"),{scale:.5,opacity:.9},{scale:2.1,opacity:0,duration:.7,ease:"power2.out",transformOrigin:"50% 50%"});
   if(FX)FX.burst(low?r.left+12:r.right-12,r.top+r.height/2,7,.6)};
  if(!site)return{scroll,show};
- mad=document.createElementNS("http://www.w3.org/2000/svg","svg");mad.setAttribute("class","mdl");mad.setAttribute("viewBox","0 0 120 74");mad.setAttribute("aria-hidden","true");
- mad.innerHTML=`<ellipse cx="60" cy="67" rx="48" ry="5" fill="#000" opacity=".18"/><g class="mb"><path fill="#7c3f1f" d="M20 16Q60 2 101 21V55Q60 72 20 60Z"/><path fill="#a65a2c" d="M20 16Q60 2 101 21V30Q60 13 20 27Z"/><path fill="none" stroke="#f0d9ae" stroke-width="1.7" stroke-linejoin="round" d="M20 18 34 63 46 9 60 66 72 9 86 62 99 22M20 58 34 12 46 65 60 8 72 65 86 14 99 54"/><path fill="none" stroke="#c22649" stroke-width="4" d="M57 7.4Q52 37 57 66.4M66 7.6Q61 37 66 66.2"/><ellipse cx="20" cy="38" rx="11" ry="23" fill="#f6e6c6" stroke="#5a2b14" stroke-width="3"/><ellipse cx="19" cy="38" rx="4.6" ry="10" fill="#2f1b12"/><ellipse cx="101" cy="38" rx="7" ry="17.5" fill="#e6cfa4" stroke="#5a2b14" stroke-width="2.6"/><ellipse class="mr a" cx="19" cy="38" rx="11" ry="23" fill="none" stroke="#ffb020" stroke-width="2" opacity="0"/><ellipse class="mr b" cx="101" cy="38" rx="8" ry="18" fill="none" stroke="#ffb020" stroke-width="2" opacity="0"/></g>`;
+ mad=document.createElementNS("http://www.w3.org/2000/svg","svg");mad.setAttribute("class","mdl");mad.setAttribute("viewBox","0 0 120 80");mad.setAttribute("aria-hidden","true");
+ mad.innerHTML=`<ellipse cx="62" cy="72" rx="50" ry="6" fill="#000" opacity=".28"/><g class="mb"><image href="media/madal.webp" width="120" height="78"/><ellipse class="mr a" cx="18" cy="46" rx="14" ry="25" fill="none" stroke="#ffc24a" stroke-width="2" opacity="0"/><ellipse class="mr b" cx="113" cy="28" rx="8" ry="22" fill="none" stroke="#ffc24a" stroke-width="2" opacity="0"/></g>`;
  H.appendChild(mad);
  /* which screen is open decides whether the madal stands there; lessons stay quiet */
  const mark=()=>{const k=document.querySelector(".welcome .wl-hero")?"landing":document.querySelector("#hill")?"home":"";if(H.dataset.sc!==k)H.dataset.sc=k;if(k==="home"){const m=document.querySelector(".dl-nav");if(m)H.style.setProperty("--mx",m.getBoundingClientRect().right+"px")}};
@@ -1613,6 +1642,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    One set, drawn for Jhorle on a 24 grid with 2 units of clear space: solid shapes in the main colour, one gold part, a touch of
    rhododendron red, and thin cut-out lines (i4). The subjects come from Magar village life. Colours are the --i1..--i4 variables (light and dark).
    Plain signs (check, close, lock, star, speaker) use the text colour. */
+/* the light falls from above on every icon: three shared gradients */
+document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${[1,2,3].map(n=>`<linearGradient id="ig${n}" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" style="stop-color:var(--g${n}a)"/><stop offset="1" style="stop-color:var(--g${n}b)"/></linearGradient>`).join("")}</svg>`);
 const SV=b=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
 const ICO={
  /* the trail up the hill, with a flag at the top */
@@ -1878,12 +1909,12 @@ const FEATS=[["Bite-size lessons","छोटा पाठ","Six words at a time,
  ["Dhut and Kham","ढुट र खाम","Start with Magar Dhut, or switch to the Kham course.","मगर ढुटबाट सुरु गर्नुहोस्, वा खाम कोर्समा जानुहोस्।"]];
 
 const ILL={
- path:()=>`<svg viewBox="0 0 300 240" class="ill" aria-hidden="true"><path d="M150 20 C60 60 240 100 150 140 C60 180 240 200 150 230" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 24"/>
-  ${[[150,30,"#ffb020","✓"],[205,90,"#ffb020","✓"],[150,145,"var(--green)","★"],[95,200,"#cfd6d2",""]].map(([x,y,c,t])=>`<circle cx="${x}" cy="${y+6}" r="30" fill="rgba(0,0,0,.15)"/><circle cx="${x}" cy="${y}" r="30" fill="${c}"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="Nunito">${t}</text>`).join("")}</svg>`,
+ path:()=>{const d="M150 34C206 60 224 74 205 96S146 124 150 150S108 186 95 206";return `<svg viewBox="0 0 300 250" class="ill" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="rgba(40,24,8,.25)" stroke-width="30" transform="translate(0 7)"/><path d="${d}" stroke="#a87b42" stroke-width="28"/><path d="${d}" stroke="#d9b377" stroke-width="22"/><path d="${d}" stroke="#f3dcae" stroke-width="12" stroke-dasharray="10 15"/></g>
+  ${[[150,34,"ig2","#a8620a",I.check],[205,96,"ig2","#a8620a",I.check],[150,152,"ig1","#05482f",I.star],[95,208,"","#7d8a84",I.lock]].map(([x,y,g,e,ic])=>`<ellipse cx="${x}" cy="${y+12}" rx="33" ry="30" fill="rgba(30,20,8,.28)"/><circle cx="${x}" cy="${y+6}" r="30" fill="${e}"/><circle cx="${x}" cy="${y}" r="30" fill="${g?`url(#${g})`:"#b9c4be"}"/><path d="M${x-22} ${y-9}a24 24 0 0 1 44 0a30 20 0 0 0-44 0z" fill="#fff" opacity=".35"/><g color="#fff" transform="translate(${x-14} ${y-14})">${ic.replace("<svg",'<svg width="28" height="28"')}</g>`).join("")}</svg>`},
  akkha:()=>`<div class="ill illak">${[0,11,12,24,34,40].map(i=>`<button data-la="${i}" aria-label="Write and hear the letter ${esc(AKKHA[i][0])}">${akG(AKKHA[i][3])}<small>${esc(AKKHA[i][0])}</small></button>`).join("")}</div>`,
  chat:()=>`<div class="ill tdemo"><input class="td-in" aria-label="Type English or Nepali" placeholder="Type English or Nepali" autocomplete="off" spellcheck="false"><div class="td-out" aria-live="polite"></div><div class="td-chips">${TDS.map((t,i)=>`<button data-td="${i}"${isLatin(t)?"":' lang="ne"'}>${esc(t)}</button>`).join("")}</div></div>`,
- streak:()=>`<svg viewBox="0 0 300 240" class="ill" aria-hidden="true"><path d="M150 20c10 40 70 60 70 120a70 70 0 0 1-140 0c0-40 30-50 30-80 20 10 30 30 30 50 10-20 20-50 10-90z" fill="#ffb020"/><path d="M150 120c5 20 35 30 35 60a35 35 0 0 1-70 0c0-20 15-25 15-40 10 5 15 15 15 25 5-10 10-25 5-45z" fill="#e8641e"/>
-  <rect x="190" y="30" width="96" height="44" rx="22" fill="#fff" stroke="var(--line)" stroke-width="3"/><text x="238" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="var(--green)" font-family="Nunito">+15 XP</text></svg>`};
+ streak:()=>`<svg viewBox="0 0 300 240" class="ill" aria-hidden="true"><circle cx="140" cy="104" r="96" fill="#ffb020" opacity=".14"/><circle cx="140" cy="104" r="64" fill="#ffb020" opacity=".16"/><ellipse cx="140" cy="222" rx="74" ry="9" fill="rgba(30,20,8,.22)"/><g transform="translate(40 20)">${ICO.lamp.replace("<svg",'<svg width="200" height="200"')}</g>
+  <rect x="196" y="30" width="96" height="44" rx="22" fill="#fff" stroke="var(--line)" stroke-width="3"/><text x="244" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="#0a7a4f" font-family="Nunito">+15 XP</text></svg>`};
 const WSEC=[["path","Bite-size. Playful. Free.","Short lessons on a trail of 33 units. Earn XP, keep your streak and unlock the next stop. No sign-up, no fees.","छोटा पाठ, ३३ एकाइको बाटो। XP कमाउनुहोस्, लय जोगाउनुहोस् र अर्को पाइला खोल्नुहोस्।"],
  ["akkha","Read Magar's own script","Learn the Magar Akkha alphabet letter by letter, with sounds and quizzes, plus Devanagari spelling for every word.","मगर अक्खा लिपि अक्षर-अक्षर सिक्नुहोस्, ध्वनि र प्रश्नोत्तरसहित।"],
  ["chat","Translate as you type","Type Nepali (Devanagari or Roman) or English and see the Magar words appear, each with a speaker button.","नेपाली (देवनागरी वा रोमन) वा अङ्ग्रेजी टाइप गर्नुहोस्, मगर शब्द तुरुन्तै देखिन्छ।"],
@@ -1951,16 +1982,16 @@ function welcome(){
   </div>
  </section>
  <section class="try" id="try" aria-label="Try a lesson"></section>
- <section class="vland rv"><h2>Look around a Magar village</h2><p>Tap a glowing spot to hear its name. <span lang="ne">चम्किलो ठाउँ थिचेर नाम सुन्नुहोस्।</span></p><div id="lvil"></div></section>
+ <section class="vland rv"><div class="fr-head"><h2>Look around a Magar village</h2><p>Tap a glowing spot to hear its name. <span lang="ne">चम्किलो ठाउँ थिचेर नाम सुन्नुहोस्।</span></p></div><div id="lvil"></div></section>
  <section class="friends rv"><div class="fr-head"><h2>Meet your Magar friends</h2><p lang="ne">तपाईंका मगर साथीहरू</p></div>
   <div class="fr-stage">${PIC("scene-terraces","fr-bg")}<div class="fr-say" id="frsay" aria-live="polite"><b>Tap a friend to say hello!</b><span lang="ne">साथीलाई थिचेर नमस्ते भन्नुहोस्!</span></div><div class="fr-row">${FRIENDS.map(([w,n,nn,mood,en,ne,word],i)=>`<button class="friend" data-fr="${i}" title="Say hello to ${n}">${MASCOT(mood||"idle","fr",w)}<span class="fr-name">${n}<small lang="ne">${nn}</small></span></button>`).join("")}</div></div></section>
  ${WSEC.map(([k,h,p,np],i)=>`${ORN(i)}<section class="wsec rv ${i%2?"rev":""}"><div class="wsec-ill">${ILL[k]()}${MASCOT(["wave","sad","talk","dance"][i],"peek",i===0?"man":"wom")}</div><div class="wsec-txt"><h2>${h}</h2><p>${p}</p><p class="np" lang="ne">${np}</p></div></section>`).join("")}
- <section class="life rv"><h2>Magar life, in every lesson</h2><p class="small">Festivals, homes and hills: the world behind the words.</p>
+ <section class="life rv"><div class="fr-head"><h2>Magar life, in every lesson</h2><p>Festivals, homes and hills: the world behind the words.</p></div>
   <div class="life-grid"><figure class="lg-a artbox">${VID("festival","","Villagers dancing at a festival ground")}<figcaption>Dancing at the festival ground</figcaption></figure>
   <figure class="artbox">${PIC("scene-maghe","","A village gathering with food and flags")}<figcaption>Maghe Sankranti gathering</figcaption></figure>
   <figure class="artbox">${VID("village","","A Magar village above terraced fields")}<figcaption>A village above the terraces</figcaption></figure>
   <figure class="artbox">${VID("maya-namaste","hoverplay","Maya greets you with namaste")}<figcaption>Maya says namaste</figcaption></figure></div></section>
- <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f rv" style="--i:${i}"><i>${i+1}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
+ <section class="wl-feats">${FEATS.map((f,i)=>`<div class="wl-f rv" style="--i:${i}"><i class="fi">${[ICO.trail,ICO.akkha,ICO.say2,ICO.mic,ICO.sun,ICO.pen,ICO.doko,ICO.friends][i]||ICO.star}</i><b>${esc(f[0])}</b><span class="np" lang="ne">${esc(f[1])}</span><p>${esc(f[2])}</p></div>`).join("")}</section>
  <section class="wl-band rv">${AKW(["ma","ga"],"band")}${MASCOT("idle","band")}<h2>Learn Magar with Jhorle</h2><p lang="ne">जोर्लेसँग मगर भाषा सिकौं</p>${start("inv")}</section>
  ${PUBLIC&&!window.JhorleNative?`<section class="wl-get">${MASCOT("idle","get","man")}<div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
   <div class="row-btns"><a class="btn" href="download/Jhorle.apk" download>Android app (APK)</a><button class="btn ghost" id="wlinst">iPhone / other phones</button></div></section>`:""}
@@ -2028,7 +2059,7 @@ const AKKHA=[
 
 /* ---------- Magar motifs (drawn by Claude): sirbandi medallion, madal, madwari rings, bhangra cross, Akkha watermark ---------- */
 const SIRB=`<svg class="mo-sirb" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--mo-gold)" stroke-width="2.2"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="17"/></g>${Array.from({length:12},(_,i)=>`<circle cx="${(32+21.5*Math.cos(i*Math.PI/6)).toFixed(1)}" cy="${(32+21.5*Math.sin(i*Math.PI/6)).toFixed(1)}" r="2.6" fill="var(--mo-gold)"/>`).join("")}<circle cx="32" cy="32" r="10" fill="var(--mo-gold)"/><circle cx="32" cy="32" r="5.5" fill="var(--mo-red)"/><circle cx="32" cy="32" r="2" fill="var(--mo-gold2)"/></svg>`;
-const MADAL=`<svg class="mo-madal" viewBox="0 0 96 48" aria-hidden="true"><path d="M14 12Q48 4 82 12V36Q48 44 14 36Z" fill="var(--mo-wood)"/><g stroke="var(--mo-strap)" stroke-width="1.6" opacity=".8"><path d="M22 10.5L34 37.5M34 9L22 39M46 8.5L58 39.5M58 8.5L46 39.5M70 9L80 37M80 10L70 38"/></g><ellipse cx="14" cy="24" rx="7" ry="13" fill="var(--mo-skin)" stroke="var(--mo-wood)" stroke-width="2.4"/><ellipse cx="82" cy="24" rx="7" ry="13" fill="var(--mo-skin)" stroke="var(--mo-wood)" stroke-width="2.4"/><circle cx="82" cy="24" r="3.6" fill="var(--mo-wood)" opacity=".6"/></svg>`;
+const MADAL=`<img class="mo-madal" src="${ART}madal.webp" alt="" width="96" height="62" loading="lazy">`;
 const ORN=(k=0)=>`<div class="orn" aria-hidden="true"><i></i>${k%2?MADAL:SIRB}<i></i></div>`;
 const AKW=(names,cls="")=>`<div class="akw ${cls}" aria-hidden="true">${names.map((n,i)=>{const r=AKKHA.find(x=>x[0]===n);return r?`<svg viewBox="0 0 40 40" style="--i:${i}"><path d="${r[3]}"/></svg>`:""}).join("")}</div>`;
 const akG=(p,cls="")=>`<svg class="akg ${cls}" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="${p}"/></svg>`;
