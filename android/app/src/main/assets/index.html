@@ -835,7 +835,7 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 /* ---------- Theme 7: smooth (no backdrop blur, one composited scene layer) and polished ---------- */
 .site body:before,.site body:after{content:none}
 #scene{display:none}
-.site #scene{display:block;position:fixed;top:-70px;right:0;bottom:-70px;left:0;z-index:-1;pointer-events:none;background:var(--bgimg,none) 50% 60%/cover no-repeat;will-change:transform}
+.site #scene{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .site .stage{position:relative;z-index:1}
 /* no live blur: it had to be recomputed every frame over the moving scene; solid-ish glass instead */
 .site *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1083,12 +1083,56 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
  .site .subm :is(.lt,.tile,.hw,.dia button,.btn.ghost){background-color:color-mix(in srgb,var(--card) 84%,transparent)}
 }
 /* ===== Theme 13 (2026-12-22): living village — rhododendron petals, try-a-lesson, screen transitions, smoother glass ===== */
-/* The page background: one drawn skyline (snow peaks, dawn light, terraced hills), a light and a dark version, about 13 KB each.
-   Made by source/tools/make-background.py. It is calm enough to sit behind text and see-through panels without any blur:
-   keep backdrop-filter out, it made scrolling lag. */
-:root{--bgimg:url("media/bg-hills-light.svg")}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bgimg:url("media/bg-hills-dark.svg")}}
-:root[data-theme=dark]{--bgimg:url("media/bg-hills-dark.svg")}
+/* The page background: a Magar hill village in three drawn layers, light and dark, about 10 KB each once zipped.
+   Made by source/tools/make-background.py; the SKY code moves the layers and answers taps.
+   It is calm enough to sit behind text and see-through panels without any blur: keep backdrop-filter out, it made scrolling lag. */
+:root{--bg1:url("media/bg-sky-light.svg");--bg2:url("media/bg-village-light.svg");--bg3:url("media/bg-front-light.svg")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:url("media/bg-sky-dark.svg");--bg2:url("media/bg-village-dark.svg");--bg3:url("media/bg-front-dark.svg")}}
+:root[data-theme=dark]{--bg1:url("media/bg-sky-dark.svg");--bg2:url("media/bg-village-dark.svg");--bg3:url("media/bg-front-dark.svg")}
+#scene i{position:absolute;inset:-70px -28px;background:var(--bg1) 50% 60%/cover no-repeat;will-change:transform}
+#scene .l2{background-image:var(--bg2)}#scene .l3{background-image:var(--bg3)}
+/* a warm light that follows the mouse: dawn by day, a lantern by night */
+#scene .lamp{inset:auto;left:-320px;top:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(255,196,92,var(--la)),transparent 68%);--la:.34;opacity:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scene .lamp{--la:.2}}
+:root[data-theme=dark] #scene .lamp{--la:.2}
+/* the scene has houses and flowers now, so the see-through side panels are a little fuller */
+:root{--pane:rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(16,25,21,.72)}}
+:root[data-theme=dark]{--pane:rgba(16,25,21,.72)}
+@media (prefers-reduced-transparency:reduce){:root,:root[data-theme]{--pane:var(--glass2)}}
+/* phones: the front page header sits at the very top (an empty strip was left above it) */
+@media (max-width:819px){.site .welcome{padding-top:env(safe-area-inset-top,0px)}}
+/* the icon set (ICO): main colour, gold, rhododendron red, cut-out lines */
+:root{--i1:#0a7a4f;--i2:#f2a71b;--i3:#c62a4c;--i4:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--i1:#45c98d;--i2:#ffc24a;--i3:#f0607f;--i4:#10241c}}
+:root[data-theme=dark]{--i1:#45c98d;--i2:#ffc24a;--i3:#f0607f;--i4:#10241c}
+.bdgs .on .bdi{--i1:#0a7a4f;--i2:#e08e0b;--i3:#c62a4c;--i4:#fff}
+.i1{fill:var(--i1)}.i2{fill:var(--i2)}.i3{fill:var(--i3)}.i4f{fill:var(--i4)}
+.i1l,.i2l,.i3l,.i4{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}.i4{stroke:var(--i4)}.i1l{stroke:var(--i1)}.i2l{stroke:var(--i2)}.i3l{stroke:var(--i3)}.ic .w2{stroke-width:2.1}.ic .thin{stroke-width:1.1}
+.site .hubc{grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-content:center;align-items:center}.site .hubc .ic{grid-row:1/span 2;width:34px;height:34px}.site .hubc b{align-self:end}.site .hubc span{align-self:start}
+@media (min-width:1100px){.site .dl-side .hubc{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:5px}.site .dl-side .hubc .ic{grid-row:auto}}
+/* the Akkha letter that lights up where the sky is tapped; it lives on <html>, behind the page, because <body> is zoomed on wide screens */
+.skyl{position:fixed;left:0;top:0;width:var(--sz);height:calc(var(--sz) * 1.28);z-index:-1;pointer-events:none;overflow:visible;--sk:#a4600c;--sg:#ffb020;--sf:#ffd98a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .skyl{--sk:#ffd27a;--sg:#ffc24a;--sf:#fff1cf}}
+:root[data-theme=dark] .skyl{--sk:#ffd27a;--sg:#ffc24a;--sf:#fff1cf}
+.skyl .ln,.skyl .hz{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:var(--sg);stroke-width:1}.skyl .hz{stroke-width:4.5;opacity:.24}
+.skyl circle{fill:var(--sf);stroke:var(--sg);stroke-width:.5}
+.skyl text{font:800 5.4px Nunito,Mukta,sans-serif;fill:var(--sk);text-anchor:middle}
+.skyb{display:inline-flex;align-items:center;gap:9px;margin:2px 0 0;padding:8px 14px 8px 8px;min-height:44px;border:0;border-radius:99px;background:transparent;color:color-mix(in srgb,var(--brand) 60%,var(--ink));font:800 16px Nunito,Mukta,sans-serif;cursor:pointer}
+.skyb svg{width:32px;height:32px;flex:none}.skyb span{line-height:1.2;text-align:left}.skyb span span{display:block;font-weight:600;font-size:15px}.skyb:hover{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+/* the madal on the near slope: tap a side to play it */
+/* morning mist behind words that stand on the scene without a card, so roofs never run through them */
+.site{--mist:rgba(236,243,234,.86)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mist:rgba(18,31,27,.84)}}
+:root[data-theme=dark]{--mist:rgba(18,31,27,.84)}
+.site :is(.try-h,.fr-head,.wl-stats,.skyb,.life>h2,.life>p){position:relative;isolation:isolate}
+.site :is(.try-h,.fr-head,.wl-stats):before{content:"";position:absolute;inset:-26px 0;z-index:-1;background:radial-gradient(closest-side,var(--mist) 45%,transparent);pointer-events:none}
+.site .wl-stats:before{inset:-22px -40px}@media (max-width:819px){.site .wl-stats:before{display:none}}
+.mdl{position:fixed;left:0;bottom:0;width:clamp(96px,11vw,168px);z-index:-1;pointer-events:none;display:none;overflow:visible}
+[data-sc=landing] .mdl{display:block;left:3.2vw;bottom:3.5vh}
+[data-sc=home] .mdl{display:block;left:calc(var(--mx,22vw) + 14px);bottom:3vh;width:clamp(84px,7.2vw,124px)}
+@media (max-width:819px){[data-sc=home] .mdl{display:none}[data-sc=landing] .mdl{display:none}}
+
 /* cards in the middle sit straight on the sharp scene, so their glass is a little fuller to stay readable */
 .site :is(.dl-main,.lesson,.welcome){--glass:rgba(255,255,255,.84)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.dl-main,.lesson,.welcome){--glass:rgba(20,28,24,.84)}}
@@ -1391,7 +1435,7 @@ const NUM=n=>S.ui==="np"?String(n).replace(/\d/g,d=>"०१२३४५६७८
 const mean=w=>G()==="en"?esc(w[1]):G()==="np"?`<span lang="ne">${esc(w[2])}</span>`:`${esc(w[1])}<span class="np" lang="ne">${esc(w[2])}</span>`;
 const meanTxt=w=>esc(G()==="en"?w[1]:G()==="np"?w[2]:`${w[1]} / ${w[2]}`);
 /* Scene background: one fixed layer. Parallax moves only this layer's transform (compositor only, no style recalc). */
-const SCENE=(()=>{const d=document.createElement("div");d.id="scene";d.setAttribute("aria-hidden","true");(document.body||document.documentElement).prepend(d);return d})();
+const SCENE=(()=>{const d=document.createElement("div");d.id="scene";d.setAttribute("aria-hidden","true");d.innerHTML='<i class="l1"></i><i class="lamp"></i><i class="l2"></i><i class="l3"></i>';(document.body||document.documentElement).prepend(d);return d})();
 const RM0=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* ---------- motion kit ----------
    burst/rain: rhododendron petals and gold on one canvas that draws only while something is falling.
@@ -1443,8 +1487,72 @@ const FX=(()=>{
   v.finished.catch(()=>{}).then(()=>{if(vt===v){vt=null;delete D.documentElement.dataset.vt}})};
  const clear=()=>{ps.length=0};
  return{burst,at,rain,fly,ambient,tilt,go,busy,clear}})();
+/* ---------- the living background ----------
+   Three layers drift with the mouse and the scroll, a tap on empty sky lights up a Magar Akkha letter, and the madal can be played.
+   GSAP does the movement; it loads after the page, and without it (offline first visit, reduced motion) the scene just stands still. */
+const SKY=(()=>{
+ const L=[...SCENE.querySelectorAll(".l1,.l2,.l3")],lamp=SCENE.querySelector(".lamp"),D=[.016,.034,.062],CAP=[20,40,64],PX=[5,12,24],H=document.documentElement,site=H.classList.contains("site");
+ let G=null,xs=[],ys=[],bag=[],mad=null,ac=null;
+ /* whole pixels: half-pixel steps have to be redrawn and cost a third of the frames while scrolling */
+ const sy=i=>-Math.round(Math.min(CAP[i],scrollY*D[i])),scroll=()=>L.forEach((e,i)=>ys[i]?ys[i](sy(i)):e.style.transform=`translate3d(0,${sy(i).toFixed(1)}px,0)`);
+ /* true when nothing but the background is at this point */
+ const clearAt=(x,y)=>{for(let e=document.elementFromPoint(x,y);e&&e!==document.body&&e!==H;e=e.parentElement){
+   if(e.matches("button,a,input,textarea,select,img,video,svg,label,h1,h2,h3,p,b,small,[onclick],[role=dialog]"))return false;
+   const c=getComputedStyle(e),m=c.backgroundColor.match(/[\d.]+/g)||[];if(c.backgroundImage!=="none"||(m.length&&(m.length<4||+m[3]>.04)))return false}return true};
+ const room=(x,y,w,h)=>{let k=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++)k+=clearAt(x-w/2+w*(i+.5)/4,y-h/2+h*(j+.5)/4);return k/16};
+ const size=()=>Math.max(96,Math.min(190,innerWidth*.13));
+ const letter=(x,y,sz=size())=>{
+  const old=document.querySelectorAll(".skyl");if(old.length>2)old[0].remove();
+  if(!bag.length)bag=shuffle(AKKHA.filter(r=>/[a-zā-ž]/i.test(r[0])&&r[3].includes("L")));const r=bag.pop(),s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","skyl");s.setAttribute("viewBox","0 0 40 51.2");s.setAttribute("aria-hidden","true");s.style.setProperty("--sz",sz+"px");
+  const parts=r[3].split(/(?=M)/).filter(Boolean);
+  s.innerHTML=parts.map(p=>`<path class="hz" pathLength="1" d="${p}"/><path class="ln" pathLength="1" d="${p}"/>`).join("")+`<text x="20" y="47">${esc(r[0])}  ${esc(r[1])}</text>`;
+  const w=sz,h=sz*1.28;x=Math.max(w/2+4,Math.min(innerWidth-w/2-4,x));y=Math.max(h/2,Math.min(innerHeight-h/2,y));s.style.transform=`translate(${x-w/2}px,${y-h/2}px)`;H.appendChild(s);
+  const pts=[];s.querySelectorAll(".ln").forEach(p=>{const l=p.getTotalLength(),k=Math.max(1,Math.round(l/6.5));for(let i=0;i<=k;i++){const q=p.getPointAtLength(l*i/k);if(!pts.some(o=>Math.hypot(o.x-q.x,o.y-q.y)<2.4))pts.push(q)}});
+  const cs=pts.map(q=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",q.x);c.setAttribute("cy",q.y);c.setAttribute("r",1.15);s.appendChild(c);return c});
+  if(!G||RM0){setTimeout(()=>s.remove(),4200);return}
+  const R=G.utils.random;
+  G.timeline({onComplete:()=>s.remove()})
+   .from(cs,{x:()=>R(-46,46),y:()=>R(-40,34),scale:0,opacity:0,transformOrigin:"50% 50%",duration:.9,ease:"power3.out",stagger:{amount:.35,from:"random"}})
+   .fromTo(s.querySelectorAll("path"),{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:"power1.inOut",stagger:.09},.7)
+   .from(s.querySelector("text"),{opacity:0,y:3,duration:.35},1.25)
+   .to(cs,{scale:1.5,duration:.28,yoyo:true,repeat:1,stagger:{amount:.4},transformOrigin:"50% 50%"},1.7)
+   .to([...s.querySelectorAll("path"),s.querySelector("text")],{opacity:0,duration:.6},4)
+   .to(cs,{x:()=>R(-14,14),y:()=>R(-34,-12),opacity:0,duration:1.1,ease:"power1.in",stagger:{amount:.3,from:"random"}},4)};
+ /* the emptiest place on screen for a letter nobody pointed at */
+ const spot=()=>{const w=size(),h=w*1.28;let b=[0,innerWidth/2,innerHeight*.3];for(const fx of [.5,.86,.14,.72,.28,.94,.06])for(const fy of [.24,.4,.56]){const x=Math.max(w/2,Math.min(innerWidth-w/2,innerWidth*fx)),y=innerHeight*fy,k=room(x,y,w,h);if(k>b[0]+.05)b=[k,x,y]}return b};
+ const show=()=>{document.querySelectorAll(".skyl").forEach(e=>e.remove());
+  if(innerWidth<820&&scrollY>8){scrollTo({top:0,behavior:RM0?"auto":"smooth"});return setTimeout(()=>{const b=spot();letter(b[1],b[2])},RM0?60:650)}
+  const b=spot();letter(b[1],b[2])};
+ /* two sounds of the drum: a deep one on the large side, a sharp one on the small side */
+ const beat=low=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(low?150:430,t);o.frequency.exponentialRampToValueAtTime(low?72:300,t+.12);g.gain.setValueAtTime(low?.5:.24,t);g.gain.exponentialRampToValueAtTime(.001,t+(low?.5:.17));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55)}catch(e){}};
+ const drum=x=>{const r=mad.getBoundingClientRect(),low=x<r.left+r.width/2;beat(low);if(!G)return;
+  G.killTweensOf([mad.querySelector(".mb"),mad.querySelectorAll(".mr")]);
+  G.fromTo(mad.querySelector(".mb"),{rotation:low?-5:5,y:3},{rotation:0,y:0,duration:.9,ease:"elastic.out(1,.35)",transformOrigin:"50% 80%"});
+  G.fromTo(mad.querySelector(low?".mr.a":".mr.b"),{scale:.5,opacity:.9},{scale:2.1,opacity:0,duration:.7,ease:"power2.out",transformOrigin:"50% 50%"});
+  if(FX)FX.burst(low?r.left+12:r.right-12,r.top+r.height/2,7,.6)};
+ if(!site)return{scroll,show};
+ mad=document.createElementNS("http://www.w3.org/2000/svg","svg");mad.setAttribute("class","mdl");mad.setAttribute("viewBox","0 0 120 74");mad.setAttribute("aria-hidden","true");
+ mad.innerHTML=`<ellipse cx="60" cy="67" rx="48" ry="5" fill="#000" opacity=".18"/><g class="mb"><path fill="#7c3f1f" d="M20 16Q60 2 101 21V55Q60 72 20 60Z"/><path fill="#a65a2c" d="M20 16Q60 2 101 21V30Q60 13 20 27Z"/><path fill="none" stroke="#f0d9ae" stroke-width="1.7" stroke-linejoin="round" d="M20 18 34 63 46 9 60 66 72 9 86 62 99 22M20 58 34 12 46 65 60 8 72 65 86 14 99 54"/><path fill="none" stroke="#c22649" stroke-width="4" d="M57 7.4Q52 37 57 66.4M66 7.6Q61 37 66 66.2"/><ellipse cx="20" cy="38" rx="11" ry="23" fill="#f6e6c6" stroke="#5a2b14" stroke-width="3"/><ellipse cx="19" cy="38" rx="4.6" ry="10" fill="#2f1b12"/><ellipse cx="101" cy="38" rx="7" ry="17.5" fill="#e6cfa4" stroke="#5a2b14" stroke-width="2.6"/><ellipse class="mr a" cx="19" cy="38" rx="11" ry="23" fill="none" stroke="#ffb020" stroke-width="2" opacity="0"/><ellipse class="mr b" cx="101" cy="38" rx="8" ry="18" fill="none" stroke="#ffb020" stroke-width="2" opacity="0"/></g>`;
+ H.appendChild(mad);
+ /* which screen is open decides whether the madal stands there; lessons stay quiet */
+ const mark=()=>{const k=document.querySelector(".welcome .wl-hero")?"landing":document.querySelector("#hill")?"home":"";if(H.dataset.sc!==k)H.dataset.sc=k;if(k==="home"){const m=document.querySelector(".dl-nav");if(m)H.style.setProperty("--mx",m.getBoundingClientRect().right+"px")}};
+ new MutationObserver(mark).observe($("app"),{childList:true});addEventListener("resize",mark);setTimeout(mark);
+ let dn=null;
+ addEventListener("pointerdown",e=>{dn=e.isPrimary?[e.clientX,e.clientY,e.timeStamp]:null},{passive:true});
+ addEventListener("pointerup",e=>{if(!dn||e.button||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8||e.timeStamp-dn[2]>450)return;dn=null;
+  if(document.querySelector("#quit,.sheet")||String(getSelection())||!clearAt(e.clientX,e.clientY))return;
+  const m=mad.getBoundingClientRect();if(m.width&&e.clientX>m.left&&e.clientX<m.right&&e.clientY>m.top&&e.clientY<m.bottom)return drum(e.clientX);
+  letter(e.clientX,e.clientY)});
+ if(!RM0)addEventListener("load",()=>{const s=document.createElement("script");s.src="media/gsap.min.js";s.async=true;s.onload=()=>{G=window.gsap;if(!G)return;
+  G.config({nullTargetWarn:false});L.forEach((e,i)=>{e.style.transform="";G.set(e,{y:sy(i)});ys[i]=G.quickSetter(e,"y","px");xs[i]=G.quickTo(e,"x",{duration:.9,ease:"power3"})});
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){const lx=G.quickTo(lamp,"x",{duration:.7,ease:"power3"}),ly=G.quickTo(lamp,"y",{duration:.7,ease:"power3"});let on=0,z=1;
+   addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const u=e.clientX/innerWidth-.5;xs.forEach((f,i)=>f(-u*PX[i]));z=innerWidth/SCENE.offsetWidth||1;lx(e.clientX/z);ly(e.clientY/z);if(!on){on=1;G.set(lamp,{x:e.clientX/z,y:e.clientY/z});G.to(lamp,{opacity:1,duration:.8})}},{passive:true});
+   H.addEventListener("pointerleave",()=>{on=0;G.to(lamp,{opacity:0,duration:.6})})}
+  /* one letter lights up by itself on the front page, so people see the sky answers */
+  setTimeout(()=>{if(H.dataset.sc==="landing"&&scrollY<40){const b=spot();if(b[0]>.9)letter(b[1],b[2])}},900)};document.head.appendChild(s)});
+ return{scroll,show}})();
 if(!RM0){let tk=0,fs=null,fx=0,fy=0;
- const upd=()=>{tk=0;SCENE.style.transform=`translate3d(0,${Math.max(-60,-scrollY*.04).toFixed(1)}px,0)`;
+ const upd=()=>{tk=0;SKY.scroll();
   if(fs){const bg=fs.querySelector(".fr-bg"),row=fs.querySelector(".fr-row");if(bg)bg.style.transform=`translate3d(${(fx*-16).toFixed(1)}px,${(fy*-8).toFixed(1)}px,0) scale(1.06)`;if(row)row.style.transform=`translate3d(${(fx*9).toFixed(1)}px,0,0)`}};
  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
  if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{const st=e.target.closest&&e.target.closest(".fr-stage");if(!st&&!fs)return;fs=st;
@@ -1501,26 +1609,58 @@ function say(t,l,btn,noRec){
 }
 const spk=(t,l,cls="")=>t?`<button class="spk ${cls}" data-say="${esc(t)}" data-sl="${l}" aria-label="${T("Listen","सुन्नुहोस्")}" title="${T("Listen","सुन्नुहोस्")}">${I.spk}</button>`:"";
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".spk");if(!b)return;e.stopPropagation();e.preventDefault();say(b.dataset.say,b.dataset.sl,b)},true);
-const I={
- spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
- fire:'<svg viewBox="0 0 24 24"><path fill="#f2a516" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/><path fill="#e2581c" d="M12 13c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg>',
- gem:'<svg viewBox="0 0 24 24"><path fill="#1f9c58" d="M6 3h12l4 6-10 12L2 9z"/><path fill="#7ad39c" d="M6 3h12l-6 6z"/></svg>',
- star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z"/></svg>',
- lock:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
- check:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M4 12l5 5L20 6"/></svg>',
- x:'<svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M5 5l14 14M19 5L5 19"/></svg>'
+/* ---------- icons ----------
+   One set, drawn for Jhorle on a 24 grid with 2 units of clear space: solid shapes in the main colour, one gold part, a touch of
+   rhododendron red, and thin cut-out lines (i4). The subjects come from Magar village life. Colours are the --i1..--i4 variables (light and dark).
+   Plain signs (check, close, lock, star, speaker) use the text colour. */
+const SV=b=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+const ICO={
+ /* the trail up the hill, with a flag at the top */
+ trail:SV('<path class="i1" d="M2.6 19.2 8.7 8.6a1.5 1.5 0 0 1 2.6 0l2.2 3.7.8-1.2a1.5 1.5 0 0 1 2.5 0l4.7 8.2a1.8 1.8 0 0 1-1.6 2.7H4.2a1.8 1.8 0 0 1-1.6-2.8z"/><path class="i4" d="M10 11.5c-2 2.4 2.8 3.2 1 5.4-1.2 1.4-3.4 1.6-3 4"/><path class="i2l" d="M10 8.4V2.2"/><path class="i3" d="M10.4 2.2 15.4 4l-5 1.9z"/>'),
+ /* round Magar house under a tall thatch */
+ hut:SV('<path class="i1" d="M5 11.5h14V20a1.8 1.8 0 0 1-1.4 1.5Q12 22.6 6.4 21.5A1.8 1.8 0 0 1 5 20z"/><path class="i2" d="M11 2.6a1.3 1.3 0 0 1 2 0c2 3.6 4.8 6.5 8.5 8.7a1 1 0 0 1-.2 1.8Q12 16 2.7 13.1a1 1 0 0 1-.2-1.8C6.2 9.1 9 6.2 11 2.6z"/><path class="i4" d="M9.2 7.4 7 11.6M12 7v5.4M14.8 7.4 17 11.6"/><path class="i4f" d="M10 21.9v-3.7a2 2 0 0 1 4 0v3.7z"/>'),
+ /* two speech bubbles, one speaking Akkha */
+ say2:SV('<path class="i2" d="M12 10.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-.6v2.1a.6.6 0 0 1-1 .4l-2.7-2.5H12a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path class="i1" d="M4.2 2.5h9.6A2.2 2.2 0 0 1 16 4.7v6.1a2.2 2.2 0 0 1-2.2 2.2H8.7l-2.9 2.7a.6.6 0 0 1-1-.5V13h-.6A2.2 2.2 0 0 1 2 10.8V4.7a2.2 2.2 0 0 1 2.2-2.2z"/><path class="i4" d="M11.4 4.9v5.7M11.4 7.7 7 4.9M11.4 7.7 7 10.6"/>'),
+ /* the Akkha letter a on a slate */
+ akkha:SV('<rect class="i1" x="2.5" y="2.5" width="19" height="19" rx="4.6"/><path class="i2l w2" d="M15.4 6.6v10.8M15.4 12 8.3 6.6M15.4 12l-7.1 5.4"/>'),
+ /* hill terraces, step by step up from the sun */
+ terrace:SV('<circle class="i2" cx="7" cy="6.8" r="3.8"/><path class="i1" d="M15.2 5h4.6A2.2 2.2 0 0 1 22 7.2v12.3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2.3A2.2 2.2 0 0 1 4.2 15h2.5v-2.3a2.2 2.2 0 0 1 2.2-2.2h4.1V7.2A2.2 2.2 0 0 1 15.2 5z"/><path class="i4" d="M16 9h3M9.7 14.4H19M5.2 18.4H19"/>'),
+ /* cards with a rhododendron on them */
+ flower:SV('<rect class="i2" x="8.5" y="2" width="13" height="16.5" rx="2.8" transform="rotate(9 15 10)"/><rect class="i1" x="2.5" y="4.5" width="13.5" height="17" rx="2.8"/><g class="i4f"><circle cx="9.25" cy="9.9" r="2.1"/><circle cx="12.1" cy="12" r="2.1"/><circle cx="11" cy="15.4" r="2.1"/><circle cx="7.5" cy="15.4" r="2.1"/><circle cx="6.4" cy="12" r="2.1"/></g><circle class="i3" cx="9.25" cy="13" r="1.7"/>'),
+ /* word book with a ribbon */
+ book:SV('<path class="i1" d="M6.5 2h11.3A2.2 2.2 0 0 1 20 4.2v13.3H6.7a1.5 1.5 0 0 0 0 3H20a.8.8 0 0 1 0 1.5H6.5A3.5 3.5 0 0 1 3 18.5v-13A3.5 3.5 0 0 1 6.5 2z"/><path class="i2" d="M13 2h4v9.3a.5.5 0 0 1-.8.4L15 10.7l-1.2 1a.5.5 0 0 1-.8-.4z"/><path class="i4" d="M6.8 6.2H10M6.8 9.6H10M6.8 13h6.4"/>'),
+ /* doko, the basket carried on the back: everything collected on the way */
+ doko:SV('<path class="i3" d="M7.3 8.5a2.9 2.9 0 1 1 5.3-2.3A2.7 2.7 0 0 1 17.5 8.5z"/><path class="i2" d="M3.6 8h16.8a1.3 1.3 0 0 1 1.3 1.6l-3 10.8a2 2 0 0 1-2 1.6H7.3a2 2 0 0 1-2-1.6l-3-10.8A1.3 1.3 0 0 1 3.6 8z"/><path class="i1l thin" d="M7.4 11.5 16.4 21.5M12.4 11.5l5.3 6M4.7 14l6.3 7.5M16.6 11.5 7.6 21.5M11.6 11.5l-5.3 6M19.3 14 13 21.5"/><rect class="i1" x="1.7" y="7.6" width="20.6" height="3.7" rx="1.8"/>'),
+ /* speech bubble with a plus: add your word */
+ add:SV('<path class="i1" d="M5 3h14a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3h-6.3l-4.6 3.9a.8.8 0 0 1-1.3-.6v-3.3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path class="i2l w2" d="M12 6.5v7.4M8.3 10.2h7.4"/>'),
+ /* four petals around a gold bead, like the flower on a sirbandi */
+ more:SV('<g class="i1"><path d="M10.8 10.8H5.6A3.6 3.6 0 0 1 2 7.2V4a2 2 0 0 1 2-2h3.2a3.6 3.6 0 0 1 3.6 3.6z"/><path d="M13.2 10.8h5.2A3.6 3.6 0 0 0 22 7.2V4a2 2 0 0 0-2-2h-3.2a3.6 3.6 0 0 0-3.6 3.6z"/><path d="M10.8 13.2H5.6A3.6 3.6 0 0 0 2 16.8V20a2 2 0 0 0 2 2h3.2a3.6 3.6 0 0 0 3.6-3.6z"/><path d="M13.2 13.2h5.2a3.6 3.6 0 0 1 3.6 3.6V20a2 2 0 0 1-2 2h-3.2a3.6 3.6 0 0 1-3.6-3.6z"/></g><circle class="i4f" cx="12" cy="12" r="4"/><circle class="i2" cx="12" cy="12" r="2.8"/>'),
+ /* madal drum */
+ madal:SV('<path class="i1" d="M5 6.2Q12.5 2.8 19.5 7v10Q12.5 21.2 5 17.8z"/><path class="i4 thin" d="m9.5 6 4 12M13.5 5.6l-4 12.6M13.5 5.6l4 11.9M17.5 6.5l-4 11.9"/><ellipse class="i2" cx="5" cy="12" rx="3" ry="6"/><ellipse class="i3" cx="5" cy="12" rx="1.2" ry="2.5"/><path class="i2" d="M18.7 6.6q3.3.6 3.3 5.4t-3.3 5.4z"/>'),
+ /* two friends talking: topi and shawl */
+ friends:SV('<circle class="i2" cx="7" cy="8.5" r="3.7"/><path class="i3" d="M3.2 7.2 3.9 3.7a1 1 0 0 1 1.2-.8l4.6.8a1 1 0 0 1 .8 1.1l-.2 2.4z"/><path class="i1" d="M1.5 19.3a5.5 5.5 0 0 1 11 0V21a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path class="i1" d="M12.9 9.8a4.3 4.3 0 0 1 8.6 0v4.4h-8.6z"/><circle class="i2" cx="17.2" cy="10.7" r="3.2"/><path class="i3l" d="M14.1 8.7q3.1-1.5 6.2 0"/><path class="i3" d="M13.8 22v-2.7a7 7 0 0 0-1-3.6 5 5 0 0 1 9.7 1.6V21a1 1 0 0 1-1 1z"/>'),
+ mic:SV('<rect class="i2" x="8" y="2" width="8" height="13" rx="4"/><path class="i4" d="M8.5 6.5h3M8.5 9.7h3"/><path class="i1l w2" d="M4.7 11.5a7.3 7.3 0 0 0 14.6 0M12 18.8V21.5M8.5 21.5h7"/>'),
+ /* sunrise over the ridge: a little every day */
+ sun:SV('<path class="i2l w2" d="M12 2.5v2M4 6l1.5 1.5M20 6l-1.5 1.5"/><circle class="i2" cx="12" cy="12.5" r="5"/><path class="i1" d="M2 18.2c2.4-3.4 5-3.7 7.4-1.5 2.2-3.4 5.7-3.4 7.6-.6 1.9-1.4 3.7-.8 5 1.2V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>'),
+ bell:SV('<path class="i1l w2" d="M9.6 4.2a2.4 2.4 0 0 1 4.8 0"/><path class="i2" d="M12 4a6.6 6.6 0 0 1 6.6 6.6c0 3.6.9 4.8 2 6a1.1 1.1 0 0 1-.8 1.9H4.2a1.1 1.1 0 0 1-.8-1.9c1.1-1.2 2-2.4 2-6A6.6 6.6 0 0 1 12 4z"/><path class="i1" d="M3.6 15.5h16.8l.7 1.3a1.2 1.2 0 0 1-1 1.9H3.9a1.2 1.2 0 0 1-1-1.9z"/><path class="i3" d="M9 20h6a3 3 0 0 1-6 0z"/>'),
+ timer:SV('<path class="i2l w2" d="M9.5 2.5h5M12 2.5V5M18.5 5.5l1.3 1.3"/><circle class="i1" cx="12" cy="13.5" r="8.5"/><path class="i2" d="M12 7.7a5.8 5.8 0 0 1 5.8 5.8H12z"/><path class="i4" d="M12 8.5v5h4"/>'),
+ pen:SV('<rect class="i1" x="2.5" y="4.5" width="16" height="17" rx="3.4"/><path class="i4" d="M12 10v7M12 13.5l-4.5-3.2M12 13.5l-4.5 3.2"/><path class="i2" d="M19 1.9a2 2 0 0 1 2.8 2.8l-6.4 6.7-3.6.9.8-3.7z"/><path class="i3" d="m12.6 8.6 2.8 2.8-3.6.9z"/>'),
+ /* oil lamp: the streak is a flame that is kept burning */
+ lamp:SV('<path class="i3" d="M12.3 1.7c3.2 3 5 5.3 5 8.3a5.3 5.3 0 0 1-10.6 0c0-2 1-3.3 2.3-4.5.3 1 .8 1.6 1.6 1.8-.2-2.2.3-4 1.7-5.6z"/><path class="i2" d="M12.2 7.5c1.6 1.6 2.4 2.7 2.4 4.3a2.6 2.6 0 0 1-5.2 0c0-1.7 1.3-2.5 2.8-4.3z"/><path class="i1" d="M3 14.5h18a1 1 0 0 1 1 1.2c-.7 3-3.2 5.1-6.3 5.6v.7H8.3v-.7C5.2 20.8 2.7 18.7 2 15.7a1 1 0 0 1 1-1.2z"/>'),
+ /* sirbandi medallion: XP */
+ bead:SV('<circle class="i2" cx="12" cy="12" r="10"/><g class="i4f">'+Array.from({length:8},(_,i)=>`<circle cx="${(12+7.3*Math.cos(i*Math.PI/4)).toFixed(2)}" cy="${(12+7.3*Math.sin(i*Math.PI/4)).toFixed(2)}" r="1.25"/>`).join("")+'</g><circle class="i1" cx="12" cy="12" r="4.7"/><circle class="i3" cx="12" cy="12" r="2.2"/>'),
+ star:SV('<path class="i2" d="M10.9 2.9a1.2 1.2 0 0 1 2.2 0l2.2 4.8 5.2.6a1.2 1.2 0 0 1 .7 2.1l-3.9 3.6 1 5.2a1.2 1.2 0 0 1-1.8 1.3L12 17.9l-4.5 2.6a1.2 1.2 0 0 1-1.8-1.3l1-5.2-3.9-3.6a1.2 1.2 0 0 1 .7-2.1l5.2-.6z"/>')
 };
-
-const NI={home:'<svg viewBox="0 0 24 24"><path fill="#0e8f5d" d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>',
- tr:'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="13" height="11" rx="3" fill="#2b9fe0"/><rect x="9" y="10" width="13" height="11" rx="3" fill="#e8641e"/><path d="M5.5 7h6M8.5 5.5V7M12 15.5h6M15 14v1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
- vil:'<svg viewBox="0 0 24 24"><path fill="#e8641e" d="M1.5 12 12 2.5 22.5 12z"/><path fill="#fff" stroke="#8a3a10" stroke-width="1.4" d="M4.5 12h15v9h-15z"/><path fill="#8a3a10" d="M10 15h4v6h-4z"/></svg>',
- me:'<svg viewBox="0 0 24 24"><path d="M3 21 9 8l4 7 3-5 5 11z" fill="#2b9fe0"/><path d="M9 8V2l6 2.3L9 6.5" fill="#d6284b" stroke="#d6284b" stroke-width="1.2" stroke-linejoin="round"/></svg>',
- more:'<svg viewBox="0 0 24 24"><g fill="#5c6f66"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/></g><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffb020"/></svg>',
- abc:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ffb020"/><path d="M15 6v12M15 12 8 6M15 12l-7 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
- adv:'<svg viewBox="0 0 24 24"><path fill="#8a4fd6" d="M12 2 22 7 12 12 2 7z"/><path fill="#b48ae8" d="M6 10v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z"/></svg>',
- cards:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="14" height="18" rx="3" fill="#e8641e"/><rect x="3" y="5" width="14" height="17" rx="3" fill="#ff9a5c" stroke="#fff" stroke-width="1.5"/></svg>',
- list:'<svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4" fill="#0e8f5d"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
- help:'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="5" fill="#e8641e"/><path d="M8 18l-2 4 6-4" fill="#e8641e"/><path d="M12 6.5v7M8.5 10h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const I={fire:ICO.lamp,gem:ICO.bead,
+ spk:SV('<path fill="currentColor" d="M4.5 8.5h2.8l4-3.7a1 1 0 0 1 1.7.7v13a1 1 0 0 1-1.7.7l-4-3.7H4.5A1.5 1.5 0 0 1 3 14v-4a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.7 6.2a8.3 8.3 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+ star:ICO.star.replace('class="i2"','fill="currentColor"'),
+ lock:SV('<path d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M6.5 10h11A2.5 2.5 0 0 1 20 12.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-6A2.5 2.5 0 0 1 6.5 10zm5.5 3.2a1.5 1.5 0 0 0-.9 2.7v1.6a.9.9 0 0 0 1.8 0v-1.6a1.5 1.5 0 0 0-.9-2.7z"/>'),
+ check:SV('<path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5L19.5 7"/>'),
+ x:SV('<path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="m5.5 5.5 13 13M18.5 5.5l-13 13"/>')
+};
+const NI={home:ICO.trail,vil:ICO.hut,tr:ICO.say2,abc:ICO.akkha,adv:ICO.terrace,cards:ICO.flower,list:ICO.book,me:ICO.doko,help:ICO.add,more:ICO.more};
+/* icons for the practice cards (data-hub) */
+const HI={adv:ICO.terrace,daily:ICO.sun,cards:ICO.flower,talk:ICO.friends,speak:ICO.mic,cult:ICO.madal,remind:ICO.bell,speed:ICO.timer,help:ICO.add,write:ICO.pen};
 
 /* ---------- Jhorle mascots: an original Magar couple, drawn by Claude (inspired by traditional dress:
    he wears a topi, white daura and black vest with a crossed patuki; she wears a red cholo, gold sirbandi,
@@ -1671,7 +1811,7 @@ ${GREET()}
  <div class="hub">${(()=>{const due=dueList().length;return [["adv",T("Advanced grammar","उच्च तह व्याकरण"),T("Sentences, tenses, endings","वाक्य, काल, प्रत्यय")],["daily",T("Daily practice","दैनिक अभ्यास"),due?T(`${due} words due`,`${NUM(due)} शब्द दोहोर्याउने`):T("All caught up","सबै सकियो")],
   ["cards",T("Flashcards","फ्ल्यासकार्ड"),T("Flip and check","पल्टाएर जाँच")],["talk",T("Conversations","कुराकानी"),T("Short everyday talks","छोटा दैनिक कुरा")],
   ["speak",T("Speaking","बोल्ने अभ्यास"),T("Listen, record, compare","सुन्ने, रेकर्ड, तुलना")],["cult",T("Culture","संस्कृति"),T("Festivals, clans, songs","चाड, थर, गीत")],
-  ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")],["speed",T("Speed round","छिटो खेल"),T(`60 seconds · best ${S.best||0}`,`६० सेकेन्ड · उत्कृष्ट ${NUM(S.best||0)}`)],["help",T("Help the dictionary","शब्दकोशमा सहयोग"),T("Add, correct, record","थप्ने, सच्याउने, रेकर्ड")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}"><b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
+  ["remind",T("Reminder","सम्झना"),T("Daily alarm, offline use","दैनिक सम्झना, अफलाइन")],["speed",T("Speed round","छिटो खेल"),T(`60 seconds · best ${S.best||0}`,`६० सेकेन्ड · उत्कृष्ट ${NUM(S.best||0)}`)],["help",T("Help the dictionary","शब्दकोशमा सहयोग"),T("Add, correct, record","थप्ने, सच्याउने, रेकर्ड")]].map(([k,t,d])=>`<button class="hubc ${k==="daily"&&due?"hot":""}" data-hub="${k}">${HI[k]||""}<b>${t}</b><span>${d}</span></button>`).join("")})()}</div>
   </div>
   <div class="scard sset"><h3>${T("Settings","सेटिङ")}</h3>
  <div class="setrow"><span>${T("App language","एपको भाषा")}</span><div class="dia" role="group" aria-label="App language">
@@ -1807,6 +1947,7 @@ function welcome(){
    <p class="wl-sub">The free, fun way to learn the Magar language: bite-size lessons, the Magar Akkha alphabet, grammar, a live translator and practice games.</p>
    ${start()}
    <div class="wl-stats"><span><b>${DICT.length}</b> words</span><span><b>${DHUT.length+ADV.length}</b> units</span><span><b>${SENTS.length+ADV.reduce((a,u)=>a+u.s.length,0)}</b> example sentences</span></div>
+   <button class="skyb" id="skyb">${ICO.akkha}<span>Light up a Magar letter <span lang="ne">अक्षर बाल्नुहोस्</span></span></button>
   </div>
  </section>
  <section class="try" id="try" aria-label="Try a lesson"></section>
@@ -1824,6 +1965,7 @@ function welcome(){
  ${PUBLIC&&!window.JhorleNative?`<section class="wl-get">${MASCOT("idle","get","man")}<div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
   <div class="row-btns"><a class="btn" href="download/Jhorle.apk" download>Android app (APK)</a><button class="btn ghost" id="wlinst">iPhone / other phones</button></div></section>`:""}
  <p class="small wl-draft"><span class="tag">needs review</span> All Magar words are drafts from community word lists and still need checking by native speakers. You can change the app language later. / सबै मगर शब्द मस्यौदा हुन्, मातृभाषीले जाँच्न बाँकी छ।</p></div>`;
+ $("skyb").onclick=SKY.show;
  $("app").firstElementChild.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;S.ui=b.dataset.l;S.gloss=S.ui==="np"?"np":"both";save();FX.go(home,{el:b})});
  document.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fr,f=FRIENDS[i];document.querySelectorAll(".friend.on").forEach(x=>x!==b&&x.classList.remove("on"));b.classList.add("on");$("frsay").innerHTML=`<b>${f[1]}:</b> ${esc(f[4])}<span lang="ne">${esc(f[5])}</span>`;$("frsay").classList.remove("pop");void $("frsay").offsetWidth;$("frsay").classList.add("pop");
   FX.at(b,16,.9);mSet(b.querySelector(".mascot"),i===0?"happy":i===1?"dance":"talk");if(f[6]){const w=findW(f[6]);if(w&&w[3])say(w[3],"mg")}});
@@ -2454,7 +2596,7 @@ const BADGES=()=>{const un=[...DHUT,...KHAM].filter(u=>S.done[u.id]).length,vt=V
 function rewards(){
  const out=[],lv=levelOf(S.xp);S.bdg=S.bdg||{};
  if(lv>(S.lv||1))out.push([NI.me,T(`Level ${lv}`,`तह ${NUM(lv)}`),T("You reached a new level","तपाईं नयाँ तहमा पुग्नुभयो")]);S.lv=lv;
- BADGES().forEach(([id,t,d,ic,v,n])=>{if(v>=n&&!S.bdg[id]){S.bdg[id]=1;out.push([I[ic]||NI[ic],t,d])}});save();
+ BADGES().forEach(([id,t,d,ic,v,n])=>{if(v>=n&&!S.bdg[id]){S.bdg[id]=1;out.push([ic==="star"?ICO.star:I[ic]||NI[ic],t,d])}});save();
  return out.length?`<div class="rew">${out.map(([i,t,d],k)=>`<div class="rewc" style="--k:${k}">${i}<span><b>${t}</b>${d}</span></div>`).join("")}</div>`:""}
 const rewToast=()=>{const d=document.createElement("div");d.innerHTML=rewards();const r=[...d.querySelectorAll(".rewc b")].map(b=>b.textContent);if(r.length)toast(T("New: ","नयाँ: ")+r.join(", "))};
 /* people who used Jhorle before badges existed start with what they already earned, without a pile of announcements */
@@ -2628,7 +2770,7 @@ function journey(){
  <section class="scard"><div class="sh"><h2>${T("How well you know your words","शब्द कति थाहा छ")}</h2><span>${T(`${tot} words`,`${NUM(tot)} शब्द`)}</span></div>
   ${tot?`<div class="wsb" role="img" aria-label="${SN.map((s,i)=>s+" "+NUM(bx[i])).join(", ")}">${bx.map((v,i)=>v?`<i class="b${i}" style="flex:${v}"></i>`:"").join("")}</div><ul class="wsk">${bx.map((v,i)=>`<li><i class="b${i}"></i><b>${NUM(v)}</b> ${SN[i]}</li>`).join("")}</ul><p class="small">${T("A word gets stronger each time you remember it on a later day.","पछिको दिनमा सम्झिँदा शब्द बलियो हुँदै जान्छ।")}</p>
   ${hard.length?`<h3>${T("Words you mix up","अलमल हुने शब्द")}</h3><div class="cw">${hard.map(wordCard).join("")}</div>`:""}<div class="row-btns"><button class="btn" id="jp">${hard.length?T("Practise these words","यी शब्द अभ्यास गर्नुहोस्"):T("Review my words","मेरा शब्द दोहोर्याउनुहोस्")}</button></div>`:`<p>${T("Finish your first lesson and your words will show up here.","पहिलो पाठ सक्नुहोस्, तपाईंका शब्द यहाँ देखिन्छन्।")}</p><div class="row-btns"><button class="btn" id="jp">${T("Start the first lesson","पहिलो पाठ सुरु गर्नुहोस्")}</button></div>`}</section>
- <section class="scard"><div class="sh"><h2>${T("Badges","पदक")}</h2><span>${NUM(got)} / ${NUM(bd.length)}</span></div><ul class="bdgs">${bd.map(([id,t,d,ic,v,m])=>`<li class="${v>=m?"on":""}"><span class="bdi">${I[ic]||NI[ic]}</span><b>${t}</b><span>${d}</span>${v>=m?`<em>${T("Earned","पाइयो")}</em>`:`<em>${NUM(Math.min(v,m))} / ${NUM(m)}</em>`}</li>`).join("")}</ul></section>
+ <section class="scard"><div class="sh"><h2>${T("Badges","पदक")}</h2><span>${NUM(got)} / ${NUM(bd.length)}</span></div><ul class="bdgs">${bd.map(([id,t,d,ic,v,m])=>`<li class="${v>=m?"on":""}"><span class="bdi">${ic==="star"?ICO.star:I[ic]||NI[ic]}</span><b>${t}</b><span>${d}</span>${v>=m?`<em>${T("Earned","पाइयो")}</em>`:`<em>${NUM(Math.min(v,m))} / ${NUM(m)}</em>`}</li>`).join("")}</ul></section>
  <section class="scard"><h2>${T("Daily goal","दैनिक लक्ष्य")}</h2><div class="dia" role="group" aria-label="${T("Daily goal","दैनिक लक्ष्य")}">${GOALS.map((x,i)=>`<button data-goal="${x}" aria-pressed="${x===g}">${[T("Easy","सजिलो"),T("Regular","सामान्य"),T("Serious","गम्भीर"),T("Intense","कडा")][i]} · ${NUM(x)} XP</button>`).join("")}</div></section>
  <section class="scard"><h2>${T("Move to another phone or computer","अर्को फोन वा कम्प्युटरमा सार्नुहोस्")}</h2><p>${T("Your progress is saved only in this browser. Copy your code here, then paste it on the other device.","तपाईंको प्रगति यही ब्राउजरमा मात्र छ। यहाँ कोड कपी गरेर अर्कोमा टाँस्नुहोस्।")}</p>
   <div class="row-btns"><button class="btn" id="jcopy">${T("Copy my code","मेरो कोड कपी गर्नुहोस्")}</button><button class="btn ghost" id="jin">${T("I have a code","मसँग कोड छ")}</button></div><div id="jbox"></div></section><div style="height:30px"></div>`;
@@ -2645,7 +2787,7 @@ function journey(){
 const TABS=["home","vil","abc","tr"];
 const HUBGO=()=>({adv:advanced,daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder,speed:speedRound,help:contrib,write:()=>write(),vil:village,me:journey});
 function moreSheet(btn){
- const x=document.createElement("div");x.className="sheet more";x.id="sheet";const it=[...NAVS().filter(n=>!TABS.includes(n[0])).map(([k,l])=>[k,l,NI[k],"nav"]),["speed",T("Speed round","छिटो खेल"),I.gem,"hub"],["talk",T("Conversations","कुराकानी"),NI.tr,"hub"],["speak",T("Speaking","बोल्ने अभ्यास"),I.spk,"hub"],["cult",T("Culture","संस्कृति"),MADAL,"hub"]];
+ const x=document.createElement("div");x.className="sheet more";x.id="sheet";const it=[...NAVS().filter(n=>!TABS.includes(n[0])).map(([k,l])=>[k,l,NI[k],"nav"]),["speed",T("Speed round","छिटो खेल"),HI.speed,"hub"],["talk",T("Conversations","कुराकानी"),HI.talk,"hub"],["speak",T("Speaking","बोल्ने अभ्यास"),HI.speak,"hub"],["cult",T("Culture","संस्कृति"),HI.cult,"hub"]];
  x.innerHTML=`<div class="sheetp" role="dialog" aria-modal="true" aria-label="${T("More","थप")}"><div class="moreg">${it.map(([k,l,i,t])=>`<button data-${t==="nav"?"nav":"mhub"}="${k}">${i||""}<span>${l}</span></button>`).join("")}</div><button class="btn ghost" data-x>${T("Close","बन्द गर्नुहोस्")}</button></div>`;
  const close=()=>{x.remove();const b=document.querySelector("[data-more]");if(b)b.focus()};
  x.onclick=e=>{if(e.target===x||e.target.closest("[data-x]"))return close();const h=e.target.closest("[data-mhub]");if(h){const f=HUBGO()[h.dataset.mhub];x.remove();FX.go(f)}};
