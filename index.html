@@ -1211,6 +1211,8 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 /* explore */
 .vtabs{margin:14px 0 12px}
 .vgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.vwrap{position:relative;min-width:0}
+.vpan{display:none}
 .vcard{min-height:92px;display:grid;align-content:center;gap:6px;padding:12px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line);scroll-margin-top:12px}
 .vcard p{margin:0}.vcard .row-btns{margin:6px 0 0}
 .vhint{font-weight:700}.vw{display:flex;align-items:center;justify-content:space-between;gap:12px}.vw [lang]{font-size:19px;margin-left:10px;color:var(--soft)}
@@ -1219,6 +1221,7 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .vfb{font-weight:800}.vfb.good{color:var(--green)}.vfb.bad{color:#b3311b;color:light-dark(#b3311b,#ff9a86)}
 .vcard.in>*{animation:qIn .28s ease-out both}
 .vstage{position:relative;overflow-x:auto;overflow-y:hidden;border-radius:22px;background:#12301f;scrollbar-width:none;overscroll-behavior-x:contain}
+.vstage:focus{outline:none}.vstage:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vstage::-webkit-scrollbar{display:none}
 .vin{position:relative;height:clamp(300px,52svh,460px);aspect-ratio:var(--r);min-width:100%;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
 .vin>img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
@@ -1242,9 +1245,14 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .vchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .vchips li:not(.on){min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink);font-weight:800}
 .vchips button{min-height:44px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Mukta,sans-serif;cursor:pointer}.vchips b{color:var(--green);font-weight:800}
-@media (min-width:1000px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(250px,300px);grid-template-rows:auto 1fr;align-items:start}.vstage{grid-row:1 / span 2;grid-column:1;overflow:hidden}.vcard{min-height:150px}
+@media (min-width:1000px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(250px,300px);grid-template-rows:auto 1fr;align-items:start}.vwrap{grid-row:1 / span 2;grid-column:1}.vstage{overflow:hidden}.vcard{min-height:150px}
  .vin{height:auto;width:100%;min-width:0}.tall .vgrid{grid-template-columns:minmax(0,min(calc(60svh / var(--z,1)),58%)) minmax(250px,1fr)}}
 .vland{width:100%;margin:clamp(20px,5vh,56px) 0;text-align:left}.vland h2{margin:0;text-align:center;font-size:clamp(28px,5vw,46px);letter-spacing:-.015em}.vland>p{text-align:center;margin:4px 0 18px;font:600 18px Mukta,sans-serif;color:color-mix(in srgb,var(--soft) 55%,var(--ink))}
+@media (max-width:999px){.vcard{scroll-margin-top:78px}
+ .vpan{position:absolute;top:0;bottom:0;width:58px;border:0;display:grid;place-items:center;color:#fff;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;-webkit-tap-highlight-color:transparent}
+ .vpan svg{width:44px;height:44px;padding:11px;box-sizing:border-box;border-radius:50%;background:rgba(8,32,20,.82);border:2px solid #fff}
+ .vpan.on{opacity:1;visibility:visible}.vpan.pl{left:0;border-radius:22px 0 0 22px;background:linear-gradient(90deg,rgba(8,32,20,.6),transparent)}.vpan.pr{right:0;border-radius:0 22px 22px 0;background:linear-gradient(270deg,rgba(8,32,20,.6),transparent)}
+ .vpan{pointer-events:none}.vpan svg{pointer-events:auto}}
 /* writing board */
 .wr{display:grid;gap:16px;margin:14px 0 8px}
 .wbd{width:min(100%,58svh);aspect-ratio:1;margin:0 auto;border-radius:24px;background:#fffdf6;border:3px solid #a96b25;box-shadow:inset 0 0 0 3px #f1d9a8;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;overflow:hidden}
@@ -1270,7 +1278,7 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 .jlv span{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}.jlv small{font-weight:700;color:var(--soft)}.jlv b{font:900 42px/1 Nunito,Mukta,sans-serif}
 .jst{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin:0}.jst li{display:grid;grid-template-columns:26px auto;column-gap:8px;align-items:center}.jst svg{width:24px;height:24px;grid-row:1 / span 2}.jst b{margin:0;font:900 21px/1.1 Nunito,Mukta,sans-serif}.jst span{font-size:14px;color:var(--soft);line-height:1.15}
 .jst b{grid-column:2;grid-row:1}.jst span{grid-column:2;grid-row:2}
-.cal{max-width:720px}.calm,.calg{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:3px}.calm span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:visible;width:0}
+.cal{max-width:min(720px,calc(var(--w) * 42px))}.calm,.calg{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:3px}.calm span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:visible;width:0}
 .calg{grid-auto-flow:column;grid-template-rows:repeat(7,auto)}.calg i{aspect-ratio:1;border-radius:4px}
 .c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}
 .calg i.now{outline:2px solid var(--gold);outline-offset:1px}.calg i:hover{outline:2px solid var(--ink);outline-offset:1px}
@@ -1286,12 +1294,16 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 #jta{width:100%;box-sizing:border-box;font:14px/1.4 ui-monospace,monospace;word-break:break-all}
 .subm .sh{gap:12px}.subm .sh span{white-space:nowrap}
 @media (max-width:599px){.jtop{gap:14px}.jst{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jlv{width:104px;height:104px;margin:0 auto}.jlv b{font-size:34px}.jtop h2{text-align:center}}
+.lesson h2.q:focus{outline:none}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheet h2,.sheet p{margin:0}
 /* finish screens */
 .rew{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.rewc{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 18px 10px 12px;border-radius:18px;background:#fff4d8;color:#3a2200;box-shadow:inset 0 0 0 3px #e59a10;animation:popIn .5s cubic-bezier(.3,1.6,.5,1) calc(.5s + var(--k) * .18s) both}
 .rewc svg{width:36px;height:36px;flex:none}.rewc b{display:block;font:900 19px/1.1 Nunito,Mukta,sans-serif}
 .recap{width:100%;text-align:left;padding:14px 18px;box-sizing:border-box;border-radius:20px;background:var(--glass);border:1px solid var(--lg-rim);position:relative}.recap h2{font-size:21px;margin:0 0 6px}
 .recap ul{list-style:none;margin:0;padding:0}.recap li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.recap li:first-child{border-top:0}.recap li>span{flex:1;min-width:0}.recap li b{color:var(--green)}.recap li>svg{width:22px;height:22px;color:var(--green);flex:none}
 .recap em{font:800 14px Nunito,Mukta,sans-serif;padding:3px 10px;border-radius:99px;background:var(--gold2);color:#7a4f00;color:light-dark(#7a4f00,#ffd27a);white-space:nowrap}
+.site .lfin .finart{margin:14px auto 0}.lfin h1{margin:0;line-height:1.1}
+@media (max-width:599px){.lfin{gap:10px;padding-top:10px}.lfin .fvid{width:128px}.lfin .mascot{--mh:128px}.lfin .finart .fanim{height:140px;margin-bottom:0}.lfin .stat b{font-size:27px}.lfin .stat{padding:8px}.lfin>p{margin:0}.lfin .donebtns .btn{flex:1 1 100%}.lfin .donebtns{margin:6px 0;width:100%}}
 .donebtns{justify-content:center;position:relative}
 /* phone tabs */
 .site .tabbar button{font-size:12px;min-height:52px}.site .tabbar button.on{color:var(--green)}
@@ -1429,7 +1441,8 @@ const FX=(()=>{
   v.ready.then(()=>{if(!pt)return;const rad=Math.hypot(Math.max(pt[0],innerWidth-pt[0]),Math.max(pt[1],innerHeight-pt[1]));
    D.documentElement.animate({clipPath:[`circle(0 at ${pt[0]}px ${pt[1]}px)`,`circle(${rad}px at ${pt[0]}px ${pt[1]}px)`]},{duration:520,easing:"cubic-bezier(.45,0,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{});
   v.finished.catch(()=>{}).then(()=>{if(vt===v){vt=null;delete D.documentElement.dataset.vt}})};
- return{burst,at,rain,fly,ambient,tilt,go,busy}})();
+ const clear=()=>{ps.length=0};
+ return{burst,at,rain,fly,ambient,tilt,go,busy,clear}})();
 if(!RM0){let tk=0,fs=null,fx=0,fy=0;
  const upd=()=>{tk=0;SCENE.style.transform=`translate3d(0,${Math.max(-60,-scrollY*.04).toFixed(1)}px,0)`;
   if(fs){const bg=fs.querySelector(".fr-bg"),row=fs.querySelector(".fr-row");if(bg)bg.style.transform=`translate3d(${(fx*-16).toFixed(1)}px,${(fy*-8).toFixed(1)}px,0) scale(1.06)`;if(row)row.style.transform=`translate3d(${(fx*9).toFixed(1)}px,0,0)`}};
@@ -1438,7 +1451,7 @@ if(!RM0){let tk=0,fs=null,fx=0,fy=0;
   if(st){const r=st.getBoundingClientRect();fx=(e.clientX-r.left)/r.width-.5;fy=(e.clientY-r.top)/r.height-.5}else{fx=fy=0;upd();fs=null;return}
   if(!tk)tk=requestAnimationFrame(upd)},{passive:true})}
 /* quiet: the caller animates its own content (lesson steps, flashcards) or a screen transition is running */
-const top0=quiet=>{document.querySelectorAll(".sheet").forEach(x=>x.remove());{const a=$("app");if(a&&a.animate&&!RM0&&!quiet&&!FX.busy())a.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})}const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
+const top0=quiet=>{if(!quiet)FX.clear();document.querySelectorAll(".sheet").forEach(x=>x.remove());{const a=$("app");if(a&&a.animate&&!RM0&&!quiet&&!FX.busy())a.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})}const sc=$("screen");if(sc)sc.scrollTop=0;try{scrollTo(0,0)}catch(e){}};
 const fit=()=>{const ph=$("phone");if(!ph)return;ph.style.setProperty("--k",Math.min(1,(innerHeight-24)/804,(innerWidth-24)/384).toFixed(3));const c=$("clock");if(c){const d=new Date();c.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}};
 addEventListener("resize",fit);
 setInterval(fit,30000);
@@ -1572,7 +1585,7 @@ const PAL=(i,o,u)=>{if(i%2!==1||!u.words||!u.words.length)return"";const k=PALS[
  const pic=k[0]==="scene"?`<span class="pmed">${PIC(k[1],"","")}</span><span class="pcap">${esc(T(k[2],k[3]))}</span>`:k[0]==="bhim"?PIC("bhim","pchar"):PIC("maya-"+k[1],"pchar");
  return `<button class="pal ${side} ${k[0]==="scene"?"psc":""}" data-pal="${i}" aria-label="${k[0]==="scene"?esc(T(k[2],k[3]))+": ":""}${T(`hear a word from unit ${i+1}`,`एकाइ ${NUM(i+1)} को एउटा शब्द सुन्नुहोस्`)}">${pic}<span class="pbub" aria-live="polite"></span></button>`};
 /* a picture for each unit's topic on the home banner */
-const UART={u1:"hello",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",u31:"family",u32:"family",u33:"people",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals",k6:"family",k7:"family",k8:"people",k9:"home"};
+const UART={u1:"home",u2:"family",u3:"numbers",u4:"home",u5:"animals",u6:"actions",u7:"numbers",u8:"ask",u9:"actions",u10:"people",u11:"festival",u12:"village",u13:"maghe",u14:"feel",u15:"people",u16:"hello",u17:"family",u18:"nature",u19:"animals",u20:"actions",u21:"village",u22:"actions",u23:"ask",u24:"feel",u25:"festival",u26:"nature",u27:"numbers",u28:"maghe",u29:"stories",u30:"home",u31:"family",u32:"family",u33:"people",k1:"hello",k2:"actions",k3:"nature",k4:"numbers",k5:"animals",k6:"family",k7:"family",k8:"people",k9:"home"};
 const URING=(done,total)=>{const C=2*Math.PI*22,p=total?done/total:0;return `<svg class="uring" viewBox="0 0 56 56" role="img" aria-label="${T(`${done} of ${total} units done in this chapter`,`यो अध्यायमा ${NUM(total)} मध्ये ${NUM(done)} एकाइ सकियो`)}"><circle cx="28" cy="28" r="22" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="#ffc24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">${NUM(done)}/${NUM(total)}</text></svg>`};
 const GREET=()=>{const h=new Date().getHours(),n=COURSE.findIndex((u,k)=>!S.done[u.id]&&unlocked(k));
  const a=[T("Jhorle! (Hello!)","झोर्ले! (नमस्ते!)"),n<0?T("You finished every unit. Keep practising!","सबै एकाइ सकियो। अभ्यास जारी राख्नुहोस्!"):n===0?T("Let's learn your first Magar words.","पहिलो मगर शब्द सिकौं।"):T(`Ready for unit ${n+1}?`,`एकाइ ${NUM(n+1)} का लागि तयार?`)];
@@ -1621,7 +1634,7 @@ function home(){
  const cu=COURSE[ci<0?COURSE.length-1:ci];
  $("app").innerHTML=`
  <header class="top homet"><span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span>${NAV("home")}
-  <span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span>
+  <span class="pill" title="Day streak">${I.fire}${NUM(streak())}</span>
   <span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span></header>
  <div class="dl">
  <aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
@@ -1639,7 +1652,7 @@ function home(){
 ${GREET()}
  <div class="ubanner">${(()=>{const k=cu&&UART[cu.id]||"village";return `<img class="uart" src="${ART}u-${k}.webp" alt="" aria-hidden="true" decoding="async">`})()}<div><small>${T(`Unit ${ci<0?COURSE.length:ci+1} of ${COURSE.length}`,`${NUM(COURSE.length)} मध्ये एकाइ ${NUM(ci<0?COURSE.length:ci+1)}`)}</small><b>${esc(T(cu.title,cu.np))}</b><span>${esc(T(cu.desc,cu.npd))}</span></div>
   ${(()=>{const ix=ci<0?COURSE.length-1:ci,s0=Math.floor(ix/CH)*CH,sec=COURSE.slice(s0,s0+CH);return URING(sec.filter(u=>S.done[u.id]).length,sec.length)})()}<button class="btn" id="cont">${ci<0?T("Daily practice","दैनिक अभ्यास"):S.done[COURSE[0].id]?T("Continue","जारी राख्नुहोस्"):T("Start","सुरु गर्नुहोस्")}</button></div>
- ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`)}</span></div>`:""}
+ ${S.streak&&S.last!==today()?`<div class="nudge">${I.fire.replace("<svg",'<svg width="22" height="22"')}<span>${T(...(streak()?[`Practise today to keep your ${S.streak} day streak.`,`${NUM(S.streak)} दिनको लय जोगाउन आज अभ्यास गर्नुहोस्।`]:["Welcome back! Practise today to start a new streak.","फेरि स्वागत छ! नयाँ लय सुरु गर्न आज अभ्यास गर्नुहोस्।"]))}</span></div>`:""}
  <div class="hpair"><button class="hv" data-nav="vil">${PIC("scene-village")}<b>${T("Explore the village","गाउँ घुम्नुहोस्")}</b><span>${T("Tap things to hear their names","चिज छोएर नाम सुन्नुहोस्")}</span></button><button class="hw2" data-hub="write">${akG(AKKHA[(AKKHA.findIndex(r=>!((S.wr||{})[wk(r)]>1))+AKKHA.length)%AKKHA.length][3])}<b>${T("Write a letter","अक्षर लेख्नुहोस्")}</b><span>${T("Magar Akkha","मगर अक्खा")}</span></button></div>
  <div class="hill" id="hill"><svg class="trail" id="trail" aria-hidden="true"></svg>${stops}</div>
  ${ORN(1)}<div class="trailend artbox">${PIC("scene-hillside","tebg")}${PIC("bhim","tegran")}${CHEST(Math.ceil(COURSE.length/CH)-1)}<div class="tecap"><b>${T("Bhim is waiting at the end of the trail","बाटोको अन्त्यमा भीम पर्खिरहेको छ")}</b><span>${T(`${COURSE.filter(u=>S.done[u.id]).length} of ${COURSE.length} units done`,`${NUM(COURSE.length)} मध्ये ${NUM(COURSE.filter(u=>S.done[u.id]).length)} एकाइ सकियो`)}</span></div></div>
@@ -1649,7 +1662,7 @@ ${GREET()}
   <button class="btn ghost" id="addw">${T("Add a word","शब्द थप्नुहोस्")}</button>${ADMIN?`<button class="btn" id="rev">${revLabel()}</button>`:""}</div>
  </main>
  <aside class="dl-side" aria-label="${T("Your progress","तपाईंको प्रगति")}">
-  <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)} <small>${T(S.streak===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
+  <div class="scard sstats"><span class="pill" title="Day streak">${I.fire}${NUM(streak())} <small>${T(streak()===1?"day":"days","दिन")}</small></span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span><span class="pill" title="Words learned">${I.star}${NUM(learned)}</span></div>
   <div class="scard sgoal"><div class="sh"><h3>${T("Daily goal","दैनिक लक्ष्य")}</h3><span>${NUM(S.dayXp)} / ${NUM(GOAL())} XP</span></div><div class="gbar"><i style="width:${Math.round(pct*100)}%"></i></div>
    <p class="small">${pct>=1?T("Goal reached today. Great work!","आजको लक्ष्य पूरा भयो। स्याबास!"):T("Finish a lesson to fill the bar.","बार भर्न एउटा पाठ सक्नुहोस्।")}</p></div>
  ${questCard()}
@@ -2242,7 +2255,28 @@ function buildSteps(words,pool,review,hard){
  shuffle(words).slice(0,review?6:3).forEach((w,i)=>steps.push(mc(w,i%2?"m2e":"e2m")));
  return steps;
 }
+/* leaving a lesson: ask first, and keep the place for as long as the page stays open */
+let PAUSED=null;
+function leaveLesson(){if(L&&L.i>=0&&L.k<L.steps.length){if(L.checked){L.k++;L.checked=false}PAUSED={u:COURSE[L.i].id,ui:S.ui,L}}const adv=L&&L.adv,akk=L&&L.akk;L=null;$("foot").innerHTML="";akk?alpha():adv?advanced():home()}
+function quitLesson(){
+ if(!L||(!L.k&&!L.checked&&!L.right))return leaveLesson();
+ const x=document.createElement("div");x.className="sheet more";x.id="sheet";const kept=L.i>=0;
+ x.innerHTML=`<div class="sheetp" role="dialog" aria-modal="true" aria-labelledby="qlt"><h2 id="qlt">${T("Leave the lesson?","पाठ छोड्ने?")}</h2><p>${kept?T("You can carry on from this question later, as long as this page stays open.","यो पेज खुला रहेसम्म पछि यही प्रश्नबाट जारी राख्न सकिन्छ।"):T("This practice will start again next time.","अर्को पटक यो अभ्यास सुरुबाट हुन्छ।")}</p><div class="two"><button class="btn ghost" data-lv>${T("Leave","छोड्नुहोस्")}</button><button class="btn" data-kp>${T("Keep going","जारी राख्नुहोस्")}</button></div></div>`;
+ x.onclick=e=>{if(e.target.closest("[data-lv]")){x.remove();leaveLesson()}else if(e.target===x||e.target.closest("[data-kp]")){x.remove();const b=$("quit");if(b)b.focus({preventScroll:true})}};
+ trapTab(x);document.body.appendChild(x);x.querySelector("[data-kp]").focus();
+}
+const trapTab=x=>x.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...x.querySelectorAll("button")],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+/* the browser's (or phone's) Back button goes back inside Jhorle: close a sheet, else use the screen's own back or leave button.
+   One extra history entry exists while anything but the home or front page is open. The Android app does this by itself. */
+(()=>{if(window.JhorleNative||!history.pushState)return;let guard=false,pend=false,q=0;
+ const deep=()=>!!document.querySelector(".sheet")||!($("cont")||document.querySelector(".welcome"));
+ const sync=()=>{q=0;if(pend)return;try{if(deep()){if(!guard){history.pushState({jhorle:1},"");guard=true}}else if(guard){pend=true;history.back()}}catch(e){}};
+ const later=()=>{if(!q)q=setTimeout(sync,60)};
+ addEventListener("popstate",()=>{guard=false;if(pend){pend=false;later();return}
+  const sh=document.querySelector(".sheet");if(sh)sh.remove();else{const b=$("back")||$("quit")||$("bk")||$("home");if(b)b.click();else if(deep())home()}later()});
+ const mo=new MutationObserver(later);mo.observe($("app"),{childList:true});mo.observe(document.body,{childList:true})})();
 function startLesson(i){
+ if(PAUSED&&i>=0&&COURSE[i].id===PAUSED.u&&PAUSED.ui===S.ui){L=PAUSED.L;PAUSED=null;L.ans=null;L.pp=null;toast(T("Carrying on where you stopped","रोकेको ठाउँबाट जारी"));return step()}
  const review=i<0,pool=allWords();
  const words=review?shuffle(COURSE.filter(u=>S.done[u.id]).flatMap(u=>u.words)).slice(0,8):COURSE[i].words;
  L={i,steps:buildSteps(words,pool,review,!review&&COURSE[i].hard),k:0,right:0,wrong:0,ans:null,checked:false,title:review?T("Practice","अभ्यास"):T(COURSE[i].title,COURSE[i].np)};
@@ -2254,18 +2288,18 @@ function shell(inner){
  const qm=inner.match(/^\s*<h2 class="q">([\s\S]*?)<\/h2>/);
  preloadArt();if(qm)inner=`<div class="qrow">${MASCOT(/class="lisq"/.test(inner)?"listen":"talk","q","wom",L.k?"":"enter")}<div class="qbub"><h2 class="q">${qm[1]}</h2></div></div>`+inner.slice(qm[0].length);
  const p=L.k/L.steps.length*100;
- $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="quit" aria-label="Quit lesson">${I.x}</button>
+ $("app").innerHTML=`<div class="lesson"><div class="lhead"><button class="x" id="quit" aria-label="${T("Leave the lesson","पाठ छोड्नुहोस्")}">${I.x}</button>
   <div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="${T("Lesson progress","पाठको प्रगति")}"><i style="width:${p}%"></i></div></div>${inner}</div>`;
  if(!RM&&!FX.busy()){const ls=$("app").firstElementChild,bi=ls.querySelector(".bar i");if(L.pp!=null&&L.pp!==p)bi.animate([{width:L.pp+"%"},{width:p+"%"}],{duration:420,easing:"cubic-bezier(.2,.8,.3,1)"});
   [...ls.children].slice(1).flatMap(x=>x.matches(".opts:not(.lgrid)")?[...x.children]:x.matches(".pop,.qrow")?[]:[x]).forEach((x,i)=>x.animate([{opacity:0,transform:"translateX(22px)"},{opacity:1,transform:"none"}],{duration:230,delay:Math.min(i,6)*40,easing:"ease-out",fill:"backwards"}))}
  L.pp=p;
- $("quit").onclick=e=>{const b=e.currentTarget;if(b.dataset.c)home();else{b.dataset.c=1;b.title="Tap again to quit";b.style.color="var(--red)"}};
+ $("quit").onclick=quitLesson;const hq=document.querySelector(".lesson h2.q");if(hq){hq.tabIndex=-1;hq.focus({preventScroll:true})}
 }
 function foot(state,title,msg,label,fn,disabled){
  const mood=document.querySelector(".qrow")?"":state==="good"?"happy":state==="wrong"?"sad":"";
  $("foot").innerHTML=`<div class="foot ${state||""}"><div>${title?`<div class="fb pop ${mood?"hasm":""}">${mood?MASCOT(mood,"xs"):""}<div><h3>${title}</h3>${msg?`<p>${msg}</p>`:""}</div></div>`:'<div class="fb"></div>'}
   <button class="btn" id="go" ${disabled?"disabled":""}>${label}</button></div></div>`;
- $("go").onclick=fn;
+ $("go").onclick=fn;if(state)$("go").focus({preventScroll:true});
 }
 function step(){
  if(L.k>=L.steps.length)return finish();
@@ -2376,14 +2410,14 @@ function finish(){
  qRoll();S.ql=(S.ql||0)+1;let qbonus=0;if(S.qr!==t&&QUESTS().every(x=>x[1]>=x[2])){qbonus=15;S.qr=t;addXp(15)}
  if(L.i>=0){if(!S.done[COURSE[L.i].id])try{sessionStorage.setItem("jhorle-just",COURSE[L.i].id)}catch(e){}S.done[COURSE[L.i].id]=true;seedSrs()}if(L.adv&&L.adv!=="build")advDone()[L.adv]=true;save();const fromAdv=!!L.adv,fromAk=!!L.akk,rew=rewards(),rcp=recap(),missed=[...(L.miss||[])],nxt=L.i>=0?COURSE[L.i+1]:null,ni=L.i+1;
  const acc=Math.round(L.right/Math.max(1,L.right+L.wrong)*100);
- $("app").innerHTML=`<div class="done pop" role="main">
+ $("app").innerHTML=`<div class="done pop lfin" role="main">
   <div class="burst"></div><div class="finart">${acc>=60?`<div class="artbox fvid">${VID("bhim-jump","","Bhim jumps for joy")}</div>${MASCOT("dance","fmaya","wom")}`:ANIM("maya-goal","fanim")}</div>
-  <h1 style="font-size:40px">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
+  <h1 style="font-size:clamp(28px,5vw,40px)">${esc(L.title)} ${T("complete!","पूरा भयो!")}</h1>
   <div class="stats"><div class="stat"><b class="countup" data-n="${gained}">+0</b>${T("XP earned","XP कमाइयो")}</div><div class="stat"><b>${NUM(acc)}%</b>${T("accuracy","शुद्धता")}</div></div>
   ${qbonus?`<p class="qdone">${T("Daily quests complete! +15 bonus XP","दैनिक चुनौती पूरा! +१५ बोनस XP")}</p>`:""}
   <p>${I.fire.replace("<svg",'<svg width="22" height="22" style="vertical-align:-4px"')} ${T(`${S.streak} day streak · ${S.dayXp} of ${GOAL()} XP today`,`${NUM(S.streak)} दिनको लय · आज ${NUM(GOAL())} मध्ये ${NUM(S.dayXp)} XP`)}</p>
-  ${rew}<div class="row-btns donebtns">${nxt?`<button class="btn" id="nextl">${T("Next lesson: ","अर्को पाठ: ")}${esc(T(nxt.title,nxt.np))}</button>`:""}${missed.length?`<button class="btn ${nxt?"ghost":""}" id="redo">${T(missed.length===1?"Practise the word you missed":`Practise the ${missed.length} you missed`,`छुटेका ${NUM(missed.length)} शब्द अभ्यास`)}</button>`:""}<button class="btn ${nxt||missed.length?"ghost":""}" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>
-  ${rcp}</div>`;
+  ${rcp[0]}${rew}<div class="row-btns donebtns">${nxt?`<button class="btn" id="nextl">${T("Next lesson: ","अर्को पाठ: ")}${esc(T(nxt.title,nxt.np))}</button>`:""}${missed.length?`<button class="btn ${nxt?"ghost":""}" id="redo">${T(missed.length===1?"Practise the word you missed":`Practise the ${missed.length} you missed`,`छुटेका ${NUM(missed.length)} शब्द अभ्यास`)}</button>`:""}<button class="btn ${nxt||missed.length?"ghost":""}" id="home">${T("Back to the trail","बाटोमा फर्कनुहोस्")}</button></div>
+  ${rcp[1]}</div>`;
  if($("nextl"))$("nextl").onclick=()=>FX.go(()=>startLesson(ni),{el:$("nextl")});if($("redo"))$("redo").onclick=()=>startWords(missed,T("Second look","फेरि एक पटक"));
  document.querySelectorAll(".countup").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent="+"+Math.round(n*k*(2-k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  FX.rain();wireVids();wakeAnims();$("foot").innerHTML="";$("home").onclick=fromAk?()=>alpha():fromAdv?advanced:home;if(fromAk)$("home").textContent=T("Back to the alphabet","वर्णमालामा फर्कनुहोस्");else if(fromAdv)$("home").textContent=T("Back to Advanced","उच्च तहमा फर्कनुहोस्");L=null;
@@ -2397,8 +2431,10 @@ function finish(){
 const GOALS=[20,30,50,80],GOAL=()=>GOALS.includes(S.goal)?S.goal:30;
 function addXp(n){rollDay();S.xp+=n;S.dayXp+=n;const h=S.hist=S.hist||{},t=today();h[t]=(h[t]||0)+n;const k=Object.keys(h);if(k.length>400)k.sort().slice(0,k.length-400).forEach(x=>delete h[x]);livePills()}
 /* the numbers at the top of the page follow along */
-function livePills(){document.querySelectorAll(".top .pill").forEach(p=>{if(p.title==="Total XP")p.innerHTML=I.gem+NUM(S.xp)+" XP";if(p.title==="Day streak")p.innerHTML=I.fire+NUM(S.streak)})}
-function touchDay(){const t=today();if(!(S.last>=t)){S.streak=S.last===addDays(-1)?S.streak+1:1;S.last=t}S.top=Math.max(S.top||0,S.streak);livePills()}
+function livePills(){document.querySelectorAll(".top .pill").forEach(p=>{if(p.title==="Total XP")p.innerHTML=I.gem+NUM(S.xp)+" XP";if(p.title==="Day streak")p.innerHTML=I.fire+NUM(streak())})}
+/* a streak only counts while it is alive: practised today or yesterday */
+const streak=()=>S.last>=addDays(-1)?S.streak:0;
+function touchDay(){const t=today();if(!(S.last>=t)){S.streak=S.top=Math.max(S.top||0,S.streak||0);S.streak=S.last===addDays(-1)?S.streak+1:1;S.last=t}S.top=Math.max(S.top||0,S.streak);livePills()}
 const lvAt=l=>30*l*(l-1),levelOf=x=>{let l=1;while(x>=lvAt(l+1))l++;return l};
 const wordsMet=()=>Object.keys(S.srs||{}).length,lettersDone=()=>Object.keys(S.wr||{}).length,spotsFound=()=>VSCENES.reduce((n,s)=>n+vFound(s.id).length,0);
 const BADGES=()=>{const un=[...DHUT,...KHAM].filter(u=>S.done[u.id]).length,vt=VSCENES.reduce((n,s)=>n+vWords(s).length,0),st=Math.max(S.top||0,S.streak||0);return [
@@ -2430,10 +2466,11 @@ function startWords(words,title){
  const ws=[...words,...extra].slice(0,Math.max(4,Math.min(8,words.length)));
  L={i:-3,steps:buildSteps(ws,[...allWords(),...ws],true),k:0,right:0,wrong:0,ans:null,checked:false,title};step();
 }
-/* the word list on the finish screen: what was missed comes first */
+/* the word list on the finish screen: what was missed comes before the buttons */
 function recap(){
- const seen=[...(L.seen||[])];if(!seen.length)return "";const miss=L.miss||new Set(),ws=[...seen.filter(w=>miss.has(w)),...seen.filter(w=>!miss.has(w))];
- return `<section class="recap" aria-label="${T("Words in this lesson","यो पाठका शब्द")}"><h2>${T("Words in this lesson","यो पाठका शब्द")}</h2><ul>${ws.map(w=>`<li class="${miss.has(w)?"again":""}">${spk(w[3],"mg","sm")}<span><b>${esc(w[0])}</b> ${meanTxt(w)}</span>${miss.has(w)?`<em>${T("Look again","फेरि हेर्नुहोस्")}</em>`:I.check}</li>`).join("")}</ul></section>`}
+ const seen=[...(L.seen||[])],miss=L.miss||new Set();
+ const box=(ws,t)=>!ws.length?"":`<section class="recap" aria-label="${t}"><h2>${t}</h2><ul>${ws.map(w=>`<li class="${miss.has(w)?"again":""}">${spk(w[3],"mg","sm")}<span><b>${esc(w[0])}</b> ${meanTxt(w)}</span>${miss.has(w)?``:I.check}</li>`).join("")}</ul></section>`;
+ return[box(seen.filter(w=>miss.has(w)),T("Look at these once more","यी फेरि एक पटक हेर्नुहोस्")),box(seen.filter(w=>!miss.has(w)),T("You got these right","यी तपाईंले मिलाउनुभयो"))]}
 
 /* ---------- explore the village: tap things in the pictures, then find them by their Magar name ----------
    Only words that are already in the dictionary. Spots are [word, x%, y%] on the picture. */
@@ -2449,7 +2486,7 @@ const vMean=w=>T(w[1],w[2]).split(/ \/ |, | \(/)[0];
 /* host: element to draw in. opt.scenes: which pictures, opt.game: show the finding game */
 function vilMount(host,opt={}){
  let sc=VSCENES.find(s=>s.id===opt.start)||VSCENES[0],game=null;const q=s=>host.querySelector(s),D=r=>DICT.find(w=>w[0]===r&&(r!=="myertung"||w[1]==="tree"))||findW(r);
- const list=()=>{const f=vFound(sc.id),ws=vWords(sc);q(".vlist").innerHTML=`<p class="vcount"><b>${NUM(f.length)} / ${NUM(ws.length)}</b> ${T("words found","शब्द भेटियो")}</p>${opt.game?`<button class="btn" data-vplay>${T("Play: find the words","खेल: शब्द भेट्नुहोस्")}</button>`:""}<ul class="vchips">${ws.map(r=>f.includes(r)?`<li class="on"><button data-vw="${r}"><b>${esc(r)}</b> ${esc(vMean(D(r)))}</button></li>`:`<li aria-hidden="true">?</li>`).join("")}</ul>`};
+ const list=()=>{const f=vFound(sc.id),ws=vWords(sc);q(".vlist").innerHTML=`<p class="vcount"><b>${NUM(f.length)} / ${NUM(ws.length)}</b> ${T("words found","शब्द भेटियो")}</p>${opt.game?f.length>=4?`<button class="btn" data-vplay>${T("Play: find the words","खेल: शब्द भेट्नुहोस्")}</button>`:`<p class="small">${T(`Find ${4-f.length} more to unlock the game.`,`खेल खोल्न अझै ${NUM(4-f.length)} शब्द भेट्नुहोस्।`)}</p>`:""}<ul class="vchips">${ws.map(r=>f.includes(r)?`<li class="on"><button data-vw="${r}"><b>${esc(r)}</b> ${esc(vMean(D(r)))}</button></li>`:`<li aria-hidden="true">?</li>`).join("")}</ul>`};
  const card=(h,c="")=>{const e=q(".vcard");e.className="vcard "+c;e.innerHTML=h};
  const idle=()=>card(`<p class="vhint">${T("Tap a glowing spot to learn its Magar name.","चम्किलो ठाउँ थिचेर त्यसको मगर नाम सिक्नुहोस्।")}</p>`);
  const spotName=(b,r)=>{const f=vFound(sc.id).includes(r);b.classList.toggle("got",f);b.setAttribute("aria-label",vMean(D(r))+(f&&!game?": "+r:""))};
@@ -2464,24 +2501,30 @@ function vilMount(host,opt={}){
  const ask=()=>{const g=game;tag(null);if(g.k>=g.o.length)return over();const w=D(g.o[g.k]);
   card(`<p class="vask">${T("Where is","कहाँ छ")} <b>${esc(w[0])}</b>? <span lang="ne">${esc(w[3])}</span>${spk(w[3],"mg","sm")}</p><div class="gbar"><i style="width:${g.k/g.o.length*100}%"></i></div><p class="vfb">${T("Tap it in the picture","चित्रमा थिच्नुहोस्")}</p>`,"in");g.miss=0;say(w[3],"mg")};
  const pickS=(b,r)=>{const g=game;if(g.wait)return;const want=g.o[g.k],w=D(want);
-  if(r===want){g.wait=1;if(!g.miss)g.good++;if(vSrs(w))srsMark(w,!g.miss);b.classList.add("yes");tag(b,r);FX.at(b,20);q(".vfb").className="vfb good";q(".vfb").textContent=T("Yes! ","हो! ")+w[0]+" = "+vMean(w);
+  if(r===want){g.wait=1;if(!g.miss){g.good++;const v=S.vil[sc.id],t=today(),pd=v.d===t&&Array.isArray(v.w)?v.w:[];if(!pd.includes(r)){v.d=t;v.w=[...pd,r];g.xp+=2;addXp(2)}touchDay();save()}if(vSrs(w))srsMark(w,!g.miss);b.classList.add("yes");tag(b,r);FX.at(b,20);q(".vfb").className="vfb good";q(".vfb").textContent=T("Yes! ","हो! ")+w[0]+" = "+vMean(w);
    setTimeout(()=>{if(!host.isConnected||game!==g)return;b.classList.remove("yes");host.querySelectorAll(".hint").forEach(x=>x.classList.remove("hint"));g.k++;g.wait=0;ask()},RM?1400:1150)}
   else{g.miss++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");q(".vfb").className="vfb bad";q(".vfb").textContent=T(`That is ${r} (${vMean(D(r))}). Try again.`,`त्यो ${r} (${vMean(D(r))}) हो। फेरि खोज्नुहोस्।`);
-   if(g.miss>=2)host.querySelectorAll(".vspot").forEach(x=>x.classList.toggle("hint",x.dataset.r===want))}};
- const over=()=>{const g=game,n=g.o.length,xp=g.good*2;game=null;host.classList.remove("play");host.querySelectorAll(".vspot").forEach(x=>x.classList.remove("no","yes","hint"));if(xp)addXp(xp);touchDay();S.vil=S.vil||{};const v=S.vil[sc.id]||{f:[]};S.vil[sc.id]={...v,b:Math.max(v.b||0,g.good)};save();
+   if(g.miss>=2){const h=[...host.querySelectorAll(".vspot")].filter(x=>{const y=x.dataset.r===want;x.classList.toggle("hint",y);return y});pan(h[0])}}};
+ const over=()=>{const g=game,n=g.o.length;game=null;host.classList.remove("play");host.querySelectorAll(".vspot").forEach(x=>x.classList.remove("no","yes","hint"));touchDay();const v=S.vil[sc.id];S.vil[sc.id]={...v,b:Math.max(v.b||0,g.good)};save();
   if(g.good===n)FX.rain();const i=VSCENES.indexOf(sc),nx=VSCENES[(i+1)%VSCENES.length];
-  card(`<p class="vask"><b>${T(`${g.good} of ${n} first try`,`${NUM(n)} मध्ये ${NUM(g.good)} पहिलो पटकमै`)}</b></p><p class="vmean">+${NUM(xp)} XP</p>${rewards()}<div class="row-btns"><button class="btn" data-vplay>${T("Play again","फेरि खेल्नुहोस्")}</button><button class="btn ghost" data-vs="${nx.id}">${T("Next picture: ","अर्को चित्र: ")}${nx.t()}</button></div>`,"in");list();host.querySelectorAll(".vspot").forEach(x=>spotName(x,x.dataset.r))};
- const play=()=>{zoom(null);game={o:shuffle(vWords(sc)),k:0,good:0,miss:0};host.classList.add("play");host.querySelectorAll(".vspot").forEach(x=>spotName(x,x.dataset.r));q(".vlist").innerHTML=`<button class="btn ghost" data-vstop>${T("Stop the game","खेल रोक्नुहोस्")}</button>`;ask();if(innerWidth<820)q(".vcard").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})};
+  card(`<p class="vask"><b>${T(`${g.good} of ${n} first try`,`${NUM(n)} मध्ये ${NUM(g.good)} पहिलो पटकमै`)}</b></p><p class="vmean">${g.xp?`+${NUM(g.xp)} XP`:g.good?T("You already earned today's XP for these words.","यी शब्दको आजको XP पाइसक्नुभयो।"):T("Look around once more, then try again.","फेरि एक पटक हेरेर प्रयास गर्नुहोस्।")}</p>${rewards()}<div class="row-btns"><button class="btn" data-vplay>${T("Play again","फेरि खेल्नुहोस्")}</button><button class="btn ghost" data-vs="${nx.id}">${T("Next picture: ","अर्को चित्र: ")}${nx.t()}</button></div>`,"in");list();host.querySelectorAll(".vspot").forEach(x=>spotName(x,x.dataset.r));showCard()};
+ const showCard=()=>{q(".vstage").focus({preventScroll:true});const c=q(".vcard"),t=c.getBoundingClientRect().top;if(innerWidth<1000&&(t<70||t>innerHeight*.5))c.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})};
+ const play=()=>{zoom(null);game={o:shuffle(vFound(sc.id)),k:0,good:0,miss:0,xp:0}; // only words the learner has already met
+  host.classList.add("play");host.querySelectorAll(".vspot").forEach(x=>spotName(x,x.dataset.r));q(".vlist").innerHTML=`<button class="btn ghost" data-vstop>${T("Stop the game","खेल रोक्नुहोस्")}</button>`;ask();showCard()};
  const draw=()=>{game=null;host.classList.remove("play");host.classList.toggle("tall",sc.r<=1);
   host.innerHTML=`${opt.game?`<div class="dia vtabs" role="group" aria-label="${T("Pictures","चित्र")}">${VSCENES.map(s=>`<button data-vs="${s.id}" aria-pressed="${s===sc}">${s.t()}${vFound(s.id).length===vWords(s).length?" ✓":""}</button>`).join("")}</div>`:""}
-  <div class="vgrid"><div class="vcard" aria-live="polite"></div><div class="vstage" tabindex="-1"><div class="vin" style="--r:${sc.r}"><img src="${ART}${sc.img}.webp" alt="${T("Picture to explore","हेर्ने चित्र")}: ${sc.t()}" draggable="false" decoding="async">${sc.s.map(([r,x,y],i)=>`<button class="vspot" data-r="${r}" style="left:${x}%;top:${y}%;--i:${i}"></button>`).join("")}</div></div><div class="vlist"></div></div>`;
+  <div class="vgrid"><div class="vcard" aria-live="polite"></div><div class="vwrap"><div class="vstage" tabindex="-1"><div class="vin" style="--r:${sc.r}"><img src="${ART}${sc.img}.webp" alt="${T("Picture to explore","हेर्ने चित्र")}: ${sc.t()}" draggable="false" decoding="async">${sc.s.map(([r,x,y],i)=>`<button class="vspot" data-r="${r}" style="left:${x}%;top:${y}%;--i:${i}"></button>`).join("")}</div></div>${[["pl","M15 5 8 12l7 7",T("Look left","बायाँ हेर्नुहोस्")],["pr","M9 5l7 7-7 7",T("Look right","दायाँ हेर्नुहोस्")]].map(([c,d,l])=>`<button class="vpan ${c}" data-vpan="${c}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`).join("")}</div><div class="vlist"></div></div>`;
   host.querySelectorAll(".vspot").forEach(b=>spotName(b,b.dataset.r));idle();list();
-  const st=q(".vstage"),mid=()=>{st.scrollLeft=(st.scrollWidth-st.clientWidth)*.28};mid();requestAnimationFrame(mid)};
+  const st=q(".vstage"),mid=()=>{st.scrollLeft=(st.scrollWidth-st.clientWidth)*.28};mid();
+  const ar=()=>{const m=st.scrollWidth-st.clientWidth;q(".pl").classList.toggle("on",st.scrollLeft>8);q(".pr").classList.toggle("on",m-st.scrollLeft>8)};st.onscroll=ar;requestAnimationFrame(()=>{if(st.isConnected){mid();ar()}});new ResizeObserver((_,o)=>st.isConnected?ar():o.disconnect()).observe(st)};
+ /* on a phone the picture is wider than the screen: bring a spot into view */
+ const pan=b=>{const st=q(".vstage"),x=b.offsetLeft;if(st.scrollWidth>st.clientWidth+8)st.scrollTo({left:x-st.clientWidth/2+22,behavior:RM?"auto":"smooth"})};
  host.classList.add("vil");
  host.onclick=e=>{const b=e.target.closest("button");if(!b||!host.contains(b))return;
-  if(b.dataset.vs){sc=VSCENES.find(s=>s.id===b.dataset.vs);draw();const t=q(`.vtabs [data-vs="${sc.id}"]`);if(t)t.focus({preventScroll:true})}
+  if(b.dataset.vpan){const st=q(".vstage");st.scrollBy({left:(b.dataset.vpan==="pl"?-1:1)*st.clientWidth*.6,behavior:RM?"auto":"smooth"})}
+  else if(b.dataset.vs){sc=VSCENES.find(s=>s.id===b.dataset.vs);draw();const t=q(`.vtabs [data-vs="${sc.id}"]`);if(t)t.focus({preventScroll:true})}
   else if("vplay" in b.dataset)play();else if("vstop" in b.dataset)draw();
-  else if(b.dataset.vw)learn(q(`.vspot[data-r="${b.dataset.vw}"]`),b.dataset.vw);
+  else if(b.dataset.vw){const t=q(`.vspot[data-r="${b.dataset.vw}"]`);pan(t);learn(t,b.dataset.vw)}
   else if(b.dataset.r)game?pickS(b,b.dataset.r):learn(b,b.dataset.r)};
  draw();
 }
@@ -2496,6 +2539,14 @@ function village(id){
    The ink is compared with the letter's own drawing: how much of the letter is covered, and how much ink stays near it.
    There is no published stroke order here, so any order and direction counts. */
 const wk=r=>r[4]+":"+r[0];
+/* Which letter does the ink look like? Every letter is compared after centring both: the average distance from the letter to
+   the ink and back. Part of a letter that is missing or extra shows up here even when most of it matches. */
+let AKPTS=null;
+const akPts=()=>AKPTS||(AKPTS=AKKHA.map(r=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",r[3]);const n=p.getTotalLength(),k=Math.max(12,Math.round(n/1.1));return akMid(Array.from({length:k+1},(_,i)=>{const q=p.getPointAtLength(n*i/k);return[q.x,q.y]}))}));
+const akMid=a=>{const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;return a.map(p=>[p[0]-x,p[1]-y])};
+function akFit(ink){let a=akMid(ink);if(a.length>160){const k=a.length/160;a=Array.from({length:160},(_,i)=>a[Math.floor(i*k)])}
+ const one=(p,q)=>{let t=0,m=0;for(const u of p){let d=1e9;for(const v of q){const x=u[0]-v[0],y=u[1]-v[1],e=x*x+y*y;if(e<d)d=e}d=Math.sqrt(d);t+=d;if(d>m)m=d}return t/p.length+m*.35};
+ return akPts().map(t=>one(t,a)+one(a,t))}
 function write(i,st=1){
  if(typeof i!=="number"){i=AKKHA.findIndex(r=>!((S.wr||{})[wk(r)]>1));if(i<0)i=0}
  ALPHA="write";top0(true);$("foot").innerHTML="";
@@ -2514,7 +2565,7 @@ function write(i,st=1){
  const bd=$("wbd"),svg=bd.firstElementChild,q=s=>svg.querySelector(s),guide=q(".wguide"),demo=q(".wdemo"),tip=q(".wtip"),ink=q(".wink");
  bd.classList.toggle("mem",st===2);
  const len=guide.getTotalLength(),N=Math.max(24,Math.round(len/.7)),tpl=Array.from({length:N+1},(_,k)=>{const p=guide.getPointAtLength(len*k/N);return[p.x,p.y]});
- let strokes=[],cur=null,done=false,raf=0;
+ let strokes=[],cur=null,done=false,raf=0,hold=0;
  const stopDemo=()=>{cancelAnimationFrame(raf);raf=0;demo.classList.remove("run");tip.classList.remove("run")};
  const show=()=>{stopDemo();demo.classList.add("run");if(RM){setTimeout(stopDemo,2200);return}tip.classList.add("run");const T0=performance.now(),dur=900+len*16;
   const f=t=>{const k=Math.min(1,(t-T0)/dur);if(!svg.isConnected)return;const p=guide.getPointAtLength(len*k);tip.setAttribute("cx",p.x);tip.setAttribute("cy",p.y);demo.style.strokeDasharray=k+" 2";raf=k<1?requestAnimationFrame(f):(setTimeout(()=>{if(!raf)stopDemo()},500),0)};raf=requestAnimationFrame(f)};
@@ -2524,7 +2575,11 @@ function write(i,st=1){
  const judge=()=>{const pts=strokes.flat();if(!pts.length)return;let s=score(pts,st===1?2.7:3.7);
   if(st===2){const a=mid(pts),b=mid(tpl),dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)<9){const z=score(pts.map(p=>[p[0]+dx,p[1]+dy]),3.4);if(z.cov*z.acc>s.cov*s.acc)s=z}}
   $("wbar").style.width=Math.round(Math.min(1,s.cov/.92)*100)+"%";
-  if(s.cov>=(st===1?.92:.87)&&s.acc>=(st===1?.8:.76))return win();
+  if(s.cov>=(st===1?.92:.87)&&s.acc>=(st===1?.8:.76)){
+   const f=akFit(pts),b=f.indexOf(Math.min(...f));if(f[i]<=f[b]+.02||AKKHA[b][3]===r[3]){if(st===1)return win();
+    /* some letters are another letter plus one more stroke: wait a moment for it before saying yes */
+    hold=setTimeout(()=>{if(svg.isConnected&&!cur&&!done)win()},700);return}
+   q(".wmiss").innerHTML="";$("wmsg").textContent=T(`So far this looks more like “${AKKHA[b][0]}”. Add what is missing, or clear and try again.`,`अहिलेसम्म यो “${AKKHA[b][1]||AKKHA[b][0]}” जस्तो देखिन्छ। छुटेको भाग थप्नुहोस्, वा मेटेर फेरि लेख्नुहोस्।`);return}
   q(".wmiss").innerHTML=st===1&&s.cov>.45?s.miss.filter((_,k)=>k%2===0).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".6"/>`).join(""):"";
   $("wmsg").textContent=s.acc<(st===1?.8:.76)?T("Some lines are far from the letter. Clear and try again, or tap Show me.","केही रेखा अक्षरभन्दा टाढा छन्। मेटेर फेरि लेख्नुहोस्, वा “देखाउनुहोस्” थिच्नुहोस्।"):s.cov>.45&&st===1?T("Nearly there. Fill in the dotted part.","झन्डै भयो। थोप्लो भएको भाग पूरा गर्नुहोस्।"):T("Good. Keep going.","राम्रो। लेख्दै जानुहोस्।")};
  const win=()=>{done=true;stopDemo();q(".wmiss").innerHTML="";bd.classList.add("won");const old=lvl(r),nw=Math.max(old,st),xp=nw>old?(st===1?3:5):0;S.wr=S.wr||{};S.wr[wk(r)]=nw;if(xp)addXp(xp);touchDay();save();
@@ -2535,10 +2590,10 @@ function write(i,st=1){
  const nextI=()=>{for(let k=1;k<=AKKHA.length;k++){const j=(i+k)%AKKHA.length;if(lvl(AKKHA[j])<2)return j}return(i+1)%AKKHA.length};
  const pt=e=>{const b=svg.getBoundingClientRect();return[(e.clientX-b.left)/b.width*40,(e.clientY-b.top)/b.height*40]};
  const add=p=>{const a=cur.pts,l=a[a.length-1];if(l){const d=Math.hypot(p[0]-l[0],p[1]-l[1]);if(d<.15)return;for(let k=1,n=Math.ceil(d/.6);k<n;k++)a.push([l[0]+(p[0]-l[0])*k/n,l[1]+(p[1]-l[1])*k/n])}a.push(p);cur.d+=(cur.d?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2);cur.el.setAttribute("d",cur.d+(a.length===1?"h.01":""))};
- bd.onpointerdown=e=>{if(done||cur||e.button>0)return;e.preventDefault();stopDemo();try{bd.setPointerCapture(e.pointerId)}catch(x){}const el=document.createElementNS("http://www.w3.org/2000/svg","path");ink.appendChild(el);cur={id:e.pointerId,pts:[],d:"",el};strokes.push(cur.pts);add(pt(e))};
+ bd.onpointerdown=e=>{if(done||cur||e.button>0)return;e.preventDefault();clearTimeout(hold);stopDemo();try{bd.setPointerCapture(e.pointerId)}catch(x){}const el=document.createElementNS("http://www.w3.org/2000/svg","path");ink.appendChild(el);cur={id:e.pointerId,pts:[],d:"",el};strokes.push(cur.pts);add(pt(e))};
  bd.onpointermove=e=>{if(!cur||e.pointerId!==cur.id)return;(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(x=>add(pt(x)))};
  bd.onpointerup=bd.onpointercancel=e=>{if(!cur||e.pointerId!==cur.id)return;cur=null;judge()};
- $("wclr").onclick=()=>{if(done)return write(i,st);strokes=[];cur=null;ink.innerHTML="";q(".wmiss").innerHTML="";$("wbar").style.width="0";bd.scrollIntoView({block:"nearest",behavior:"auto"});$("wmsg").textContent=T("Start again. Take your time.","फेरि सुरु गर्नुहोस्। हतार छैन।")};
+ $("wclr").onclick=()=>{clearTimeout(hold);if(done)return write(i,st);strokes=[];cur=null;ink.innerHTML="";q(".wmiss").innerHTML="";$("wbar").style.width="0";bd.scrollIntoView({block:"nearest",behavior:"auto"});$("wmsg").textContent=T("Start again. Take your time.","फेरि सुरु गर्नुहोस्। हतार छैन।")};
  $("wshow").onclick=show;$("wskip").onclick=()=>st===1?write((i+1)%AKKHA.length):write(nextI());
  document.querySelectorAll("[data-wi]").forEach(b=>b.onclick=()=>{write(+b.dataset.wi);$("wbd").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})});
  $("back").onclick=home;bindTabs();if(st===1&&!RM)setTimeout(()=>{if(svg.isConnected&&!strokes.length)show()},450);
@@ -2553,11 +2608,11 @@ function unpackS(c){let o;try{o=JSON.parse(decodeURIComponent(escape(atob(String
  const r=fresh();CLEAN.n.forEach(k=>{if(Number.isFinite(o[k]))r[k]=k==="t"?o[k]:num(o[k])});CLEAN.d.forEach(k=>{if(isD(o[k]))r[k]=o[k]});
  CLEAN.m.forEach(k=>{if(o[k])r[k]=Object.fromEntries(obj(o[k]).filter(([,v])=>v===true||Number.isFinite(v)).map(([a,v])=>[a,v===true?true:num(v)]))});
  r.srs=Object.fromEntries(obj(o.srs).filter(([,v])=>v&&Number.isFinite(v.b)&&isD(v.d)).map(([k,v])=>[k,{b:Math.min(6,num(v.b)),d:v.d}]));
- r.vil=Object.fromEntries(obj(o.vil).filter(([k,v])=>VSCENES.some(s=>s.id===k)&&v&&Array.isArray(v.f)).map(([k,v])=>[k,{f:v.f.filter(x=>typeof x==="string").slice(0,40),b:num(Number.isFinite(v.b)?v.b:0)}]));
+ r.vil=Object.fromEntries(obj(o.vil).filter(([k,v])=>VSCENES.some(s=>s.id===k)&&v&&Array.isArray(v.f)).map(([k,v])=>[k,{f:v.f.filter(x=>typeof x==="string").slice(0,40),b:num(Number.isFinite(v.b)?v.b:0),...(isD(v.d)&&Array.isArray(v.w)?{d:v.d,w:v.w.filter(x=>typeof x==="string").slice(0,40)}:{})}]));
  if(["dhut","kham"].includes(o.dialect))r.dialect=o.dialect;if(["both","en","np"].includes(o.gloss))r.gloss=o.gloss;r.ui=["en","np"].includes(o.ui)?o.ui:S.ui;return r}
 function journey(){
  top0();$("foot").innerHTML="";rollDay();const lv=levelOf(S.xp),a=lvAt(lv),b=lvAt(lv+1),hist=S.hist||{},g=GOAL();
- const WK=innerWidth<600?14:20,now=new Date(),dow=now.getDay(),n=(WK-1)*7+dow+1,mon=k=>T("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec","जन फेब मार्च अप्रि मे जुन जुल अग सेप अक्टो नोभ डिसे").split(" ")[+k.slice(5,7)-1],dl=k=>T(mon(k)+" "+ +k.slice(8),mon(k)+" "+NUM(+k.slice(8)));
+ const first=Object.keys(hist).filter(k=>hist[k]).sort()[0],since=first?Math.ceil((new Date(today())-new Date(first))/6048e5)+1:1,WK=Math.min(innerWidth<600?14:20,Math.max(5,since)),now=new Date(),dow=now.getDay(),n=(WK-1)*7+dow+1,mon=k=>T("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec","जन फेब मार्च अप्रि मे जुन जुल अग सेप अक्टो नोभ डिसे").split(" ")[+k.slice(5,7)-1],dl=k=>T(mon(k)+" "+ +k.slice(8),mon(k)+" "+NUM(+k.slice(8)));
  const days=Array.from({length:n},(_,i)=>{const k=addDays(i-n+1),x=hist[k]||0;return[k,x,!x?0:x<g/2?1:x<g?2:x<g*2?3:4]}),act=days.filter(d=>d[1]).length;
  const ws=srsWords(),bx=[0,0,0];ws.forEach(([k])=>{const v=S.srs[k].b;bx[v<3?0:v<5?1:2]++});const tot=ws.length,SN=[T("New","नयाँ"),T("Growing","बढ्दै"),T("Strong","बलियो")];
  const hard=ws.filter(([k])=>(S.miss||{})[k]&&S.srs[k].b<4).sort((x,y)=>S.miss[y[0]]-S.miss[x[0]]).slice(0,8).map(x=>x[1]);
@@ -2565,10 +2620,10 @@ function journey(){
  const months=[];days.forEach(([k],i)=>{if(i%7===0){const m=mon(k);months.push(months.length&&months.lastM===m?"":m);months.lastM=m}});
  $("app").innerHTML=`${subTop(T("My journey","मेरो यात्रा"))}
  <section class="scard jtop"><div class="jlv" style="--p:${((S.xp-a)/(b-a)).toFixed(3)}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35"/><circle class="f" cx="42" cy="42" r="35" pathLength="1"/></svg><span><small>${T("Level","तह")}</small><b>${NUM(lv)}</b></span></div>
-  <div><h2>${T(`${b-S.xp} XP to level ${lv+1}`,`तह ${NUM(lv+1)} सम्म ${NUM(b-S.xp)} XP`)}</h2><ul class="jst">${[[I.fire,NUM(S.streak),T("day streak","दिनको लय")],[I.fire,NUM(Math.max(S.top||0,S.streak)),T("longest streak","सबैभन्दा लामो लय")],[I.gem,NUM(S.xp),"XP"],[NI.list,NUM(wordsMet()),T("words met","भेटिएका शब्द")],[NI.abc,NUM(lettersDone()),T("letters written","लेखिएका अक्षर")]].map(([i,v,t])=>`<li>${i}<b>${v}</b><span>${t}</span></li>`).join("")}</ul></div></section>
- <section class="scard"><div class="sh"><h2>${T("Practice calendar","अभ्यास पात्रो")}</h2><span>${T(`${act} days in ${WK} weeks`,`${NUM(WK)} हप्तामा ${NUM(act)} दिन`)}</span></div>
-  <div class="cal" id="cal" style="--w:${WK}" role="img" aria-label="${T(`You practised on ${act} days in the last ${WK} weeks`,`पछिल्लो ${NUM(WK)} हप्तामा ${NUM(act)} दिन अभ्यास`)}"><div class="calm">${months.map(m=>`<span>${m}</span>`).join("")}</div><div class="calg">${days.map(([k,x,l])=>`<i class="c${l}${k===today()?" now":""}" data-k="${k}" data-x="${x}"></i>`).join("")}</div></div>
-  <div class="calf"><span id="calt">${T("Point at a day to see its XP","दिन छोएर XP हेर्नुहोस्")}</span><span class="calk">${T("Less","कम")} ${[0,1,2,3,4].map(l=>`<i class="c${l}"></i>`).join("")} ${T("More","धेरै")}</span></div>
+  <div><h2>${T(`${b-S.xp} XP to level ${lv+1}`,`तह ${NUM(lv+1)} सम्म ${NUM(b-S.xp)} XP`)}</h2><ul class="jst">${[[I.fire,NUM(streak()),T("day streak","दिनको लय")],[I.fire,NUM(Math.max(S.top||0,S.streak)),T("longest streak","सबैभन्दा लामो लय")],[I.gem,NUM(S.xp),"XP"],[NI.list,NUM(wordsMet()),T("words met","भेटिएका शब्द")],[NI.abc,NUM(lettersDone()),T("letters written","लेखिएका अक्षर")]].map(([i,v,t])=>`<li>${i}<b>${v}</b><span>${t}</span></li>`).join("")}</ul></div></section>
+ <section class="scard"><div class="sh"><h2>${T("Practice calendar","अभ्यास पात्रो")}</h2><span>${T(`${act} ${act===1?"day":"days"} in ${WK} weeks`,`${NUM(WK)} हप्तामा ${NUM(act)} दिन`)}</span></div>
+  <div class="cal" id="cal" style="--w:${WK}" role="img" aria-label="${T(`You practised on ${act} ${act===1?"day":"days"} in the last ${WK} weeks`,`पछिल्लो ${NUM(WK)} हप्तामा ${NUM(act)} दिन अभ्यास`)}"><div class="calm">${months.map(m=>`<span>${m}</span>`).join("")}</div><div class="calg">${days.map(([k,x,l])=>`<i class="c${l}${k===today()?" now":""}" data-k="${k}" data-x="${x}"></i>`).join("")}</div></div>
+  <div class="calf"><span id="calt">${T(matchMedia("(hover:hover)").matches?"Point at a day to see its XP":"Tap a day to see its XP","दिन छोएर XP हेर्नुहोस्")}</span><span class="calk">${T("Less","कम")} ${[0,1,2,3,4].map(l=>`<i class="c${l}"></i>`).join("")} ${T("More","धेरै")}</span></div>
   <details class="calx"><summary>${T("Show as a list","सूचीमा हेर्नुहोस्")}</summary><table><thead><tr><th scope="col">${T("Day","दिन")}</th><th scope="col">XP</th></tr></thead><tbody>${days.filter(d=>d[1]).reverse().slice(0,30).map(d=>`<tr><td>${dl(d[0])}</td><td>${NUM(d[1])}</td></tr>`).join("")||`<tr><td colspan="2">${T("No practice yet","अझै अभ्यास छैन")}</td></tr>`}</tbody></table></details></section>
  <section class="scard"><div class="sh"><h2>${T("How well you know your words","शब्द कति थाहा छ")}</h2><span>${T(`${tot} words`,`${NUM(tot)} शब्द`)}</span></div>
   ${tot?`<div class="wsb" role="img" aria-label="${SN.map((s,i)=>s+" "+NUM(bx[i])).join(", ")}">${bx.map((v,i)=>v?`<i class="b${i}" style="flex:${v}"></i>`:"").join("")}</div><ul class="wsk">${bx.map((v,i)=>`<li><i class="b${i}"></i><b>${NUM(v)}</b> ${SN[i]}</li>`).join("")}</ul><p class="small">${T("A word gets stronger each time you remember it on a later day.","पछिको दिनमा सम्झिँदा शब्द बलियो हुँदै जान्छ।")}</p>
@@ -2590,11 +2645,11 @@ function journey(){
 const TABS=["home","vil","abc","tr"];
 const HUBGO=()=>({adv:advanced,daily:startDaily,cards:decks,talk:talks,speak:speakPrac,cult:culture,remind:reminder,speed:speedRound,help:contrib,write:()=>write(),vil:village,me:journey});
 function moreSheet(btn){
- const x=document.createElement("div");x.className="sheet more";const it=[...NAVS().filter(n=>!TABS.includes(n[0])).map(([k,l])=>[k,l,NI[k],"nav"]),["speed",T("Speed round","छिटो खेल"),I.gem,"hub"],["talk",T("Conversations","कुराकानी"),NI.tr,"hub"],["speak",T("Speaking","बोल्ने अभ्यास"),I.spk,"hub"],["cult",T("Culture","संस्कृति"),MADAL,"hub"]];
+ const x=document.createElement("div");x.className="sheet more";x.id="sheet";const it=[...NAVS().filter(n=>!TABS.includes(n[0])).map(([k,l])=>[k,l,NI[k],"nav"]),["speed",T("Speed round","छिटो खेल"),I.gem,"hub"],["talk",T("Conversations","कुराकानी"),NI.tr,"hub"],["speak",T("Speaking","बोल्ने अभ्यास"),I.spk,"hub"],["cult",T("Culture","संस्कृति"),MADAL,"hub"]];
  x.innerHTML=`<div class="sheetp" role="dialog" aria-modal="true" aria-label="${T("More","थप")}"><div class="moreg">${it.map(([k,l,i,t])=>`<button data-${t==="nav"?"nav":"mhub"}="${k}">${i||""}<span>${l}</span></button>`).join("")}</div><button class="btn ghost" data-x>${T("Close","बन्द गर्नुहोस्")}</button></div>`;
  const close=()=>{x.remove();const b=document.querySelector("[data-more]");if(b)b.focus()};
  x.onclick=e=>{if(e.target===x||e.target.closest("[data-x]"))return close();const h=e.target.closest("[data-mhub]");if(h){const f=HUBGO()[h.dataset.mhub];x.remove();FX.go(f)}};
- x.onkeydown=e=>{if(e.key!=="Tab")return;const f=[...x.querySelectorAll("button")],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
+ trapTab(x);
  document.body.appendChild(x);x.querySelector("button").focus();
 }
 
@@ -2730,10 +2785,10 @@ const setCourse=()=>{COURSE=S.dialect==="kham"?KHAM:DHUT};
 const wkey=w=>(KHAMW.has(w)?"k:":"")+w[0];
 
 /* ---------- spaced repetition (Leitner boxes) ----------
-   S.srs[key]={b:box 0-6,d:"YYYY-MM-DD" next due}. A right answer moves a word up a box, a wrong one sends it back to box 1. */
+   S.srs[key]={b:box 0-6,d:"YYYY-MM-DD" next due}. A right answer moves a word up a box once it is due (not twice in one day), a wrong one sends it back to box 1. */
 const INT=[0,1,2,4,7,15,30];
 const addDays=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dayStr(d)};
-function srsMark(w,ok){if(!w||!w[0])return;S.srs=S.srs||{};const k=wkey(w),c=S.srs[k]||{b:0};const b=ok?Math.min(6,(c.b||0)+1):1;S.srs[k]={b,d:addDays(ok?INT[b]:0)};if(!ok){S.miss=S.miss||{};S.miss[k]=(S.miss[k]||0)+1}save()}
+function srsMark(w,ok){if(!w||!w[0])return;S.srs=S.srs||{};const k=wkey(w),c=S.srs[k];const b=ok?Math.min(6,((c&&c.b)||0)+1):1;if(!ok||!c||c.d<=today())S.srs[k]={b,d:addDays(ok?INT[b]:0)};if(!ok){S.miss=S.miss||{};S.miss[k]=(S.miss[k]||0)+1}save()}
 function seedSrs(){S.srs=S.srs||{};[...DHUT,...KHAM].forEach(u=>{if(S.done[u.id])u.words.forEach(w=>{const k=wkey(w);if(!S.srs[k])S.srs[k]={b:1,d:addDays(1)}})})}
 const srsWords=()=>Object.keys(S.srs||{}).map(k=>[k,findW(k)]).filter(x=>x[1]&&KHAMW.has(x[1])===(S.dialect==="kham"));
 const dueList=()=>srsWords().filter(([k])=>S.srs[k].d<=today()).map(x=>x[1]);
@@ -2884,7 +2939,7 @@ function subFrame(){
  const pct=Math.min(1,S.dayXp/GOAL()),learned=COURSE.filter(u=>S.done[u.id]).reduce((n,u)=>n+u.words.length,0);
  h.classList.add("subh");
  const top=document.createElement("header");top.className="top homet subtop";
- top.innerHTML=`<span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span><span class="pill" title="Day streak">${I.fire}${NUM(S.streak)}</span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span>`;
+ top.innerHTML=`<span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span><span class="pill" title="Day streak">${I.fire}${NUM(streak())}</span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span>`;
  const w=document.createElement("div");w.className="dl dsub";
  w.innerHTML=`<aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
   <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
