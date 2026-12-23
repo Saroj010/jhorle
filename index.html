@@ -1152,6 +1152,20 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .welcome.welcome{--glass:rgba(14,24,27,.86)}}
 :root[data-theme=dark] .welcome.welcome{--glass:rgba(14,24,27,.86)}
 .site .vland .vcard,.site .welcome .vcount{background:var(--glass)}
+/* three-bar button: hides the side menu, leaving a slim see-through strip that holds only the button */
+.navt{display:none}
+@media (min-width:820px){
+ .site .nvh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .site .dl-nav button.navt{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;color:var(--ink);background:none}
+ .site .dl-nav button.navt:hover{background:var(--t1)}
+ .site .dl-nav button.navt svg{width:26px;height:26px;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+ .site .dl-nav button.navt:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+ .site.navoff .dl{grid-template-columns:44px minmax(0,1fr)}
+ .site.navoff .dl-nav{background:none;border-color:transparent;box-shadow:none;padding-left:10px;padding-right:0;overflow:visible}
+ .site.navoff .dl-nav nav,.site.navoff .dl-nav .brand{display:none}
+ .site.navoff .dl-nav button.navt{background:var(--card);border:2px solid var(--line);box-shadow:0 3px 10px -4px rgba(0,0,0,.35)}
+}
+@media (min-width:1100px){.site.navoff .dl:not(.dsub){grid-template-columns:44px minmax(0,1fr) minmax(300px,360px)}}
 #tabbar.tabbar,.site .tabbar{background:color-mix(in srgb,var(--card) 97%,transparent)!important}
 .site .skyb{background:var(--glass);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 14px -6px rgba(0,20,12,.4)}
 @media (max-width:819px){.site .wl-stats:before{display:none}}
@@ -1808,8 +1822,8 @@ function home(){
   <span class="pill" title="Day streak">${I.fire}${NUM(streak())}</span>
   <span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span></header>
  <div class="dl">
- <aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
-  <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k==="home"?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
+ <aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><div class="nvh"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>${NAVT()}</div>
+  <nav id="sidenav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k==="home"?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
  <main class="dl-main">
  <section class="hero">
   <div><h1>${T("Learn Magar,<br>one trail stop a day","मगर भाषा सिकौं,<br>दिनको एक पाइला")}</h1>
@@ -3099,6 +3113,23 @@ const NAV=on=>(setTabs(on),`<nav class="snav" aria-label="${T("Main","मुख�
 document.addEventListener("click",e=>{if(e.target.closest("[data-more]"))return moreSheet();const b=e.target.closest("[data-nav]");if(!b)return;const n=NAVS().find(x=>x[0]===b.dataset.nav);if(n)FX.go(n[2])});
 const subTop=(title,back)=>`<header class="top"><button class="x" id="back" aria-label="${T("Back","पछाडि")}">${I.x}</button><span class="brand">${title}</span>${NAV((NAVS().find(x=>x[1]===title)||[])[0])}</header>`;
 /* ---------- website: every inner page uses the home layout (left menu, centre column with a page banner, right progress cards) ---------- */
+/* the three-bar button hides the side menu on wide screens; the choice is kept in this browser */
+const navOff=()=>document.documentElement.classList.contains("navoff");
+const navLabel=()=>navOff()?T("Show the menu","मेनु देखाउनुहोस्"):T("Hide the menu","मेनु लुकाउनुहोस्");
+const NAVT=()=>`<button type="button" class="navt" aria-controls="sidenav" aria-expanded="${!navOff()}" aria-label="${navLabel()}" title="${navLabel()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
+try{if(localStorage.getItem("jhorle-nav")==="off")document.documentElement.classList.add("navoff")}catch(e){}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".navt");if(!b)return;
+ const main=document.querySelector(".dl-main"),nav=document.getElementById("sidenav"),x=[main,b].map(n=>n.getBoundingClientRect().left);
+ const off=document.documentElement.classList.toggle("navoff");
+ try{localStorage.setItem("jhorle-nav",off?"off":"on")}catch(e){}
+ b.setAttribute("aria-expanded",!off);b.setAttribute("aria-label",navLabel());b.title=navLabel();
+ dispatchEvent(new Event("resize")); /* the madal and the background follow the menu's edge */
+ if(RM||!main.animate)return;
+ const z=+getComputedStyle(document.body).zoom||1,o={duration:300,easing:"cubic-bezier(.22,.9,.3,1)"};
+ [main,b].forEach((n,i)=>n.animate([{transform:`translateX(${(x[i]-n.getBoundingClientRect().left)/z}px)`},{transform:"none"}],o));
+ if(!off)nav.animate([{transform:"translateX(-40px)",opacity:0},{transform:"none",opacity:1}],o);
+});
 const PGMETA=key=>({tr:["u-ask",T("Nepali or English to Magar, word by word","नेपाली वा अङ्ग्रेजीबाट मगर, शब्दैपिच्छे")],abc:["u-stories",T("Magar Akkha and Devanagari letters with their sounds","मगर अक्खा र देवनागरी अक्षर, आवाजसहित")],
  adv:["u-people",T("Sentences, tenses and word endings","वाक्य, काल र प्रत्यय")],cards:["u-numbers",T("Flip a card and check yourself","कार्ड पल्टाएर आफैं जाँच्नुहोस्")],
  list:["u-village",T("Every Magar word in the course","कोर्सका सबै मगर शब्द")],vil:["u-village",T("Tap the picture and hear the Magar word","चित्र छुनुहोस्, मगर शब्द सुन्नुहोस्")],me:["u-nature",T("Your streak, words and badges","तपाईंको लय, शब्द र पदक")],help:["u-family",T("Add, correct and record words","शब्द थप्ने, सच्याउने, रेकर्ड गर्ने")]}[key]);
@@ -3114,8 +3145,8 @@ function subFrame(){
  const top=document.createElement("header");top.className="top homet subtop";
  top.innerHTML=`<span class="brand"><img class="logo" src="${LOGO}" alt="Jhorle logo" width="40" height="40">Jhorle</span><span class="pill" title="Day streak">${I.fire}${NUM(streak())}</span><span class="pill" title="Total XP">${I.gem}${NUM(S.xp)} XP</span>`;
  const w=document.createElement("div");w.className="dl dsub";
- w.innerHTML=`<aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>
-  <nav aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
+ w.innerHTML=`<aside class="dl-nav" aria-label="${T("Menu","मेनु")}"><div class="nvh"><span class="brand"><img class="logo" src="${LOGO}" alt="" width="44" height="44">Jhorle</span>${NAVT()}</div>
+  <nav id="sidenav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k===key?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
  <main class="dl-main subm"><div class="ubanner pgban"><img class="uart" src="${ART}${meta[0]}.webp" alt="" aria-hidden="true" decoding="async"><div><small>Jhorle</small><h1 class="pgh"><b>${title}</b></h1>${meta[1]?`<span>${meta[1]}</span>`:""}</div>${key?"":`<button class="btn pgback">${T("Back","पछाडि")}</button>`}</div></main>
 `;
  const mn=w.querySelector(".subm");[...a.children].slice(1).forEach(k=>mn.appendChild(k));
