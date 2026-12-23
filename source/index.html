@@ -1173,39 +1173,50 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
    transform and opacity only, so the browser never has to redraw the pictures. */
 #scene .cl{position:absolute;left:0;aspect-ratio:720/302;background:center/100% 100% no-repeat;will-change:transform;animation:drift linear infinite}
 @keyframes drift{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(100vw,0,0)}}
-#scene .cl.a{width:clamp(250px,34vw,620px);top:3%;animation-duration:80s;animation-delay:-34s}
-#scene .cl.b{width:clamp(190px,25vw,460px);top:17%;animation-duration:58s;animation-delay:-47s}
-#scene .cl.c{width:clamp(170px,21vw,390px);top:9%;animation-duration:104s;animation-delay:-81s}
-#scene .cl.d{width:clamp(130px,15vw,280px);top:27%;animation-duration:70s;animation-delay:-14s;opacity:.85}
-:root{--cla:url("media/v-cloud-a-light.webp");--clb:url("media/v-cloud-b-light.webp");--clc:url("media/v-cloud-c-light.webp");--wet:#5d7080;--wo:.4}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cla:url("media/v-cloud-a-dark.webp");--clb:url("media/v-cloud-b-dark.webp");--clc:url("media/v-cloud-c-dark.webp");--wet:#0a1420;--wo:.38}}
-:root[data-theme=dark]{--cla:url("media/v-cloud-a-dark.webp");--clb:url("media/v-cloud-b-dark.webp");--clc:url("media/v-cloud-c-dark.webp");--wet:#0a1420;--wo:.38}
-#scene .cl.a{background-image:var(--cla)}#scene :is(.cl.b,.cl.d){background-image:var(--clb)}#scene .cl.c{background-image:var(--clc)}
-#scene .fst{position:absolute;left:0;top:0;width:clamp(120px,15vw,240px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(190,215,255,.55) 60%,#fff);transform-origin:100% 50%;opacity:0}
-#scene .fst:after{content:"";position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff 18%,rgba(200,222,255,.55) 36%,transparent 70%)}
-#scene .dim{position:absolute;inset:0;background:var(--wet);opacity:0;transition:opacity 2.5s}
-#scene .rain{position:absolute;inset:-400px 0 0;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}
-#scene .rain:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='400'%3E%3Cg stroke='%23f2f8ff' stroke-opacity='.8' stroke-linecap='round' fill='none'%3E%3Cpath d='M29 54l-6.4 53' stroke-width='1.7'/%3E%3Cpath d='M166 247l-8.3 69' stroke-width='1.7'/%3E%3Cpath d='M277 36l-6.0 50' stroke-width='1.7'/%3E%3Cpath d='M22 283l-5.5 46' stroke-width='1.7'/%3E%3Cpath d='M131 115l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M293 186l-7.4 62' stroke-width='1.7'/%3E%3Cpath d='M401 56l-6.5 54' stroke-width='1.7'/%3E%3Cpath d='M128 15l-6.5 54' stroke-width='1.7'/%3E%3Cpath d='M262 141l-7.9 66' stroke-width='1.7'/%3E%3Cpath d='M387 160l-6.2 52' stroke-width='1.7'/%3E%3Cpath d='M142 192l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M271 174l-5.8 48' stroke-width='1.7'/%3E%3Cpath d='M388 261l-8.0 67' stroke-width='1.7'/%3E%3Cpath d='M100 128l-6.4 53' stroke-width='1.7'/%3E%3Cpath d='M237 47l-7.3 61' stroke-width='1.7'/%3E%3Cpath d='M370 5l-7.6 63' stroke-width='1.7'/%3E%3Cpath d='M112 161l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M239 101l-8.4 70' stroke-width='1.7'/%3E%3Cpath d='M365 308l-7.1 59' stroke-width='1.7'/%3E%3Cpath d='M90 233l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M208 158l-3.1 26' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M327 43l-3.4 28' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M79 322l-2.9 24' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M214 275l-3.4 28' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M342 360l-4.1 34' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M46 346l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M172 213l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M339 325l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M41 96l-3.7 31' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M182 303l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M326 287l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M31 53l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M156 144l-2.9 24' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M310 317l-4.3 36' stroke-width='1.1' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");will-change:transform;animation:fall .5s linear infinite paused}
-@keyframes fall{to{transform:translate3d(0,400px,0)}}
-#scene .drop{position:absolute;width:46px;height:15px;border-radius:50%;border:1.5px solid rgba(240,248,255,.85);opacity:0;visibility:hidden}
-@keyframes ring{0%{transform:scale(.1);opacity:.9}70%,to{transform:scale(1);opacity:0}}
-[data-wx=rain] #scene .dim{opacity:var(--wo)}
-[data-wx=rain] #scene .rain{opacity:.62;visibility:visible;transition:opacity 1.6s}[data-wx=rain] #scene .rain:before{animation-play-state:running}
-[data-wx=rain] #scene .drop{visibility:visible;animation:ring 1.1s ease-out infinite}
+#scene .cl.a{width:clamp(280px,40vw,720px);top:0;animation-duration:150s;animation-delay:-62s}
+#scene .cl.b{width:clamp(210px,29vw,520px);top:13%;animation-duration:105s;animation-delay:-84s}
+#scene .cl.c{width:clamp(180px,24vw,430px);top:6%;animation-duration:190s;animation-delay:-20s;opacity:.92}
+:root{--cla:url("media/v-sky-a-light.webp");--clb:url("media/v-sky-b-light.webp");--clc:url("media/v-sky-c-light.webp");--fog:url("media/v-fog-light.webp");--wet:linear-gradient(#59656f 0,#76828a 42%,#5b6a66 100%);--wo:.5;--fo:.75;--shade:.3;--lit:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cla:url("media/v-sky-a-dark.webp");--clb:url("media/v-sky-b-dark.webp");--clc:url("media/v-sky-c-dark.webp");--fog:url("media/v-fog-dark.webp");--wet:linear-gradient(#0b121c 0,#1a2633 45%,#0a1218 100%);--wo:.5;--fo:.6;--shade:0;--lit:url("media/v-lamps.webp")}}
+:root[data-theme=dark]{--cla:url("media/v-sky-a-dark.webp");--clb:url("media/v-sky-b-dark.webp");--clc:url("media/v-sky-c-dark.webp");--fog:url("media/v-fog-dark.webp");--wet:linear-gradient(#0b121c 0,#1a2633 45%,#0a1218 100%);--wo:.5;--fo:.6;--shade:0;--lit:url("media/v-lamps.webp")}
+@media (max-width:819px){:root[data-theme=dark]{--lit:url("media/v-lamps-sm.webp")}}
+@media (max-width:819px) and (prefers-color-scheme:dark){:root:not([data-theme=light]){--lit:url("media/v-lamps-sm.webp")}}
+#scene .cl.a{background-image:var(--cla)}#scene .cl.b{background-image:var(--clb)}#scene .cl.c{background-image:var(--clc)}
+/* fog moves through the valley behind the houses, and the shadow of a cloud passes over the fields */
+#scene .fog{position:absolute;left:0;top:34%;width:calc(100% + 1400px);height:180px;background:var(--fog) 0 0/1400px 180px repeat-x;opacity:var(--fo);will-change:transform;animation:fog 120s linear infinite}
+@keyframes fog{to{transform:translate3d(-1400px,0,0)}}
+#scene .shade{position:absolute;left:0;top:60%;width:46vw;height:30vh;background:radial-gradient(closest-side,rgba(18,30,40,.95),rgba(18,30,40,.5) 55%,transparent);opacity:var(--shade);will-change:transform;animation:drift 105s linear -84s infinite}
+/* lamplight in the windows flickers a little; it sits on the village layer so it always lines up */
+#scene .l2 b{position:absolute;inset:0;background:var(--lit) 50% 60%/cover no-repeat;clip-path:inset(36% 46% 0 0);animation:lamp 5.2s linear infinite}
+:root:not([data-sc=landing]):not([data-sc=home]) #scene :is(.l2 b,.shade,.fog){display:none}
+@keyframes lamp{0%,100%{opacity:.35}9%{opacity:.7}15%{opacity:.45}31%{opacity:.85}38%{opacity:.6}52%{opacity:.95}57%{opacity:.5}74%{opacity:.8}81%{opacity:.4}92%{opacity:.75}}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) #scene .tw{display:none}}:root[data-theme=light] #scene .tw{display:none}
+#scene .tw{position:absolute;left:0;top:0;width:100%;height:30%;opacity:0}
+#scene .t1{background:radial-gradient(circle at 32% 79%,#fff 0 1.1px,rgba(190,212,255,.4) 1.3px,transparent 2.6px),radial-gradient(circle at 49% 81%,#fff 0 .9px,rgba(190,212,255,.4) 1.3px,transparent 2.6px),radial-gradient(circle at 79% 5%,#fff 0 .9px,rgba(190,212,255,.4) 1.3px,transparent 3.4px),radial-gradient(circle at 72% 33%,#fff 0 .7px,rgba(190,212,255,.4) 1.3px,transparent 3.4px),radial-gradient(circle at 71% 74%,#fff 0 .9px,rgba(190,212,255,.4) 1.3px,transparent 3.4px),radial-gradient(circle at 83% 23%,#fff 0 .7px,rgba(190,212,255,.4) 1.3px,transparent 2.6px),radial-gradient(circle at 68% 53%,#fff 0 1.1px,rgba(190,212,255,.4) 1.3px,transparent 2.6px),radial-gradient(circle at 87% 12%,#fff 0 .7px,rgba(190,212,255,.4) 1.3px,transparent 2.6px),radial-gradient(circle at 40% 7%,#fff 0 .9px,rgba(190,212,255,.4) 1.3px,transparent 3.4px),radial-gradient(circle at 78% 53%,#fff 0 1.1px,rgba(190,212,255,.4) 1.3px,transparent 3.4px),radial-gradient(circle at 52% 77%,#fff 0 .9px,rgba(190,212,255,.4) 1.3px,transparent 2.6px)}
+#scene .tw{animation-name:twk;animation-duration:4.6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes twk{0%,100%{opacity:.05}50%{opacity:.8}}
+#scene .fst{position:absolute;left:0;top:0;width:clamp(150px,21vw,340px);height:1.6px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(150,185,240,.16) 35%,rgba(205,225,255,.6) 82%,#fff);transform-origin:100% 50%;opacity:0}
+#scene .fst:after{content:"";position:absolute;right:-4px;top:-3.4px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff 12%,rgba(205,225,255,.4) 34%,transparent 68%)}
+#scene .dim{position:absolute;inset:0;background:var(--wet);opacity:0;transition:opacity 4s}
+#scene .rain{position:absolute;inset:-900px 0 0;opacity:0;visibility:hidden;transition:opacity 3s,visibility 0s 3s}
+#scene .rain:before{content:"";position:absolute;inset:0;background:url("media/v-rain.webp") 0 0/720px 900px;will-change:transform;animation:fall .68s linear infinite paused}
+@keyframes fall{to{transform:translate3d(0,900px,0)}}
+[data-wx=rain] #scene .dim{opacity:var(--wo)}[data-wx=rain] #scene .shade{display:none}
+[data-wx=rain] #scene .rain{opacity:1;visibility:visible;transition:opacity 3s}[data-wx=rain] #scene .rain:before{animation-play-state:running}
 /* the petals and the mouse light rest during a shower, which keeps the page smooth */
 [data-wx=rain] .petals{visibility:hidden}[data-wx=rain] #scene .lamp{display:none}
 /* lessons stay calm; "Still" in the settings and slower machines switch the extras off */
-[data-sc=lesson] #scene :is(.rain,.drop,.dim,.fst),.skystill #scene :is(.rain,.drop,.fst),.lite #scene :is(.drop,.cl.c,.cl.d){display:none}
-.skystill #scene .cl{animation-play-state:paused}.skystill .petals{display:none}
-@media (max-width:819px){#scene .cl.d{display:none}#scene .cl.a{top:9%}#scene .cl.b{top:22%}#scene .cl.c{top:33%}}
-@media (prefers-reduced-motion:reduce){#scene .cl{animation:none}#scene .cl.a{transform:translateX(6vw)}#scene .cl.b{transform:translateX(56vw)}#scene :is(.cl.c,.cl.d,.rain,.drop,.fst){display:none}}
+[data-sc=lesson] #scene :is(.rain,.dim,.fst,.tw),.skystill #scene :is(.rain,.fst),.lite #scene :is(.cl.c,.shade,.tw,.fog,.l2 b){display:none}
+.skystill #scene :is(.cl,.fog,.shade,.tw,.l2 b){animation-play-state:paused}.skystill .petals{display:none}
+@media (max-width:819px){#scene .cl.a{top:7%}#scene .cl.b{top:20%}#scene .cl.c{top:31%}#scene .shade{width:130vw}}
+@media (prefers-reduced-motion:reduce){#scene :is(.cl,.fog,.l2 b){animation:none}#scene :is(.tw,.shade){display:none}#scene .cl.a{transform:translateX(6vw)}#scene .cl.b{transform:translateX(56vw)}#scene :is(.cl.c,.rain,.fst){display:none}}
 /* a warm ring follows the mouse, opens over anything that can be pressed, and petals blow off behind it */
-.halo{position:fixed;left:-28px;top:-28px;width:56px;height:56px;z-index:44;pointer-events:none;opacity:0;transition:opacity .25s}
-.halo i{position:absolute;inset:0;border-radius:50%;border:2.5px solid #f2a01b;background:radial-gradient(circle,rgba(255,186,60,.34),rgba(255,186,60,.08) 62%,transparent 72%);box-shadow:0 0 0 1px rgba(80,40,0,.22),0 0 22px 3px rgba(255,180,50,.45);transform:scale(.68);transition:transform .22s cubic-bezier(.3,1.5,.5,1),border-color .2s}
-.halo.hot i{transform:scale(1.12);border-color:#e23f62}.halo.dn i{transform:scale(.5)}
-.pt{position:fixed;left:-9px;top:-10px;width:18px;height:20px;z-index:43;pointer-events:none;opacity:0;border-radius:80% 20% 65% 35%/70% 30% 70% 30%;background:linear-gradient(140deg,#ff86a0,#c81f49)}
-.pt.g{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff3c8 20%,#ffb52e 62%,transparent 72%)}
-.tapr{position:fixed;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;border:3px solid #f2a01b;box-shadow:0 0 18px rgba(255,180,50,.5);z-index:43;pointer-events:none;opacity:0}
+.halo{position:fixed;left:-60px;top:-60px;width:120px;height:120px;z-index:44;pointer-events:none;opacity:0;transition:opacity .25s}
+.halo i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,110,.55),rgba(255,178,58,.26) 34%,rgba(255,160,40,.08) 66%,transparent);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.halo:after{content:"";position:absolute;inset:36px;border-radius:50%;border:1.5px solid rgba(214,120,10,.75);box-shadow:0 0 10px rgba(255,190,80,.6),inset 0 0 8px rgba(255,190,80,.35);transform:scale(.55);opacity:.5;transition:transform .25s cubic-bezier(.2,.9,.3,1),opacity .2s}
+.halo.hot i{transform:scale(1.2)}.halo.hot:after{transform:scale(1);opacity:1}.halo.dn:after{transform:scale(.45)}
+.pt{position:fixed;left:-11px;top:-11px;width:22px;height:22px;z-index:43;pointer-events:none;opacity:0;background:center/contain no-repeat}
+.tapr{position:fixed;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(255,190,90,.9);background:radial-gradient(closest-side,rgba(255,200,100,.45),transparent);z-index:43;pointer-events:none;opacity:0}
 .skybs{display:flex;flex-wrap:wrap;gap:8px}
 /* ---------- phones: every screen fits from 320px up, and everything is easy to press ---------- */
 @media (max-width:819px){
@@ -1558,8 +1569,15 @@ const RM0=matchMedia("(prefers-reduced-motion:reduce)").matches;
    Everything is off under prefers-reduced-motion. */
 const FX=(()=>{
  const PET=["#d6284b","#b8173c","#ee5a7b","#e23f62"],GOLD=["#ffb020","#ffc94a","#ff8f1f"],pick=a=>a[Math.floor(Math.random()*a.length)],R=(a,b)=>a+Math.random()*(b-a),small=innerWidth<820;
- const petal=(c,p,al=1)=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(Math.cos(p.f)*.85+.15,1);c.globalAlpha=al;const s=p.s;
-  c.fillStyle=p.c;c.beginPath();c.moveTo(0,s);c.bezierCurveTo(s*.95,s*.35,s*.8,-s,s*.12,-s*.82);c.lineTo(0,-s*.6);c.lineTo(-s*.12,-s*.82);c.bezierCurveTo(-s*.8,-s,-s*.95,s*.35,0,s);c.fill();c.restore()};
+ /* each petal is painted once, with a pale throat, veins and a curled edge, and then stamped */
+ const SP={},sprite=col=>{if(SP[col])return SP[col];const c=document.createElement("canvas"),g=c.getContext("2d");c.width=c.height=72;g.translate(36,36);const s=33;
+  const path=()=>{g.beginPath();g.moveTo(0,s);g.bezierCurveTo(s*.42,s*.62,s*.98,s*.1,s*.74,-s*.52);g.bezierCurveTo(s*.6,-s*.92,s*.2,-s*.98,s*.05,-s*.78);g.bezierCurveTo(-s*.12,-s*1.02,-s*.62,-s*.88,-s*.76,-s*.46);g.bezierCurveTo(-s*.95,s*.12,-s*.4,s*.6,0,s)};
+  path();g.fillStyle=col;g.fill();g.save();g.clip();
+  let q=g.createLinearGradient(0,s,0,-s);q.addColorStop(0,"rgba(255,236,226,.75)");q.addColorStop(.3,"rgba(255,200,200,.18)");q.addColorStop(.7,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(70,0,20,.35)");g.fillStyle=q;g.fillRect(-s,-s,s*2,s*2);
+  q=g.createRadialGradient(-s*.28,-s*.3,2,-s*.1,-s*.1,s*1.1);q.addColorStop(0,"rgba(255,255,255,.5)");q.addColorStop(.45,"rgba(255,255,255,.06)");q.addColorStop(1,"rgba(60,0,20,.4)");g.fillStyle=q;g.fillRect(-s,-s,s*2,s*2);
+  g.strokeStyle="rgba(90,0,30,.2)";g.lineWidth=.9;for(const k of [-.62,-.34,-.1,.14,.38,.64]){g.beginPath();g.moveTo(0,s*.9);g.quadraticCurveTo(k*s*.7,s*.2,k*s,-s*.72);g.stroke()}
+  g.restore();return SP[col]=c};
+ const petal=(c,p,al=1)=>{const s=p.s*1.12;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(Math.cos(p.f)*.85+.15,1);c.globalAlpha=al;c.drawImage(sprite(p.c),-s,-s,s*2,s*2);c.restore()};
  let cv=null,cx=null,ps=[],raf=0,last=0,vw=0,vh=0;
  const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);vw=innerWidth;vh=innerHeight;cv.width=vw*d;cv.height=vh*d;cx.setTransform(d,0,0,d,0,0)};
  const tick=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;cx.clearRect(0,0,vw,vh);
@@ -1600,7 +1618,7 @@ const FX=(()=>{
    D.documentElement.animate({clipPath:[`circle(0 at ${pt[0]}px ${pt[1]}px)`,`circle(${rad}px at ${pt[0]}px ${pt[1]}px)`]},{duration:520,easing:"cubic-bezier(.45,0,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{});
   v.finished.catch(()=>{}).then(()=>{if(vt===v){vt=null;delete D.documentElement.dataset.vt}})};
  const clear=()=>{ps.length=0};
- return{burst,at,rain,fly,ambient,tilt,go,busy,clear}})();
+ return{burst,at,rain,fly,ambient,tilt,go,busy,clear,petalUrl:()=>PET.slice(0,3).map(c=>sprite(c).toDataURL())}})();
 /* ---------- the living background ----------
    Three layers drift with the mouse and the scroll, a tap on empty sky lights up a Magar Akkha letter, and the madal can be played.
    GSAP does the movement; it loads after the page, and without it (offline first visit, reduced motion) the scene just stands still. */
@@ -1679,25 +1697,24 @@ const WX=(()=>{
  const start=first=>{clearTimeout(tm);H.classList.toggle("skystill",mode==="still");rain(mode==="rain");if(mode==="auto"&&!RM0)later(shower,first?22:60)};
  const set=m=>{mode=m;try{localStorage.setItem(KEY,m)}catch(e){}start(false)};
  /* a slower machine keeps the big clouds and gives up the rest */
- const pace=()=>{if(document.hidden||RM0)return;const f=[];let l=0;const go=t=>{if(l)f.push(t-l);l=t;if(f.length<70)requestAnimationFrame(go);else{f.sort((a,b)=>a-b);if(f[35]>24)H.classList.add("lite")}};requestAnimationFrame(go)};
+ const pace=()=>{if(document.hidden||RM0)return;const f=[];let l=0;const go=t=>{if(l)f.push(t-l);l=t;if(f.length<70)requestAnimationFrame(go);else{f.sort((a,b)=>a-b);if(f[52]>28)H.classList.add("lite")}};requestAnimationFrame(go)};
  if(!H.classList.contains("site"))return{set,mode:()=>mode,toggle(){},label};
  const add=(c,where)=>{const e=document.createElement("div");e.className=c;where?SCENE.insertBefore(e,where):SCENE.appendChild(e);return e},l2=SCENE.querySelector(".l2");
- const star=add("fst",l2);["cl c","cl a","cl d","cl b"].forEach(c=>add(c,l2));add("dim");
- [[16,84],[47,93],[78,86]].forEach(([x,y],i)=>{const e=add("drop");e.style.cssText=`left:${x}%;top:${y}%;animation-delay:-${(i*.37).toFixed(2)}s`});add("rain");
- const fall=()=>{setTimeout(fall,3200+Math.random()*4200);
+ add("tw t1",l2);const star=add("fst",l2);["cl c","fog","cl a","cl b"].forEach(c=>add(c,l2));add("shade",SCENE.querySelector(".l3"));l2.innerHTML="<b></b>";add("dim");add("rain");
+ const fall=()=>{setTimeout(fall,4200+Math.random()*5200);
   if(document.hidden||wet||mode==="still"||!isNight()||H.dataset.sc==="lesson"||!star.animate)return;
   /* on the home screen the open sky is the middle column */
   const m=H.dataset.sc==="home"&&document.querySelector(".dl-main"),r=m?m.getBoundingClientRect():{left:0,width:innerWidth},z=innerWidth/SCENE.offsetWidth||1;
-  const left=Math.random()<.5,x=(r.left+r.width*(left?.62+Math.random()*.36:.02+Math.random()*.4))/z,y=innerHeight/z*(.07+Math.random()*.16),a=left?152+Math.random()*12:16+Math.random()*12,far=(260+Math.random()*220)/z,w=star.offsetWidth;
+  const left=Math.random()<.5,x=(r.left+r.width*(left?.62+Math.random()*.36:.02+Math.random()*.4))/z,y=innerHeight/z*(.07+Math.random()*.16),a=left?152+Math.random()*12:16+Math.random()*12,far=(380+Math.random()*300)/z,br=.55+Math.random()*.45,w=star.offsetWidth;
   const at=(d,s)=>`translate(${x-w}px,${y}px) rotate(${a}deg) translateX(${d}px) scaleX(${s})`;
-  star.animate([{transform:at(0,.1),opacity:0},{transform:at(far*.3,1),opacity:1,offset:.25},{transform:at(far*.8,1),opacity:1,offset:.7},{transform:at(far,.3),opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.3,.1,.6,1)"})};
+  star.animate([{transform:at(0,.1),opacity:0},{transform:at(far*.3,1),opacity:br,offset:.22},{transform:at(far*.75,1),opacity:br*.85,offset:.62},{transform:at(far,.3),opacity:0}],{duration:620+Math.random()*380,easing:"cubic-bezier(.35,.1,.7,1)"})};
  if(!RM0){setTimeout(fall,2600);addEventListener("load",()=>setTimeout(pace,3500))}
  start(true);
  return{set,mode:()=>mode,label,toggle(){if(mode==="still")set("auto");clearTimeout(tm);if(wet){rain(false);if(mode==="rain")set("clear");else if(mode==="auto")later(shower,150)}else shower(40)}}})();
 if(!RM0&&document.documentElement.classList.contains("site")&&document.body.animate){
  const H=document.documentElement,mk=c=>{const e=document.createElement("div");e.className=c;e.setAttribute("aria-hidden","true");H.appendChild(e);return e};
  const calm=()=>H.dataset.sc==="lesson"||H.classList.contains("skystill"),HOT="a,button,[role=button],label,select,summary,.skyl";
- const pool=[];let pi=0;const petal=(x,y,vx,vy)=>{const e=pool[pi]||(pool[pi]=mk(pi%3===2?"pt g":"pt"));pi=(pi+1)%18;
+ let art=null;const pool=[];let pi=0;const petal=(x,y,vx,vy)=>{art=art||FX.petalUrl();const e=pool[pi]||(pool[pi]=mk("pt"),pool[pi].style.backgroundImage=`url(${art[pi%3]})`,pool[pi]);pi=(pi+1)%18;
   const R=(a,b)=>a+Math.random()*(b-a),dx=vx+R(-30,30),dy=vy+R(10,50),a=R(0,360),s=R(.7,1.25);
   e.animate([{transform:`translate(${x}px,${y}px) rotate(${a}deg) scale(.3)`,opacity:0},{transform:`translate(${x+dx*.35}px,${y+dy*.2}px) rotate(${a+80}deg) scale(${s})`,opacity:1,offset:.2},{transform:`translate(${x+dx}px,${y+dy+46}px) rotate(${a+R(160,320)}deg) scale(${s*.7})`,opacity:0}],{duration:R(900,1500),easing:"cubic-bezier(.2,.6,.5,1)"})};
  const splash=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random();petal(x,y,Math.cos(a)*64,Math.sin(a)*52-34)}};
