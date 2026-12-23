@@ -1311,6 +1311,39 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 @keyframes sheetUp{from{transform:translateY(60%)}}
 @media (prefers-reduced-motion:reduce){.vspot:after{animation:none;opacity:.9}.vspot.got:after{opacity:0}.vtag,.vcard.in>*,.won svg,.jlv .f,.rewc,.sheet.more .sheetp,.vspot.no{animation:none}.vin{transition:none}}
 @media (prefers-reduced-transparency:reduce){.site .subm *{background-image:none!important}.site .subm :is(.trbox,.tchip,.sent,.ldet,.tfq,.inp,.deck,.cc,.ccard,.advc,.w,.card,.tile,.lt,.hw,.dia button,.btn.ghost){background-color:var(--card)}}
+/* ===== Word list (2026-12-14): वर्णमाला A to Z order, letter bar, search, voice + fix buttons on every word ===== */
+.wltools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.wltools .inp{flex:1 1 220px;min-width:0;margin:0}
+.seg{display:inline-flex;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:none;background:none;font:800 15px Nunito,Mukta,sans-serif;color:var(--soft);padding:7px 14px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--greend)}
+.azbar{position:sticky;top:var(--azt,0px);z-index:6;display:flex;flex-wrap:wrap;gap:3px;padding:7px;margin:0 0 6px;border-radius:16px;background:color-mix(in srgb,var(--card) 86%,transparent);border:2px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.azbar a,.azbar span{min-width:32px;height:34px;padding:0 3px;display:grid;place-items:center;border-radius:10px;font:700 19px/1 Mukta,sans-serif;text-decoration:none}
+.azbar a{color:var(--greend);background:var(--green2)}
+.azbar a:hover,.azbar a:focus-visible{background:var(--green);color:#fff}
+.azbar span{color:var(--soft);opacity:.45}
+.azsec{scroll-margin-top:64px}
+@media (max-width:819px){.azbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:14px;padding:6px}.azbar::-webkit-scrollbar{display:none}.azbar a,.azbar span{flex:none}.azbar span{display:none}}
+#wlbody .w[hidden],#wlbody .azsec[hidden],#wlnone[hidden]{display:none!important}
+.azh{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font-size:22px}
+.azh b{font:800 30px/1.1 Mukta,Nunito,sans-serif}
+.azh small{font:600 14px Nunito,sans-serif;color:var(--soft)}
+.w .wd{font:700 21px/1.2 Mukta,sans-serif}
+.azsec .wl1{flex-wrap:nowrap}.azsec .wl1 b{min-width:0}
+.w .wr{font-weight:600;color:var(--soft);margin-left:4px}
+.wsrc{margin-left:8px;font-size:12px}
+.wact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.wbtn{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Mukta,Nunito,sans-serif;padding:3px 11px;border-radius:99px;cursor:pointer;text-decoration:none}
+.wbtn svg{width:16px;height:16px;flex:none}
+.wbtn[data-aud]{color:var(--greend);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.wbtn:hover{border-color:var(--green)}
+.wact .fixb{margin:0;text-decoration:none}
+@media (min-width:820px){
+ .site .azsec .words{grid-template-columns:1fr;gap:6px}
+ .site .azsec .w{grid-template-columns:minmax(210px,1fr) minmax(0,1.6fr) auto;column-gap:14px}
+ .site .azsec .wl1{grid-column:1;grid-row:1}.site .azsec .wl2{grid-column:2;grid-row:1}.site .azsec .wact{grid-column:3;grid-row:1/span 2;align-self:center}
+ .site .azsec .w>.tag{grid-column:1;grid-row:2;justify-self:start}
+}
 </style>
 
 <div class="stage"><div class="phone" id="phone">
@@ -2037,7 +2070,11 @@ DHUT.push(
  {id:"u31",title:"Grandparents & children",np:"हजुरबा, हजुरआमा र छोराछोरी",desc:"Grandfather, grandmother, elder brother, son, daughter, friend",npd:"हजुरबुबा, हजुरआमा, दाजु, छोरा, छोरी, साथी",words:pickW("baje","bajyai","dajai","lenja-mija","mahaja-mija","jako","lapha")},
  {id:"u32",title:"Husband, wife & in-laws",np:"श्रीमान्, श्रीमती र नातेदार",desc:"Husband, wife, son-in-law, daughter-in-law, nephew",npd:"श्रीमान्, श्रीमती, ज्वाइँ, बुहारी, भान्जा",words:pickW("budi-lenja","budi","jwai","buhari","bhanja","bhanji")},
  {id:"u33",title:"Uncles & aunts",np:"मामा, काका र फुपू",desc:"Mama, maiju, phupu, phupaju, jetha buba, kaka",npd:"मामा, माइजू, फुपू, फुपाजु, जेठा बुबा, काका",words:pickW("mama","guma","nini","niba","jetha-boi","kaka")});
-const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2,...FAM,...FAM_ALT].filter((w,i,a)=>a.indexOf(w)===i);
+/* Added 2026-12-14 from the person's "Western Magar Dictionary" transcription (Devanagari + English + Nepali as printed; romanization by Claude).
+   Only entries that were clearly readable and not already in the app. Draft: needs native speaker review. */
+const WMD=[["sen-sen","sometimes","कहिले-काँही","सेन-सेन"],["sepke","be thin","पातलो हुनु","सेप्के"],["selota lhung","pestle","लोहोरो","सेलओटा ल्हुङ"],["seheke","be nice, be good","राम्रो हुनु","सेहेके"],["sok","worry","चिन्ता","सोक"],["soke","to awake, get up","उठ्नु","सोके"],["sokke","to swell","सुन्निनु","सोक्के"],["sonhke","be thirsty","तिर्खा लाग्नु","सोन्ह्के"],["sora","dry (non-paddy) field, garden","बारी","सोरा"],["sojhke","to fry","झान्नु","सोझ्के"],["syake","to bear fruit","फल्नु","स्याके"],["syatke","to seize, snatch","खोस्नु","स्याट्के"],["syari","dried meat","सुकुटी","स्यारी"],["syaske","to graze","चर्नु","स्यास्के"],["hatung","and, then","अनि","हटुङ"],["laing ghali","villager","गाउँले","लाइङ् घाली"],["lajjha","cord, rope","डोरी","लाज्झा"],["lawat","leech","बनको जुका","लावट"],["lahake","to stick","टाँसिनु","लाहाके"],["liptrim","downwards","तल तिर","लीप्ट्रीम"],["lihke","be heavy","गरुङ्गो हुनु","लीह्के"],["lumhke","be sold","बिक्री हुनु","लुम्ह्के"],["lekha","like","जस्तो","लेखा"],["lokke","to mistakenly think","गल्ती लाग्नु","लोक्के"],["lotke","be long","लामो हुनु","लोट्के"],["lorrkya","handsome young man","रूपरंगले भरिपूर्ण भएको जवान केटो","लोर्र्क्या"],["lorrkyasta","older man who looks well for his age","उमेरले बुढो तर जवान देखिने केटो मान्छे","लोर्र्क्यास्टा"],["loh","far","टाढा","लोह"],["melke","to swallow","निल्नु","मेल्के"],["mellha","himself, herself","आफू / आफैं","मेल्ल्हा"],["mehke","to wash face","मुख धुनु","मेह्के"],["maun","honey","मह","मौँ"],["mong","mother","आमा","मोङ"],["mokhara","muzzle","मोहोला","मोखरा"],["mocha","banana","केरा","मोचा"],["moralyang","empty","खाली","मोरल्यङ"],["molhke","mix together / apply ointment","मिसिनु / दल्नु","मोल्ह्के"],["myangke","to taste","चाख्नु","म्याङ्के"],["mha","sore, wound","घाउ","म्हा"],["mhak","bottom","तल","म्हाक"],["mhakch","bottom, lower","तल्लो","म्हाक्च"],["mhaike","to feel dizzy","रिङ्गटा लाग्नु","म्हाइके"],["mhatke","to get lost","हराउनु","म्हाट्के"],["mhar","ant","कमिला","म्हार"],["mhining","already, earlier","अघि","म्हीनीङ"],["mhinke","be cooked","पाक्नु","म्हीन्के"],["suhuke","to touch, feel","छाम्नु","सुहुके"],["sen","when","कहिले","सेन"],["senangsen","always","सधैं","सेनङसेन"],["hoti","that","त्यो","होटी"],["hoting","from there","त्यहाँबाट","होटीङ"],["hotoro","thereabouts","त्यहाँतिर","होटोरो"],["hoyoke","to shake","हल्लिनु / काम्नु","होयोके"],["holak","there (over there)","उता","होलाक"],["holang","there","त्यहाँ","होलाङ"],["hosekung","their","उनीहरूको","होसेकुङ"],["hoseko","they","उहाँहरू / उनीहरू","होसेको"],["hosekoi","they (doing an action)","उहाँहरूले / उनीहरूले","होसेकोइ"],["hohkung","his, her","उहाँको","होहकुङ"],["hohko","he, she (respectful)","उहाँ","होहको"],["hake","to hang up on something, get hooked on something","अड्किनु","हाके"],["hatke","to boil","उम्लिनु","हाट्के"],["handa","clay pot","हाँडी","हाँडा"],["hada bajai","grandmother","बज्यै","हाडा बजै"],["hada bajyu","grandfather","बाजे","हाडा बाज्यु"],["han","beer","जाँड","हान"],["hiyo","of what","केको","हीयो"],["hir","anything","जे पनि","हीर"],["hil","leg","खुट्टा","हील"],["hilke","to count","गन्नु","हील्के"],["hunk","bamboo","बाँस","हुँक"],["hut","hand","हात","हुट"],["hutke","to pull out","उखाल्नु","हुट्के"],["hunda","since","देखि","हुँडा"],["hudik","that much","उति","हुडीक"],["hupke","to cover","छोप्नु","हुप्के"],["hulke","to collapse, fall down","भत्किनु","हुल्के"],["hela","hatred","हेला","हेला"],["hoche","he, she (doing an action)","उसले","होचे"],["hota","that way, so","त्यसरी","होटा"]];
+const WMDS=new Set(WMD);
+const DICT=[...DHUT.flatMap(u=>u.words),...EXTRA,...EXTRA2,...FAM,...FAM_ALT,...WMD].filter((w,i,a)=>a.indexOf(w)===i);
 const isVerb=w=>/नु$/.test(w[2].split(" / ")[0]);
 const vars=t=>t.split(/\s*\/\s*|,\s*/).map(x=>x.replace(/\(.*?\)/g,"").replace(/^to /,"").trim().toLowerCase()).filter(Boolean);
 const IDX={ne:new Map(),en:new Map(),mg:new Map()};
@@ -2135,7 +2172,7 @@ function translator(){
    suggestions/<viewer id>  {items:[...]}   each contributor's own suggestions (only editors read them all)
    words/<suggestion id>    approved words and fixes, read by everyone and merged into the dictionary */
 let DB=null,USER=null,UID=null,ADMIN=false,QUEUE=[],LIVE_IDS=new Set();
-const findW=r=>{if(!r)return;if(r.startsWith("k:")){r=r.slice(2);return KHAM.flatMap(u=>u.words).find(w=>w[0]===r)}return DICT.find(w=>w[0]===r)};
+const findW=r=>{if(!r)return;let d=null;if(r.includes("@"))[r,d]=r.split("@");if(r.startsWith("k:")){r=r.slice(2);return KHAM.flatMap(u=>u.words).find(w=>w[0]===r&&(!d||w[3]===d))}return DICT.find(w=>w[0]===r&&(!d||w[3]===d))||DICT.find(w=>w[0]===r)};
 function applyLive(list){
  list.forEach(e=>{if(!e)return;
   if(e.kind==="audio"){const u=typeof e.file==="string"&&/^[\w-]{10,}$/.test(e.file)&&CONTRIB_URL?"gas:"+e.file:safeUrl(e.audio);if(u&&typeof e.dev==="string"&&e.dev)AUDIO[e.dev]=u;LIVE_IDS.add(e.id);return}
@@ -2225,15 +2262,51 @@ function review(){
  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>decide(b.dataset.ok,true,b));
  document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>decide(b.dataset.no,false,b));
 }
+/* Word list: every word in Nepali वर्णमाला order (अ आ इ … क ख ग … ह) with a letter bar and search, or grouped by lesson.
+   Each row: listen, "Add your voice" (record) and "Suggest a fix" (both go to the suggestion inbox). */
+const VW="अआइईउऊऋएऐओऔ",VC="कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह",VM="ािीुूृेैोौ";
+const vkey=d=>{const c=[...String(d||"").normalize("NFC").replace(/[़]/g,"")],k=[];
+ for(let i=0;i<c.length;i++){const ch=c[i];let v=VW.indexOf(ch);if(v>=0){k.push(1+v,0);continue}v=VC.indexOf(ch);
+  if(v>=0){const n=c[i+1];let m=2;if(n==="्"){m=14;i++}else if(n&&VM.includes(n)){m=3+VM.indexOf(n);i++}k.push(20+v,m);continue}
+  if(/[ंँ]/.test(ch)){k.push(0.5);continue}}return k};
+const vcmp=(a,b)=>{const x=a._k||(a._k=vkey(a[3])),y=b._k||(b._k=vkey(b[3]));for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]??-1)-(y[i]??-1);if(d)return d}return a[0].localeCompare(b[0])};
+const vhead=d=>{const c=String(d||"").normalize("NFC").replace(/^[^ऀ-ॿ]+/,"")[0]||"";return VW.includes(c)||VC.includes(c)?c:"#"};
+let WLMODE="az";
 function wordList(){
  top0();
+ const kham=S.dialect==="kham",note=`<p class="small">${kham?"Magar Kham":"Magar Dhut"} · ${T("Devanagari, romanized, then the meaning. Every word is marked","देवनागरी, रोमन, अनि अर्थ। मातृभाषीले नजाँचेसम्म हरेक शब्दमा")} <span class="tag">${T("needs review","जाँच बाँकी")}</span> ${T("until a native speaker confirms it. Tap the speaker to listen, “Add your voice” to record how you say it, or “Suggest a fix” if something is wrong.","लेखिएको छ। सुन्न स्पिकर थिच्नुहोस्, आफ्नो उच्चारण रेकर्ड गर्न “आफ्नो आवाज थप्नुहोस्”, गलत भए “सुधार सुझाउनुहोस्”।")}</p>`;
+ const all=(kham?KHAM.flatMap(u=>u.words):DICT).filter((w,i,a)=>w&&w[3]&&a.indexOf(w)===i);
+ const dup=new Set(all.map(w=>w[0]).filter((r,i,a)=>a.indexOf(r)!==i));
+ const key=w=>esc(wkey(w)+(dup.has(w[0])?"@"+w[3]:""));
+ const row=w=>`<div class="w" data-q="${esc([w[0],w[1],w[2],w[3]].join(" ").toLowerCase())}"><div class="wl1"><b><span class="wd" lang="ne">${esc(w[3])}</span> <span class="wr">${esc(w[0])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np" lang="ne">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${WMDS.has(w)?`<span class="chip wsrc" title="Western Magar Dictionary (added 14 Dec 2026)">${T("dictionary","शब्दकोश")}</span>`:""}</div>
+  <div class="wact"><button class="wbtn" data-aud="${key(w)}">${MIC}${T("Add your voice","आफ्नो आवाज")}</button><button class="wbtn fixb" data-fix="${key(w)}">${PEN}${T("Suggest a fix","सुधार सुझाउनुहोस्")}</button></div></div>`;
+ let body;
+ if(WLMODE==="az"){
+  const sorted=all.slice().sort(vcmp),groups=[];sorted.forEach(w=>{const h=vhead(w[3]);const g=groups[groups.length-1];if(g&&g[0]===h)g[1].push(w);else groups.push([h,[w]])});
+  const has=new Set(groups.map(g=>g[0]));
+  body=`<nav class="azbar" aria-label="${T("Jump to a letter","अक्षरमा जानुहोस्")}">${[...VW,...VC].map(l=>has.has(l)?`<a href="#az-${l}" data-az="${l}" lang="ne">${l}</a>`:`<span aria-hidden="true" lang="ne">${l}</span>`).join("")}</nav>
+  ${groups.map(([h,ws])=>`<section class="azsec" id="az-${h}"><h2 class="azh"><b lang="ne">${h}</b><small>${NUM(ws.length)} ${T(ws.length===1?"word":"words","शब्द")}</small></h2><div class="words">${ws.map(row).join("")}</div></section>`).join("")}`;
+ }else body=COURSE.map((u,i)=>`<section class="azsec"><h2 class="azh"><b>${NUM(i+1)}. ${esc(T(u.title,u.np))}</b><small>${NUM(u.words.length)} ${T("words","शब्द")}</small></h2><div class="words">${u.words.map(row).join("")}</div></section>`).join("")+(kham?"":`<section class="azsec"><h2 class="azh"><b>${T("More words (Dhut dictionary)","थप शब्द (ढुट शब्दकोश)")}</b></h2><div class="words">${[...EXTRA,...EXTRA2,...WMD].map(row).join("")}</div></section>`);
  $("app").innerHTML=`<header class="top"><button class="x" id="back" aria-label="Back">${I.x}</button><span class="brand">${T("Word list","शब्दसूची")}</span>${NAV("list")}</header>
- <p class="small">${S.dialect==="kham"?"Magar Kham":"Magar Dhut"} · romanized · Nepali gloss. All marked <span class="tag">needs review</span> until a native speaker confirms them.</p>
- ${COURSE.map((u,i)=>`<h2 style="font-size:24px;margin:18px 0 8px">${NUM(i+1)}. ${esc(T(u.title,u.np))}</h2><div class="words">${u.words.map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>`).join("")}
- <h2 style="font-size:24px;margin:18px 0 8px">${T("More words (Dhut dictionary)","थप शब्द (ढुट शब्दकोश)")}</h2><div class="words">${[...EXTRA,...EXTRA2].map(w=>`<div class="w"><div class="wl1"><b>${esc(w[0])} <span class="wd">${esc(w[3])}</span></b>${spk(w[3],"mg","sm")}</div><span class="tag">${T("needs review","जाँच बाँकी")}</span><div class="wl2"><span>${esc(w[1])}</span>${spk(w[1],"en","sm")}<span class="np">${esc(w[2])}</span>${spk(w[2],"ne","sm")}${fixBtn(w)}${audBtn(w)}</div></div>`).join("")}</div>
- <p class="small" style="margin-bottom:40px">Sources: community word lists (laphaclub.blogspot.com, laanghali.blogspot.com); Grunow-Hårsta 2011, Adjectives and adjectivals in Magar, Himalayan Linguistics; ASJP Database and Chan, Numeral Systems of the World’s Languages, via Lexibank (CC BY 4.0); Nepali Wikipedia, मगर भाषा (CC BY-SA 4.0); D. K. Magar, A Semantic Analysis of English and Magar Verbs (TU thesis). Numbers 6 to 10 follow the western (Syangja) set; eastern Dhut uses the Nepali numbers.</p>`;
+ ${note}
+ <div class="wltools"><div class="seg" role="group" aria-label="${T("Order","क्रम")}"><button data-wlm="az" aria-pressed="${WLMODE==="az"}"><span lang="ne">क ख ग</span> ${T("A to Z","वर्णमाला क्रम")}</button><button data-wlm="unit" aria-pressed="${WLMODE==="unit"}">${T("By lesson","पाठ अनुसार")}</button></div>
+  <input id="wlq" class="inp" type="search" placeholder="${T("Search Magar, Nepali or English","मगर, नेपाली वा अङ्ग्रेजीमा खोज्नुहोस्")}" aria-label="${T("Search words","शब्द खोज्नुहोस्")}" autocomplete="off"><span class="small" id="wln" aria-live="polite">${NUM(all.length)} ${T("words","शब्द")}</span></div>
+ <div id="wlbody">${body}</div><p class="small" id="wlnone" hidden>${T("No word matches. You can add it:","कुनै शब्द मिलेन। तपाईं थप्न सक्नुहुन्छ:")} <button class="fixb" data-add="" data-adddir="mg2ne">${T("Add a new word","नयाँ शब्द थप्नुहोस्")}</button></p>
+ <p class="small" style="margin-bottom:40px">Sources: community word lists (laphaclub.blogspot.com, laanghali.blogspot.com); Grunow-Hårsta 2011, Adjectives and adjectivals in Magar, Himalayan Linguistics; ASJP Database and Chan, Numeral Systems of the World’s Languages, via Lexibank (CC BY 4.0); Nepali Wikipedia, मगर भाषा (CC BY-SA 4.0); D. K. Magar, A Semantic Analysis of English and Magar Verbs (TU thesis); Western Magar Dictionary (entries marked “dictionary”, from a transcription supplied by a contributor). Numbers 6 to 10 follow the western (Syangja) set; eastern Dhut uses the Nepali numbers.</p>`;
  $("back").onclick=home;
+ document.querySelectorAll("[data-wlm]").forEach(b=>b.onclick=()=>{WLMODE=b.dataset.wlm;wordList()});
+ document.querySelectorAll("[data-az]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById("az-"+a.dataset.az);if(!t)return;
+  let sc=t.parentElement;while(sc&&sc!==document.body&&!(/(auto|scroll)/.test(getComputedStyle(sc).overflowY)&&sc.scrollHeight>sc.clientHeight))sc=sc.parentElement;
+  const root=!sc||sc===document.body,box=root?document.scrollingElement:sc,bar=document.querySelector(".azbar"),off=(bar?bar.offsetHeight+(parseFloat(bar.style.getPropertyValue("--azt"))||0):0)+12;
+  box.scrollTo({top:t.getBoundingClientRect().top-(root?0:box.getBoundingClientRect().top)+box.scrollTop-off,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+ {const hd=[...document.querySelectorAll("header.top")].find(h=>h.offsetHeight&&getComputedStyle(h).position==="sticky"),bar=document.querySelector(".azbar");if(bar)bar.style.setProperty("--azt",(hd?hd.offsetHeight:0)+"px")}
+ const q=$("wlq");q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll("#wlbody .w").forEach(r=>{const on=!v||r.dataset.q.includes(v);r.hidden=!on;if(on)n++});
+  document.querySelectorAll("#wlbody .azsec").forEach(s=>{const k=s.querySelectorAll(".w:not([hidden])").length,sm=s.querySelector(".azh small");s.hidden=!k;if(sm)sm.textContent=`${NUM(k)} ${T(k===1?"word":"words","शब्द")}`});
+  $("wln").textContent=`${NUM(n)} ${T("words","शब्द")}`;$("wlnone").hidden=n>0;const ad=$("wlnone").querySelector("[data-add]");if(ad)ad.dataset.add=q.value.trim()};
 }
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 17.5V20h2.5L17 9.5 14.5 7zM19.7 6.8a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0L16 5.5 18.5 8z"/></svg>';
 
 /* ---------- lesson builder ---------- */
 function buildSteps(words,pool,review,hard){
