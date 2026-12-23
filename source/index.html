@@ -1099,9 +1099,9 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 #scene .l3{clip-path:inset(60% 0 0 70%)}
 @media (max-aspect-ratio:19/10){#scene .l2{clip-path:inset(20% 0 0 0)}}
 /* a warm light that follows the mouse: dawn by day, a lantern by night */
-#scene .lamp{inset:auto;left:-320px;top:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(255,196,92,var(--la)),transparent 68%);--la:.34;opacity:0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scene .lamp{--la:.2}}
-:root[data-theme=dark] #scene .lamp{--la:.2}
+#scene .lamp{inset:auto;left:-320px;top:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(255,196,92,var(--la)),transparent 68%);--la:.5;opacity:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scene .lamp{--la:.36}}
+:root[data-theme=dark] #scene .lamp{--la:.36}
 /* the scene has houses and flowers now, so the see-through side panels are a little fuller */
 :root{--pane:rgba(255,255,255,.86)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pane:rgba(11,22,24,.84)}}
@@ -1168,6 +1168,79 @@ h1,h2,h3,.disp,.brand{font-family:Nunito,Mukta,system-ui,sans-serif;font-weight:
 #tabbar.tabbar,.site .tabbar{background:color-mix(in srgb,var(--card) 97%,transparent)!important}
 .site .skyb{background:var(--glass);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 14px -6px rgba(0,20,12,.4)}
 @media (max-width:819px){.site .wl-stats:before{display:none}}
+/* ---------- weather ----------
+   Clouds drift behind the village, a star falls now and then in the night version, and a shower passes. Everything here moves with
+   transform and opacity only, so the browser never has to redraw the pictures. */
+#scene .cl{position:absolute;left:0;aspect-ratio:720/302;background:center/100% 100% no-repeat;will-change:transform;animation:drift linear infinite}
+@keyframes drift{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(100vw,0,0)}}
+#scene .cl.a{width:clamp(250px,34vw,620px);top:3%;animation-duration:80s;animation-delay:-34s}
+#scene .cl.b{width:clamp(190px,25vw,460px);top:17%;animation-duration:58s;animation-delay:-47s}
+#scene .cl.c{width:clamp(170px,21vw,390px);top:9%;animation-duration:104s;animation-delay:-81s}
+#scene .cl.d{width:clamp(130px,15vw,280px);top:27%;animation-duration:70s;animation-delay:-14s;opacity:.85}
+:root{--cla:url("media/v-cloud-a-light.webp");--clb:url("media/v-cloud-b-light.webp");--clc:url("media/v-cloud-c-light.webp");--wet:#5d7080;--wo:.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cla:url("media/v-cloud-a-dark.webp");--clb:url("media/v-cloud-b-dark.webp");--clc:url("media/v-cloud-c-dark.webp");--wet:#0a1420;--wo:.38}}
+:root[data-theme=dark]{--cla:url("media/v-cloud-a-dark.webp");--clb:url("media/v-cloud-b-dark.webp");--clc:url("media/v-cloud-c-dark.webp");--wet:#0a1420;--wo:.38}
+#scene .cl.a{background-image:var(--cla)}#scene :is(.cl.b,.cl.d){background-image:var(--clb)}#scene .cl.c{background-image:var(--clc)}
+#scene .fst{position:absolute;left:0;top:0;width:clamp(120px,15vw,240px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(190,215,255,.55) 60%,#fff);transform-origin:100% 50%;opacity:0}
+#scene .fst:after{content:"";position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff 18%,rgba(200,222,255,.55) 36%,transparent 70%)}
+#scene .dim{position:absolute;inset:0;background:var(--wet);opacity:0;transition:opacity 2.5s}
+#scene .rain{position:absolute;inset:-400px 0 0;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}
+#scene .rain:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='400'%3E%3Cg stroke='%23f2f8ff' stroke-opacity='.8' stroke-linecap='round' fill='none'%3E%3Cpath d='M29 54l-6.4 53' stroke-width='1.7'/%3E%3Cpath d='M166 247l-8.3 69' stroke-width='1.7'/%3E%3Cpath d='M277 36l-6.0 50' stroke-width='1.7'/%3E%3Cpath d='M22 283l-5.5 46' stroke-width='1.7'/%3E%3Cpath d='M131 115l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M293 186l-7.4 62' stroke-width='1.7'/%3E%3Cpath d='M401 56l-6.5 54' stroke-width='1.7'/%3E%3Cpath d='M128 15l-6.5 54' stroke-width='1.7'/%3E%3Cpath d='M262 141l-7.9 66' stroke-width='1.7'/%3E%3Cpath d='M387 160l-6.2 52' stroke-width='1.7'/%3E%3Cpath d='M142 192l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M271 174l-5.8 48' stroke-width='1.7'/%3E%3Cpath d='M388 261l-8.0 67' stroke-width='1.7'/%3E%3Cpath d='M100 128l-6.4 53' stroke-width='1.7'/%3E%3Cpath d='M237 47l-7.3 61' stroke-width='1.7'/%3E%3Cpath d='M370 5l-7.6 63' stroke-width='1.7'/%3E%3Cpath d='M112 161l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M239 101l-8.4 70' stroke-width='1.7'/%3E%3Cpath d='M365 308l-7.1 59' stroke-width='1.7'/%3E%3Cpath d='M90 233l-6.6 55' stroke-width='1.7'/%3E%3Cpath d='M208 158l-3.1 26' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M327 43l-3.4 28' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M79 322l-2.9 24' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M214 275l-3.4 28' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M342 360l-4.1 34' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M46 346l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M172 213l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M339 325l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M41 96l-3.7 31' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M182 303l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M326 287l-3.5 29' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M31 53l-3.2 27' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M156 144l-2.9 24' stroke-width='1.1' opacity='.6'/%3E%3Cpath d='M310 317l-4.3 36' stroke-width='1.1' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");will-change:transform;animation:fall .5s linear infinite paused}
+@keyframes fall{to{transform:translate3d(0,400px,0)}}
+#scene .drop{position:absolute;width:46px;height:15px;border-radius:50%;border:1.5px solid rgba(240,248,255,.85);opacity:0;visibility:hidden}
+@keyframes ring{0%{transform:scale(.1);opacity:.9}70%,to{transform:scale(1);opacity:0}}
+[data-wx=rain] #scene .dim{opacity:var(--wo)}
+[data-wx=rain] #scene .rain{opacity:.62;visibility:visible;transition:opacity 1.6s}[data-wx=rain] #scene .rain:before{animation-play-state:running}
+[data-wx=rain] #scene .drop{visibility:visible;animation:ring 1.1s ease-out infinite}
+/* the petals and the mouse light rest during a shower, which keeps the page smooth */
+[data-wx=rain] .petals{visibility:hidden}[data-wx=rain] #scene .lamp{display:none}
+/* lessons stay calm; "Still" in the settings and slower machines switch the extras off */
+[data-sc=lesson] #scene :is(.rain,.drop,.dim,.fst),.skystill #scene :is(.rain,.drop,.fst),.lite #scene :is(.drop,.cl.c,.cl.d){display:none}
+.skystill #scene .cl{animation-play-state:paused}.skystill .petals{display:none}
+@media (max-width:819px){#scene .cl.d{display:none}#scene .cl.a{top:9%}#scene .cl.b{top:22%}#scene .cl.c{top:33%}}
+@media (prefers-reduced-motion:reduce){#scene .cl{animation:none}#scene .cl.a{transform:translateX(6vw)}#scene .cl.b{transform:translateX(56vw)}#scene :is(.cl.c,.cl.d,.rain,.drop,.fst){display:none}}
+/* a warm ring follows the mouse, opens over anything that can be pressed, and petals blow off behind it */
+.halo{position:fixed;left:-28px;top:-28px;width:56px;height:56px;z-index:44;pointer-events:none;opacity:0;transition:opacity .25s}
+.halo i{position:absolute;inset:0;border-radius:50%;border:2.5px solid #f2a01b;background:radial-gradient(circle,rgba(255,186,60,.34),rgba(255,186,60,.08) 62%,transparent 72%);box-shadow:0 0 0 1px rgba(80,40,0,.22),0 0 22px 3px rgba(255,180,50,.45);transform:scale(.68);transition:transform .22s cubic-bezier(.3,1.5,.5,1),border-color .2s}
+.halo.hot i{transform:scale(1.12);border-color:#e23f62}.halo.dn i{transform:scale(.5)}
+.pt{position:fixed;left:-9px;top:-10px;width:18px;height:20px;z-index:43;pointer-events:none;opacity:0;border-radius:80% 20% 65% 35%/70% 30% 70% 30%;background:linear-gradient(140deg,#ff86a0,#c81f49)}
+.pt.g{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff3c8 20%,#ffb52e 62%,transparent 72%)}
+.tapr{position:fixed;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;border:3px solid #f2a01b;box-shadow:0 0 18px rgba(255,180,50,.5);z-index:43;pointer-events:none;opacity:0}
+.skybs{display:flex;flex-wrap:wrap;gap:8px}
+/* ---------- phones: every screen fits from 320px up, and everything is easy to press ---------- */
+@media (max-width:819px){
+ .site .skybs{justify-content:center}
+ .site .dia{gap:6px}.site .dia button{flex:1 1 auto;min-height:44px;padding:4px 9px}
+ .site .spk.sm,.site .fixb,.site .clr{position:relative}.site .spk.sm:after,.site .fixb:after,.site .clr:after{content:"";position:absolute;inset:-6px -4px}
+ .site .btn.sm{min-height:44px}
+ .site .sh{flex-wrap:wrap}
+}
+@media (max-width:480px){
+ .site .hero h1{font-size:clamp(21px,6.6vw,27px)}.site .hero h1 br{display:none}
+ .site .dl-main>.hero{padding:14px 16px}.site .hero .ring{width:74px;height:74px;flex:none}
+ .site .ubanner:not(.pgban){flex-wrap:wrap;gap:10px 12px;padding:14px 16px 16px}
+ .site .ubanner:not(.pgban)>div{flex:1 1 0;min-width:0}
+ .site .ubanner #cont{flex:1 0 100%}
+ .site .eyebrow{font-size:clamp(10.5px,3.1vw,13px);letter-spacing:.02em;white-space:nowrap}
+}
+@media (max-width:819px) and (max-height:700px){.site .wl-art{max-width:min(34vw,19svh)}.site .wl-sub{font-size:16px;line-height:1.45}}
+@media (max-width:480px){
+ .site .hub{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .hubc{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:5px;padding:12px;overflow-wrap:anywhere}.site .hubc .ic{grid-row:auto}
+}
+@media (max-width:345px){.site .dia{gap:5px}.site .dia button{padding:4px 5px;font-size:13.5px}}
+@media (max-width:819px){.site .vcard{min-height:64px;padding:10px 14px}.site .foot:not(.good):not(.wrong){background:color-mix(in srgb,var(--card) 97%,transparent)}}
+@media (min-width:820px) and (max-width:1000px){.site .dl-main{overflow-x:clip}.site .stop .lab{max-width:142px}}
+/* a phone held sideways */
+@media (max-height:500px){.site .hero h1{font-size:24px}.site .hero h1 br{display:none}}
+@media (min-width:560px) and (max-width:819px) and (max-height:500px){
+ .site .wl-hero{grid-template-columns:auto minmax(0,1fr);align-items:start;padding-top:18px;gap:20px}.site .wl-art{order:-1;max-width:none;width:44svh}.site .wl-h{font-size:36px}
+}
+@media (min-width:820px) and (max-height:500px){
+ .site .dl-nav{padding-top:10px}.site .dl-nav nav{gap:2px}.site .dl-nav button{padding:3px 10px;min-height:44px}.site .dl-nav button svg{width:34px;height:34px}
+ .site .wl-hero{align-items:start;min-height:0}.site .wl-tilt{max-width:min(100%,30vw,60svh)}
+ .site .wl-copy{padding:14px 20px;border-radius:22px;background:var(--glass)}.site .wl-copy:before{display:none}
+}
 .mdl{position:fixed;left:0;bottom:0;width:clamp(96px,11vw,168px);z-index:-1;pointer-events:none;display:none;overflow:visible}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mdl image{filter:brightness(.72) saturate(.85)}}
 :root[data-theme=dark] .mdl image{filter:brightness(.72) saturate(.85)}
@@ -1506,7 +1579,7 @@ const FX=(()=>{
  const ambient=(host)=>{if(RM0||!host)return;const c=document.createElement("canvas");c.className="petals";c.setAttribute("aria-hidden","true");host.prepend(c);const g=c.getContext("2d");
   let W=0,H=0,on=false,id=0,l=0,wind=0;const fit=()=>{const d=Math.min(devicePixelRatio||1,1.25);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};fit();
   const list=Array.from({length:small?9:20},()=>mk({x:R(0,W),y:R(0,H),vy:R(22,52),s:R(5,11),c:pick(PET),va:R(-1,1),vf:R(.6,2)}));
-  const fr=t=>{id=0;if(!c.isConnected){ro.disconnect();io.disconnect();return}if(!on)return;const dt=Math.min(.05,(t-l)/1000);l=t;g.clearRect(0,0,W,H);wind*=1-1.4*dt;
+  const fr=t=>{id=0;if(!c.isConnected){ro.disconnect();io.disconnect();return}if(!on)return;if(document.documentElement.dataset.wx==="rain"){l=t;setTimeout(()=>{if(!id)id=requestAnimationFrame(fr)},400);return}const dt=Math.min(.05,(t-l)/1000);l=t;g.clearRect(0,0,W,H);wind*=1-1.4*dt;
    for(const p of list){p.t+=dt;p.x+=(14+Math.sin(p.t*1.3+p.f0)*24+wind*p.s*.12)*dt;p.y+=(p.vy-Math.abs(wind)*.08)*dt;p.a+=(p.va+wind*.006)*dt;p.f+=p.vf*dt;if(p.y>H+14){p.y=-14;p.x=R(-40,W)}if(p.y<-30)p.y=-14;if(p.x>W+20)p.x=-18;if(p.x<-24)p.x=W+16;petal(g,p,.92)}
    id=requestAnimationFrame(fr)};
   const go=()=>{if(on&&!id){l=performance.now();id=requestAnimationFrame(fr)}};
@@ -1532,7 +1605,7 @@ const FX=(()=>{
    Three layers drift with the mouse and the scroll, a tap on empty sky lights up a Magar Akkha letter, and the madal can be played.
    GSAP does the movement; it loads after the page, and without it (offline first visit, reduced motion) the scene just stands still. */
 const SKY=(()=>{
- const L=[...SCENE.querySelectorAll(".l1,.l2,.l3")],lamp=SCENE.querySelector(".lamp"),D=[.016,.034,.062],CAP=[20,40,64],PX=[5,12,24],H=document.documentElement,site=H.classList.contains("site");
+ const L=[...SCENE.querySelectorAll(".l1,.l2,.l3")],lamp=SCENE.querySelector(".lamp"),D=[.016,.034,.062],CAP=[20,40,64],PX=[8,20,40],H=document.documentElement,site=H.classList.contains("site");
  let G=null,xs=[],ys=[],bag=[],mad=null,ac=null;
  /* whole pixels: half-pixel steps have to be redrawn and cost a third of the frames while scrolling */
  const sy=i=>-Math.round(Math.min(CAP[i],scrollY*D[i])),scroll=()=>L.forEach((e,i)=>ys[i]?ys[i](sy(i)):e.style.transform=`translate3d(0,${sy(i).toFixed(1)}px,0)`);
@@ -1576,7 +1649,7 @@ const SKY=(()=>{
  mad.innerHTML=`<ellipse cx="62" cy="72" rx="50" ry="6" fill="#000" opacity=".28"/><g class="mb"><image href="media/madal.webp" width="120" height="78"/><ellipse class="mr a" cx="18" cy="46" rx="14" ry="25" fill="none" stroke="#ffc24a" stroke-width="2" opacity="0"/><ellipse class="mr b" cx="113" cy="28" rx="8" ry="22" fill="none" stroke="#ffc24a" stroke-width="2" opacity="0"/></g>`;
  H.appendChild(mad);
  /* which screen is open decides whether the madal stands there; lessons stay quiet */
- const mark=()=>{const k=document.querySelector(".welcome .wl-hero")?"landing":document.querySelector("#hill")?"home":"";if(H.dataset.sc!==k)H.dataset.sc=k;if(k==="home"){const m=document.querySelector(".dl-nav");if(m)H.style.setProperty("--mx",m.getBoundingClientRect().right+"px")}};
+ const mark=()=>{const k=document.querySelector(".welcome .wl-hero")?"landing":document.querySelector("#hill")?"home":document.querySelector("#quit")?"lesson":"";if(H.dataset.sc!==k)H.dataset.sc=k;if(k==="home"){const m=document.querySelector(".dl-nav");if(m)H.style.setProperty("--mx",m.getBoundingClientRect().right+"px")}};
  new MutationObserver(mark).observe($("app"),{childList:true});addEventListener("resize",mark);setTimeout(mark);
  let dn=null;
  addEventListener("pointerdown",e=>{dn=e.isPrimary?[e.clientX,e.clientY,e.timeStamp]:null},{passive:true});
@@ -1592,6 +1665,56 @@ const SKY=(()=>{
   /* one letter lights up by itself on the front page, so people see the sky answers */
   setTimeout(()=>{if(H.dataset.sc==="landing"&&scrollY<40){const b=spot();if(b[0]>.9)letter(b[1],b[2])}},900)};document.head.appendChild(s)});
  return{scroll,show}})();
+/* ---------- weather and pointer ----------
+   auto: clouds always, falling stars in the night version, and a shower that passes every few minutes.
+   The choice (auto, rain, clear, still) is in the settings and is kept in this browser. */
+const isNight=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+const WX=(()=>{
+ const H=document.documentElement,KEY="jhorle-sky",MODES=["auto","rain","clear","still"];let mode="auto",tm=0,wet=false,seen=0;
+ try{const m=localStorage.getItem(KEY);if(MODES.includes(m))mode=m}catch(e){}
+ const label=()=>{const b=$("rainb");if(b)b.querySelector("span").innerHTML=wet?`Stop the rain <span lang="ne">पानी रोक्नुहोस्</span>`:`Make it rain <span lang="ne">पानी पार्नुहोस्</span>`};
+ const rain=on=>{wet=on&&!RM0;H.dataset.wx=wet?"rain":"clear";label();if(wet&&!seen++)setTimeout(pace,2500)};
+ const later=(fn,s)=>{clearTimeout(tm);tm=setTimeout(function go(){if(document.hidden)tm=setTimeout(go,4000);else fn()},s*1000)};
+ const shower=(s=24)=>{rain(true);later(()=>{rain(false);if(mode==="auto")later(shower,150+Math.random()*90)},s)};
+ const start=first=>{clearTimeout(tm);H.classList.toggle("skystill",mode==="still");rain(mode==="rain");if(mode==="auto"&&!RM0)later(shower,first?22:60)};
+ const set=m=>{mode=m;try{localStorage.setItem(KEY,m)}catch(e){}start(false)};
+ /* a slower machine keeps the big clouds and gives up the rest */
+ const pace=()=>{if(document.hidden||RM0)return;const f=[];let l=0;const go=t=>{if(l)f.push(t-l);l=t;if(f.length<70)requestAnimationFrame(go);else{f.sort((a,b)=>a-b);if(f[35]>24)H.classList.add("lite")}};requestAnimationFrame(go)};
+ if(!H.classList.contains("site"))return{set,mode:()=>mode,toggle(){},label};
+ const add=(c,where)=>{const e=document.createElement("div");e.className=c;where?SCENE.insertBefore(e,where):SCENE.appendChild(e);return e},l2=SCENE.querySelector(".l2");
+ const star=add("fst",l2);["cl c","cl a","cl d","cl b"].forEach(c=>add(c,l2));add("dim");
+ [[16,84],[47,93],[78,86]].forEach(([x,y],i)=>{const e=add("drop");e.style.cssText=`left:${x}%;top:${y}%;animation-delay:-${(i*.37).toFixed(2)}s`});add("rain");
+ const fall=()=>{setTimeout(fall,3200+Math.random()*4200);
+  if(document.hidden||wet||mode==="still"||!isNight()||H.dataset.sc==="lesson"||!star.animate)return;
+  /* on the home screen the open sky is the middle column */
+  const m=H.dataset.sc==="home"&&document.querySelector(".dl-main"),r=m?m.getBoundingClientRect():{left:0,width:innerWidth},z=innerWidth/SCENE.offsetWidth||1;
+  const left=Math.random()<.5,x=(r.left+r.width*(left?.62+Math.random()*.36:.02+Math.random()*.4))/z,y=innerHeight/z*(.07+Math.random()*.16),a=left?152+Math.random()*12:16+Math.random()*12,far=(260+Math.random()*220)/z,w=star.offsetWidth;
+  const at=(d,s)=>`translate(${x-w}px,${y}px) rotate(${a}deg) translateX(${d}px) scaleX(${s})`;
+  star.animate([{transform:at(0,.1),opacity:0},{transform:at(far*.3,1),opacity:1,offset:.25},{transform:at(far*.8,1),opacity:1,offset:.7},{transform:at(far,.3),opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.3,.1,.6,1)"})};
+ if(!RM0){setTimeout(fall,2600);addEventListener("load",()=>setTimeout(pace,3500))}
+ start(true);
+ return{set,mode:()=>mode,label,toggle(){if(mode==="still")set("auto");clearTimeout(tm);if(wet){rain(false);if(mode==="rain")set("clear");else if(mode==="auto")later(shower,150)}else shower(40)}}})();
+if(!RM0&&document.documentElement.classList.contains("site")&&document.body.animate){
+ const H=document.documentElement,mk=c=>{const e=document.createElement("div");e.className=c;e.setAttribute("aria-hidden","true");H.appendChild(e);return e};
+ const calm=()=>H.dataset.sc==="lesson"||H.classList.contains("skystill"),HOT="a,button,[role=button],label,select,summary,.skyl";
+ const pool=[];let pi=0;const petal=(x,y,vx,vy)=>{const e=pool[pi]||(pool[pi]=mk(pi%3===2?"pt g":"pt"));pi=(pi+1)%18;
+  const R=(a,b)=>a+Math.random()*(b-a),dx=vx+R(-30,30),dy=vy+R(10,50),a=R(0,360),s=R(.7,1.25);
+  e.animate([{transform:`translate(${x}px,${y}px) rotate(${a}deg) scale(.3)`,opacity:0},{transform:`translate(${x+dx*.35}px,${y+dy*.2}px) rotate(${a+80}deg) scale(${s})`,opacity:1,offset:.2},{transform:`translate(${x+dx}px,${y+dy+46}px) rotate(${a+R(160,320)}deg) scale(${s*.7})`,opacity:0}],{duration:R(900,1500),easing:"cubic-bezier(.2,.6,.5,1)"})};
+ const splash=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random();petal(x,y,Math.cos(a)*64,Math.sin(a)*52-34)}};
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const h=mk("halo");h.innerHTML="<i></i>";let x=0,y=0,cx=0,cy=0,id=0,on=false,px=0,py=0,go=0,hot=null;
+  const fr=()=>{cx+=(x-cx)*.24;cy+=(y-cy)*.24;h.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;id=Math.abs(x-cx)+Math.abs(y-cy)>.3?requestAnimationFrame(fr):0};
+  addEventListener("pointermove",e=>{if(e.pointerType==="touch"||!(e.clientX||e.clientY))return;x=e.clientX;y=e.clientY;
+   if(!on){on=true;cx=px=x;cy=py=y;h.style.opacity=1}
+   if(e.target!==hot){hot=e.target;h.classList.toggle("hot",!!(hot.closest&&hot.closest(HOT)));h.style.opacity=hot.closest&&hot.closest("input,textarea,canvas:not(.petals)")?0:1}
+   go+=Math.hypot(x-px,y-py);if(go>58){go=0;if(!calm())petal(x,y,(x-px)*-1.5,(y-py)*-.6)}px=x;py=y;
+   if(!id)id=requestAnimationFrame(fr)},{passive:true});
+  H.addEventListener("pointerleave",()=>{on=false;h.style.opacity=0});
+  addEventListener("pointerdown",()=>h.classList.add("dn"),{passive:true});addEventListener("pointerup",()=>h.classList.remove("dn"),{passive:true})}
+ let ring=null;
+ addEventListener("click",e=>{if(!e.isTrusted||!(e.clientX||e.clientY))return;const x=e.clientX,y=e.clientY;
+  if(e.pointerType==="touch"){ring=ring||mk("tapr");ring.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:.95},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:0}],{duration:480,easing:"ease-out"})}
+  if(!calm())splash(x,y,e.pointerType==="touch"?6:8)},{passive:true,capture:true})}
 if(!RM0){let tk=0,fs=null,fx=0,fy=0;
  const upd=()=>{tk=0;SKY.scroll();
   if(fs){const bg=fs.querySelector(".fr-bg"),row=fs.querySelector(".fr-row");if(bg)bg.style.transform=`translate3d(${(fx*-16).toFixed(1)}px,${(fy*-8).toFixed(1)}px,0) scale(1.06)`;if(row)row.style.transform=`translate3d(${(fx*9).toFixed(1)}px,0,0)`}};
@@ -1684,6 +1807,7 @@ const ICO={
  friends:SV('<circle class="i2" cx="7" cy="8.5" r="3.7"/><path class="i3" d="M3.2 7.2 3.9 3.7a1 1 0 0 1 1.2-.8l4.6.8a1 1 0 0 1 .8 1.1l-.2 2.4z"/><path class="i1" d="M1.5 19.3a5.5 5.5 0 0 1 11 0V21a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path class="i1" d="M12.9 9.8a4.3 4.3 0 0 1 8.6 0v4.4h-8.6z"/><circle class="i2" cx="17.2" cy="10.7" r="3.2"/><path class="i3l" d="M14.1 8.7q3.1-1.5 6.2 0"/><path class="i3" d="M13.8 22v-2.7a7 7 0 0 0-1-3.6 5 5 0 0 1 9.7 1.6V21a1 1 0 0 1-1 1z"/>'),
  mic:SV('<rect class="i2" x="8" y="2" width="8" height="13" rx="4"/><path class="i4" d="M8.5 6.5h3M8.5 9.7h3"/><path class="i1l w2" d="M4.7 11.5a7.3 7.3 0 0 0 14.6 0M12 18.8V21.5M8.5 21.5h7"/>'),
  /* sunrise over the ridge: a little every day */
+ cloud:SV('<path class="i1" d="M7 15.6a4.4 4.4 0 0 1-.5-8.8A6 6 0 0 1 18 7.3a4.2 4.2 0 0 1-.6 8.3z"/><path class="i2l w2" d="M8 18.4 7 21.2M12.6 18.4l-1 2.8M17.2 18.4l-1 2.8"/>'),
  sun:SV('<path class="i2l w2" d="M12 2.5v2M4 6l1.5 1.5M20 6l-1.5 1.5"/><circle class="i2" cx="12" cy="12.5" r="5"/><path class="i1" d="M2 18.2c2.4-3.4 5-3.7 7.4-1.5 2.2-3.4 5.7-3.4 7.6-.6 1.9-1.4 3.7-.8 5 1.2V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>'),
  bell:SV('<path class="i1l w2" d="M9.6 4.2a2.4 2.4 0 0 1 4.8 0"/><path class="i2" d="M12 4a6.6 6.6 0 0 1 6.6 6.6c0 3.6.9 4.8 2 6a1.1 1.1 0 0 1-.8 1.9H4.2a1.1 1.1 0 0 1-.8-1.9c1.1-1.2 2-2.4 2-6A6.6 6.6 0 0 1 12 4z"/><path class="i1" d="M3.6 15.5h16.8l.7 1.3a1.2 1.2 0 0 1-1 1.9H3.9a1.2 1.2 0 0 1-1-1.9z"/><path class="i3" d="M9 20h6a3 3 0 0 1-6 0z"/>'),
  timer:SV('<path class="i2l w2" d="M9.5 2.5h5M12 2.5V5M18.5 5.5l1.3 1.3"/><circle class="i1" cx="12" cy="13.5" r="8.5"/><path class="i2" d="M12 7.7a5.8 5.8 0 0 1 5.8 5.8H12z"/><path class="i4" d="M12 8.5v5h4"/>'),
@@ -1824,7 +1948,7 @@ function home(){
   <nav id="sidenav" aria-label="${T("Main","मुख्य")}">${NAVS().map(([k,l])=>`<button data-nav="${k}"${k==="home"?' aria-current="page"':""}>${NI[k]||""}<span>${l}</span></button>`).join("")}</nav></aside>
  <main class="dl-main">
  <section class="hero">
-  <div><h1>${T("Learn Magar,<br>one trail stop a day","मगर भाषा सिकौं,<br>दिनको एक पाइला")}</h1>
+  <div><h1>${T("Learn Magar, <br>one trail stop a day","मगर भाषा सिकौं, <br>दिनको एक पाइला")}</h1>
   <p>${T(`<span class="nw">${learned} words learned</span> · <span class="nw">daily goal ${GOAL()} XP</span>`,`<span class="nw">${NUM(learned)} शब्द सिकियो</span> · <span class="nw">दैनिक लक्ष्य ${NUM(GOAL())} XP</span>`)}</p></div>
   <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Daily goal ${Math.round(pct*100)} percent">
    <circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/>
@@ -1864,6 +1988,8 @@ ${GREET()}
  <div class="setrow"><span>${T("Course","कोर्स")}</span><div class="dia" role="group" aria-label="Variety">
    <button aria-pressed="${S.dialect!=="kham"}" data-d="dhut">${T("Magar Dhut","मगर ढुट")}</button>
    <button aria-pressed="${S.dialect==="kham"}" data-d="kham">${T("Magar Kham","मगर खाम")}</button></div></div>
+ ${RM0||!document.documentElement.classList.contains("site")?"":`<div class="setrow"><span>${T("Sky","आकाश")}</span><div class="dia" role="group" aria-label="${T("Sky","आकाश")}">
+   ${[["auto",T("Auto","स्वचालित")],["rain",T("Rain","पानी")],["clear",T("Clear","सफा")],["still",T("Still","स्थिर")]].map(([k,l])=>`<button aria-pressed="${WX.mode()===k}" data-wxm="${k}">${l}</button>`).join("")}</div></div>`}
   </div>
  <div class="note"><b>${T("Draft content.","मस्यौदा सामग्री।")}</b><span>${S.dialect==="kham"?T("Kham words come from language databases (ASJP and numeral lists) and still need checking by a native Kham speaker. The translator and dictionary are Dhut only for now.","खाम शब्दहरू भाषा डाटाबेस (ASJP र अङ्क सूची) बाट लिइएका हुन्, खाम मातृभाषीले जाँच्न बाँकी छ। अनुवाद र शब्दकोश अहिले ढुटमा मात्र छन्।"):T("Magar words come from community lists and still need checking by a native Dhut speaker. Sound is a computer voice for now.","मगर शब्दहरू सामुदायिक सूचीबाट लिइएका हुन्, ढुट मातृभाषीले जाँच्न बाँकी छ। आवाज अहिलेलाई कम्प्युटरको हो।")}</span></div>
  <p class="small" style="margin:0 0 30px">${T("Progress is saved in this browser only.","प्रगति यो ब्राउजरमा मात्र सुरक्षित हुन्छ।")} ${T("Version","संस्करण")} ${APPV}. <button class="btn ghost" id="reset" style="min-height:0;padding:4px 10px;font-size:14px;box-shadow:none">${T("Reset progress","प्रगति मेटाउनुहोस्")}</button></p>
@@ -1898,6 +2024,7 @@ ${GREET()}
  document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>HUBGO()[b.dataset.hub]());
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.dialect=b.dataset.d;setCourse();save();home()});
  if($("rev"))$("rev").onclick=review;
+ document.querySelectorAll("[data-wxm]").forEach(b=>b.onclick=()=>{WX.set(b.dataset.wxm);document.querySelectorAll("[data-wxm]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  document.querySelectorAll("[data-ui]").forEach(b=>b.onclick=()=>{S.ui=b.dataset.ui;save();home()});
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.gloss=b.dataset.g;save();home()});
  $("reset").onclick=e=>{const b=e.target;if(b.dataset.c){S=fresh();setCourse();seedJourney();save();home()}else{b.dataset.c=1;b.textContent=T("Tap again to confirm","पक्का गर्न फेरि थिच्नुहोस्")}};
@@ -1990,7 +2117,7 @@ function welcome(){
    <p class="wl-sub">The free, fun way to learn the Magar language: bite-size lessons, the Magar Akkha alphabet, grammar, a live translator and practice games.</p>
    ${start()}
    <div class="wl-stats"><span><b>${DICT.length}</b> words</span><span><b>${DHUT.length+ADV.length}</b> units</span><span><b>${SENTS.length+ADV.reduce((a,u)=>a+u.s.length,0)}</b> example sentences</span></div>
-   <button class="skyb" id="skyb">${ICO.akkha}<span>Light up a Magar letter <span lang="ne">अक्षर बाल्नुहोस्</span></span></button>
+   <div class="skybs"><button class="skyb" id="skyb">${ICO.akkha}<span>Light up a Magar letter <span lang="ne">अक्षर बाल्नुहोस्</span></span></button>${RM0?"":`<button class="skyb" id="rainb">${ICO.cloud}<span></span></button>`}</div>
   </div>
  </section>
  <section class="try" id="try" aria-label="Try a lesson"></section>
@@ -2008,7 +2135,7 @@ function welcome(){
  ${PUBLIC&&!window.JhorleNative?`<section class="wl-get">${MASCOT("idle","get","man")}<div><h2>Get the app</h2><p>Install Jhorle on your phone and learn without internet. <span lang="ne">फोनमा राखेर इन्टरनेटबिना सिक्नुहोस्।</span></p></div>
   <div class="row-btns"><a class="btn" href="download/Jhorle.apk" download>Android app (APK)</a><button class="btn ghost" id="wlinst">iPhone / other phones</button></div></section>`:""}
  <p class="small wl-draft"><span class="tag">needs review</span> All Magar words are drafts from community word lists and still need checking by native speakers. You can change the app language later. / सबै मगर शब्द मस्यौदा हुन्, मातृभाषीले जाँच्न बाँकी छ।</p></div>`;
- $("skyb").onclick=SKY.show;
+ $("skyb").onclick=SKY.show;if($("rainb")){$("rainb").onclick=WX.toggle;WX.label()}
  $("app").firstElementChild.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;S.ui=b.dataset.l;S.gloss=S.ui==="np"?"np":"both";save();FX.go(home,{el:b})});
  document.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fr,f=FRIENDS[i];document.querySelectorAll(".friend.on").forEach(x=>x!==b&&x.classList.remove("on"));b.classList.add("on");$("frsay").innerHTML=`<b>${f[1]}:</b> ${esc(f[4])}<span lang="ne">${esc(f[5])}</span>`;$("frsay").classList.remove("pop");void $("frsay").offsetWidth;$("frsay").classList.add("pop");
   FX.at(b,16,.9);mSet(b.querySelector(".mascot"),i===0?"happy":i===1?"dance":"talk");if(f[6]){const w=findW(f[6]);if(w&&w[3])say(w[3],"mg")}});
